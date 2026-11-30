@@ -103,7 +103,7 @@ O protocolo comum distingue as métricas abaixo, reportadas conforme a avaliaç�
 \item \textbf{Brier}: média do erro quadrático entre a probabilidade estimada e a classe binária de referência;
 \item \textbf{ECE}: erro de calibração esperado, média ponderada das diferenças absolutas entre probabilidade média e frequência observada nas faixas, dependente da discretização adotada;
 \item \textbf{Sensibilidade automática e com humano}: a primeira considera somente os pares aceitos automaticamente; a segunda acrescenta os recuperados pelo revisor humano sob a hipótese de cada cenário, sem tratar encaminhamento como recuperação observada;
-\item \textbf{F$_1$}: média harmônica entre VPP e sensibilidade;
+\item \textbf{F$_1$}: média harmônica entre VPP e sensibilidade, $F_1 = 2 \cdot \mathrm{VPP} \cdot \mathrm{sensibilidade} / (\mathrm{VPP} + \mathrm{sensibilidade})$;
 \item \textbf{AUC-ROC}: área sob a curva \textit{Receiver Operating Characteristic}, que avalia a capacidade discriminatória do classificador em diferentes limiares;
 \item \textbf{AUC-PR}: área sob a curva precisão-sensibilidade (\textit{precision-recall}), mais informativa sob desbalanceamento severo de classes, por sofrer menor influência da grande quantidade de verdadeiros negativos \cite{He2009imbalanced,Saito2015aucpr}.
 \end{itemize}

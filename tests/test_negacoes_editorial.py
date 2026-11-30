@@ -42,7 +42,7 @@ FORMULAS = (
 # Número de ocorrências dos quatro negadores por frase consecutiva.
 # Retrato aprovado pelo autor, não meta de redução: valores 3 são deliberados.
 EXPECTED_NEGATIONS = {
-    r"O Capítulo~\ref{cap:referencial} traz o referencial teórico": [0, 0, 0, 0],  # QA final: mapa dos capítulos com quatro frases (voltou a frase do Glossário), sem negação
+    r"O Capítulo~\ref{cap:referencial} traz o referencial teórico": [0, 0, 0, 0, 0],  # QA final: mapa dos capítulos com quatro frases (voltou a frase do Glossário), sem negação; 2026-11-30: quinta frase (método, resultados e discussão dos capítulos de estudo), sem negação
     "O novo pseudônimo é o HMAC-SHA256": [0, 4, 1],
     "A matriz restrita não foi depositada": [3, 1],
     r"O arquivo \path{qw3/qw3_analysis_frame.csv}": [0, 0, 0, 1, 3],
@@ -149,7 +149,7 @@ def test_ressalvas_de_fidelidade_permanecem_explicitas():
     assert r"O corte define PAR~=~1, com viés de verificação; adota-se como hipótese de trabalho que o CdR precedeu a revisão, com nota e subescores disponíveis à revisora, e a possível incorporação dessas evidências à referência não foi quantificada (Seção~\ref{sec:padrao-ouro})." in equity
     assert "adota-se como hipótese de trabalho que o CdR precedeu a revisão, com nota e subescores disponíveis à revisora" in equity
     assert "menos rejeições não demonstram melhora de equidade" in equity
-    assert "A validação em outras coortes e a observação da revisão humana são necessárias" in equity
+    assert "A validação em outras bases de pares e a observação da revisão humana são necessárias" in equity
     conclusion = paragraph("conclusao.tex", "A ordenação dos classificadores depende da métrica")
     assert r"não fundamentam a adoção dos \textit{pipelines} (sequências operacionais) avaliados" in conclusion
     assert r"Esses estudos não fundamentam a adoção dos \textit{pipelines} (sequências operacionais) avaliados, e o GZ-CMD e o arranjo ASR, que preserva o corte, não usam os indicadores." in conclusion
@@ -160,13 +160,13 @@ def test_ressalvas_de_fidelidade_permanecem_explicitas():
 
 
 @pytest.mark.parametrize("filename,expected", [
-    ("estudo4_gzcmd.tex", "A redução de FP de ASR-Platt, portanto, não demonstra melhora intrínseca do revisor: muda o lote selecionado. Essas proporções, estimadas em coortes que incluem pares mais fáceis, não foram validadas prospectivamente para a região de aplicação."),
+    ("estudo4_gzcmd.tex", "A redução de FP de ASR-Platt, portanto, não demonstra melhora intrínseca do revisor: muda o lote selecionado. Essas proporções, estimadas em lotes que incluem pares mais fáceis, não foram validadas prospectivamente para a região de aplicação."),
     ("estudo2_classificadores.tex", "A análise original usou validação cruzada estratificada com cinco partições da base completa, sem repetições"),
     ("estudo4_gzcmd.tex", "A análise de estabilidade descreve a estabilidade interna entre réplicas, não generalização"),
     ("estudo4_gzcmd.tex", r"a análise de estabilidade (Tabela~\ref{tab:cap8-robustez-arranjo}), não confirmatória, não justificam promover as análises alternativas a resultado principal sem novo registro"),
     ("estudo4_gzcmd.tex", "Na análise de estabilidade, o treinamento foi executado antes da aprovação da verificação de integridade do código"),
     ("capitulo2.tex", "A técnica é menos sujeita ao sobreajuste e dispõe de mecanismos intrínsecos para avaliação da importância de variáveis."),
-    ("capitulo3.tex", "de modo que constitui hipótese a validar em outra coorte, sem pressupor superioridade operacional nem transferência dos parâmetros a outras bases."),
+    ("capitulo3.tex", "de modo que constitui hipótese a validar em outra base de pares, sem pressupor superioridade operacional nem transferência dos parâmetros a outras bases."),
 ])
 def test_repassada_final_preserva_termos_e_nexos(filename, expected):
     text = (LATEX / filename).read_text(encoding="utf-8")
