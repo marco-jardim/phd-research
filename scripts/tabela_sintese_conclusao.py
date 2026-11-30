@@ -431,7 +431,7 @@ GRUPOS: tuple[tuple[str, tuple[Linha, ...]], ...] = (
               r"Seção~\ref{sec:e4-mesma-carga}"),
         Linha("O3, probabilidade calibrada; O4, recalibrada de ASR",
               r"O3: <<o3_v>> e <<o3_c>> revisões (O4: <<o4_v>> e <<o4_c>>); <<o3_36>> para os 36, contra <<o1_36>> de O1; IC de O3 menos O1 inclui zero nas três metas",
-              "O3, sim, escolhida pela curva de esforço; O4, comparação secundária no registro da coorte nova",
+              "O3, sim, escolhida pela curva de esforço; O4, comparação secundária no registro da nova base de pares",
               r"Seção~\ref{sec:e4-mesma-carga}"),
         Linha("F3, fusão de O3, O1 e O3 com MACD",
               r"<<f3_96>> pares verdadeiros com as <<asr_hum_v>> revisões da vigilância (O1: <<o1_96>>; O3: <<o3_96>>) e <<f3_36>> revisões para os 36; frente a O1, IC inteiramente abaixo de zero nas metas de 9 e de 36; frente a O3, nenhum",
@@ -443,7 +443,7 @@ GRUPOS: tuple[tuple[str, tuple[Linha, ...]], ...] = (
               r"Seção~\ref{sec:e4-mesma-carga}; Tabela~\ref{tab:cap8-fusao-robustez}"),
         Linha("CM, O3 com contexto por óbito e MACD",
               r"IC inteiramente abaixo de zero frente a O1 só na meta de 36 (mediana de <<cm_m36>> revisões a menos); sem vantagem demonstrada sobre F4",
-              "comparação secundária no registro da coorte nova",
+              "comparação secundária no registro da nova base de pares",
               r"Seção~\ref{sec:e4-mesma-carga}"),
     )),
     ("A decisão é equânime por estrato?", (

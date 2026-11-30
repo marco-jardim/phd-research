@@ -24,7 +24,7 @@ INPUT_QUADRO = r"\input{tables/editorial/tab_concl_sintese.tex}"
 # Nenhuma frase da conclusão é fixada por igualdade literal (regra do registro): o parágrafo de abertura da
 # seção de recomendações tem de conter estes termos, no padrão das âncoras.
 TERMOS_ABERTURA = (
-    "dominou em todas as cargas", "hipótese de trabalho", "validar em coorte nova", "preservar o corte",
+    "dominou em todas as cargas", "hipótese de trabalho", "validar em nova base de pares", "preservar o corte",
     "O3", "F4; F3 quando houver as MACD", "curva de esforço", r"\textit{post hoc}", "revisor simulado",
     "não reduziram a revisão manual além da ordenação", "cascatas v3 e v3.1", r"\ref{tab:concl-sintese}",
 )
@@ -33,7 +33,7 @@ TERMOS_ABERTURA = (
 # Parágrafo do fluxo (logo após a abertura, antes do quadro): termos que ele tem de conter.
 TERMOS_FLUXO = (
     "OpenRecLink", "CdR", "XGBoost", "probabilidade calibrada fora da amostra", "orçamento humano disponível",
-    "não deve aceitar vínculos sozinho", "O fluxo recomendado, a validar em coorte nova", "com a nota final",
+    "não deve aceitar vínculos sozinho", "O fluxo recomendado, a validar em nova base de pares", "com a nota final",
     "no ponto de corte ou acima dele", "IC abaixo de zero", "pontualmente", "nenhuma fusão superou O3",
 )
 
@@ -168,7 +168,7 @@ def test_conclusao_responde_qual_o_melhor_arranjo_antes_do_quadro():
     frase = texto.index(abertura)
     remissao = texto.index(r"\ref{" + ts.LABEL + "}")
     quadro = texto.index(INPUT_QUADRO)
-    recomenda = texto.index("Recomenda-se, a validar em coorte nova com referência cega")
+    recomenda = texto.index("Recomenda-se, a validar em nova base de pares com referência cega")
     assert secao < frase < remissao < quadro < recomenda
     # Decisão da autora de 2026-11-10: abertura, depois o parágrafo do fluxo, depois o quadro (e nada mais entre eles).
     assert texto[frase:quadro].startswith(abertura), "a abertura vem primeiro"

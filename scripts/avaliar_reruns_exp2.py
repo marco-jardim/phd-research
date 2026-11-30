@@ -326,14 +326,14 @@ def make_latex(rows: list[dict], only_complete: bool = False) -> str:
               r"Sensibilidade e especificidade apresentam IC de 95\% de Wilson entre parênteses; análises pareadas constam nos CSVs agregados. "
               r"A confirmação de Kimi K2.5 utiliza a fonte alternativa QW2, sem pressupor equivalência de protocolo. "
               r"As diferenças entre execuções não identificam isoladamente efeito causal do prompt. "
-              r"Lotes complementares são apresentados separadamente, com seleção distinta da coorte histórica; não constituem braços pareados adicionais. "
+              r"Lotes complementares são apresentados separadamente, com seleção distinta do lote histórico; não constituem braços pareados adicionais. "
               r"Fonte: artefatos do Exp2 \cite{Jardim2026phdrepo}.}"]
     partials = [r for r in selected if not r["completo"]]
     if partials:
         note = "; ".join(f"{MODEL_NAMES[r['model']]} ({r['mode']}, {r['dossie'].replace('_', ' ')}/{r['prompt']}): "
                          f"{r['n_respondido']}/{r['n_esperado']}" for r in partials)
         lines += [r"\par\smallskip", r"\parbox{\linewidth}{\footnotesize\textsuperscript{*} "
-                  + "Execuções parciais, respostas disponíveis/coorte esperada: " + note + ". "
+                  + "Execuções parciais, respostas disponíveis/lote esperado: " + note + ". "
                   + "Pares sem resposta não são classificados como \\texttt{UNSURE}.}"]
     lines += [r"\end{table}", ""]
     return "\n".join(lines)

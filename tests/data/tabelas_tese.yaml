@@ -131,7 +131,7 @@ tabelas:
     motivo: "Sem teste que regenere ou compare o arquivo; os testes da ablação do dossiê cobrem os agregados em data/, não a tabela. Tabela sem gerador testado."
   - arquivo: editorial/tab_cap8_reruns.tex
     protecao: sha256
-    sha256: f38546f15bcc1a89b3e7b6429726c887e666e258c4d0f0273073d3c4c29e5169
+    sha256: 503d34a4759d0e56cb6743cb4a49577f4d94ef0d65d44666aba5b7a96831547d
     motivo: "tests/test_w14_rotulos.py::test_reruns_caption_expands_experiment_label confere transform(tables/tab_cap8_reruns.tex) == editorial; a tabela histórica de entrada (scripts/avaliar_reruns_exp2.py) não tem teste de regeneração, então os números não ficam protegidos pelo teste."
   - arquivo: editorial/tab_cap8_cascata_v31.tex
     protecao: regeneracao
