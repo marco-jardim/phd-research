@@ -23,12 +23,12 @@ def test_abstracts_recommend_fusion_without_changing_hypothesis_or_limits():
     # unificada, "As fusões com o escore" encurtou e o MATCH ao humano ("nove com 29 revisões") saiu do Resumo.
     for fragment in ("não veio da automação nem do LLM, mas da ordem de revisão dos pares",
                      "As fusões com o escore (F3 e F4)",
-                     "a validar em coorte nova", "mas nenhum IC frente a O3 ficou abaixo de zero",
+                     "a validar em nova base de pares", "mas nenhum IC frente a O3 ficou abaixo de zero",
                      "pois nenhuma dominou em todas as cargas"):
         assert fragment in pt
     for fragment in ("came from the order in which pairs are reviewed, rather than from automating the decisions or from the LLM",
                      "Fusions of the calibrated probability with the score (F3 and F4)",
-                     "to be validated in a new cohort", "but no CI relative to O3 fell below zero",
+                     "to be validated on a new set of record pairs", "but no CI relative to O3 fell below zero",
                      "since no ordering was dominant in every workload"):
         assert fragment in en
     assert "por probabilidade ou escore" not in pt

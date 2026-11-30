@@ -7,7 +7,7 @@ Definições curtas dos termos técnicos da tese; os resultados estão nos capí
 
 \item[Ablação restrita] Comparação com e sem as medidas contínuas de diferença de datas (MACD) que mantém como atributos só os subescores do CdR e a nota final (Apêndice~\ref{sec:e4-exp1}).
 
-\item[ASR (arranjo sequencial)] Arranjo registrado antes da avaliação que preserva o corte do OpenRecLink e decide abaixo dele pela política v3.1, com recalibração isotônica restrita a essa região; é o braço do registro interno, não o resultado principal. No registro interno (\texttt{8c16a41}) e nos artefatos de \path{data/}, é denominado P. Aplicada a todos os potenciais pares, sem preservar o corte, a política é a cascata sobre a base inteira.
+\item[ASR (arranjo sequencial recalibrado)] Arranjo registrado antes da avaliação que preserva o corte do OpenRecLink e decide abaixo dele pela política v3.1, com recalibração isotônica restrita a essa região; é o braço do registro interno, não o resultado principal. No registro interno (\texttt{8c16a41}) e nos artefatos de \path{data/}, é denominado P. Aplicada a todos os potenciais pares, sem preservar o corte, a política é a cascata sobre a base inteira.
 
 \item[ASR-Platt] Análise de sensibilidade de ASR que substitui a isotônica abaixo do corte por \textit{Platt scaling}.
 
@@ -117,7 +117,7 @@ Definições curtas dos termos técnicos da tese; os resultados estão nos capí
 
 \item[v3, v3.1, v4 e v5] v3, a política histórica de três ações; v3.1, a de quatro ações (aceitar como vínculo, rejeitar, revisão por LLM e revisão humana); v4, as instruções do LLM sem solicitação das saídas do motor; v5, o dossiê ampliado com os subescores omitidos e o contexto por óbito.
 
-\item[v4 candidata] Registro prospectivo para uma coorte nova: a ordenação pela probabilidade calibrada frente ao escore do OpenRecLink como primária; F4 (fusão por posição recíproca das ordenações pelo escore do OpenRecLink e pela probabilidade calibrada) e a fila com contexto e MACD como secundárias (F3 entra quando houver as MACD). Não é política validada (\path{gzcmd/M_v4_candidata.md}).
+\item[v4 candidata] Registro prospectivo para uma nova base de pares: a ordenação pela probabilidade calibrada frente ao escore do OpenRecLink como primária; F4 (fusão por posição recíproca das ordenações pelo escore do OpenRecLink e pela probabilidade calibrada) e a fila com contexto e MACD como secundárias (F3 entra quando houver as MACD). Não é política validada (\path{gzcmd/M_v4_candidata.md}).
 
 \item[V1 a V4 (estratos de vigilância)] Estratos da comparação de modelos: V1, aceitações históricas do Claude Haiku 5.5; V2, pares verdadeiros PAR~=~2 não aceitos por ele; V3, PAR~=~0 com decisões discordantes entre o Haiku e o Claude Sonnet 5.5; V4, amostra dos demais potenciais pares (Seção~\ref{sec:e4-tamanho-modelo}).
 

@@ -17,7 +17,7 @@ APPROVED = (
     "sua vantagem sobre a probabilidade calibrada não foi demonstrada."
 )  # texto da Conclusão (test_w10b); o Estudo 4 segue a âncora C08r abaixo
 RECOMMENDATION_C08R = (
-    "Recomenda-se, a validar em coorte nova com referência cega, preservar o corte do OpenRecLink e, "
+    "Recomenda-se, a validar em nova base de pares com referência cega, preservar o corte do OpenRecLink e, "
     "abaixo dele, ordenar a fila de revisão manual pela probabilidade calibrada fora da amostra, "
     "isolada (O3) ou fundida ao escore do OpenRecLink por posição recíproca (F4; F3 quando houver as MACD), "
     "escolhendo entre elas, e entre estimadores, pela curva de esforço conforme o orçamento humano."
@@ -78,7 +78,7 @@ def test_registered_primary_comparison_margin_and_criterion_are_preserved():
     body = text()
     assert "A comparação primária é entre a ordenação pela probabilidade calibrada do classificador (O3) e a ordenação pelo escore do OpenRecLink (O1)" in body
     assert r"pelo menos 25\% menos revisões que O1, pelo limite inferior do intervalo de 95\% entre partições predefinidas" in body
-    assert "os 23 PAR~=~2 da vigilância e os nove da confirmação nesta coorte" in body
+    assert "os 23 PAR~=~2 da vigilância e os nove da confirmação nesta base" in body
 
 
 @pytest.mark.parametrize("comparison", ["F4-O1", "F4-O3"])

@@ -52,8 +52,8 @@ def test_abstracts_space_limit_and_conservative_operational_comparison():
     # O ponto de parada ficou na conclusão; o resumo traz o orçamento humano que o define (2026-11-10).
     assert "orçamento humano disponível" in resumo and "available human budget" in abstract
     assert "orçamento humano" in (LATEX / "conclusao.tex").read_text(encoding="utf-8")
-    assert "a validar em coorte nova" in resumo
-    assert "to be validated in a new cohort" in abstract
+    assert "a validar em nova base de pares" in resumo
+    assert "to be validated on a new set of record pairs" in abstract
 
 
 def test_every_study5_input_table_is_referenced_in_chapter():
@@ -165,7 +165,7 @@ def test_review3_scope_and_experiment1_caveats():
     # estudo1, na conclusão e no apêndice de sensibilidade; o estudo2 remete ao vazamento sem repeti-los
     # A conclusão reescrita não retoma o Experimento 1; as ressalvas ficam nos capítulos e apêndices de origem.
     # Revisão 2: o apêndice de sensibilidade chama P de "braço P do registro interno" (o Estudo 1 mantém "arranjo P").
-    designacao_p = {"estudo1_comparador.tex": "arranjo ASR", "apendice_sensibilidade.tex": "braço ASR do registro interno"}
+    designacao_p = {"estudo1_comparador.tex": "arranjo sequencial recalibrado (ASR)", "apendice_sensibilidade.tex": "arranjo sequencial recalibrado (ASR) do registro interno"}
     for name in ("estudo1_comparador.tex", "apendice_sensibilidade.tex"):
         text = (LATEX / name).read_text(encoding="utf-8")
         assert "GZ-CMD v3.1" in text and designacao_p[name] in text

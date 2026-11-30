@@ -1851,6 +1851,111 @@ aceites:
       - numeros:+266
     justificativa: "contagem de folhas após atualização do apêndice do pacote (aprovado pela autora em 14/11/2026)"
     autora_aprovou: true
+  - arquivo: text/latex/siglas.tex
+    hash_paragrafo_novo: "24053394290d1de3"
+    itens:
+      - numeros:+6
+      - siglas:+ASR
+      - siglas:+OpenRecLink
+      - siglas:+RRF
+      - siglas:+SUS
+      - siglas:-RL
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: linhas novas de ASR (arranjo sequencial recalibrado) e RRF na lista de siglas; as únicas linhas alteradas no arquivo, conferidas por git diff -U0, são as de ASR e de RRF; os demais itens (SUS, RL, OpenRecLink, 6) são contagens de tokens do bloco da lista pelo portão, sem linha existente alterada; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
+  - arquivo: text/latex/tese.tex
+    hash_paragrafo_novo: "063f8964d654cfd9"
+    itens:
+      - siglas:+IMS
+      - siglas:+UERJ
+      - siglas:-IESC
+      - siglas:-UFRJ
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: folha de aprovação, afiliação de Kenneth Rochel de Camargo Jr. passa de IESC/UFRJ a IMS/UERJ; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
+  - arquivo: text/latex/tese.tex
+    hash_paragrafo_novo: "20e9423f7835c030"
+    itens:
+      - siglas:+IC
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: folha de aprovação, afiliação de Valéria Menezes Bastos passa de UFRJ a IC/UFRJ; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
+  - arquivo: text/latex/tese.tex
+    hash_paragrafo_novo: "3a732bf4c1d582e5"
+    itens:
+      - siglas:+IMS
+      - siglas:+UERJ
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: Agradecimentos, afiliação de Kenneth Rochel de Camargo Jr. passa a IMS/UERJ e a de Claudia Medina Coeli permanece IESC/UFRJ; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
+  - arquivo: text/latex/tese.tex
+    hash_paragrafo_novo: "7741ac30b159f5b7"
+    itens:
+      - numeros:+0.5
+      - numeros:+10
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: folha de aprovação, novo membro da banca (Rômulo Cristóvão de Souza, Faculdade de Ciências Médicas/UERJ); 0,5 e 10 são medidas do traço de assinatura (\rule{10cm}{0.5pt}), sem conteúdo factual; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
+  - arquivo: text/latex/tese.tex
+    hash_paragrafo_novo: "72d575f21f18b68f"
+    itens:
+      - negadores:+sem
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: Resumo, parágrafo 1; o linkage passa a ser dito de modo geral, com a estratégia probabilística como uma das estratégias; 'sem' é 'Sem identificador unívoco', já presente na versão anterior; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
+  - arquivo: text/latex/tese.tex
+    hash_paragrafo_novo: "6ac96797554f58ba"
+    itens:
+      - negadores:+sem
+      - numeros:+2
+      - numeros:+2019
+      - numeros:+2022
+      - numeros:+36
+      - numeros:+61696
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: Resumo, parágrafo 2; acrescenta a frase sobre os subescores do CdR; os números (61.696, 2019 a 2022, 36, 2) e o negador são os do parágrafo anterior, sem valor novo; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
+  - arquivo: text/latex/tese.tex
+    hash_paragrafo_novo: "dab8610d8ec7c1e2"
+    itens:
+      - negadores:+nenhuma
+      - numeros:+3
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: Resumo, parágrafo 4; 'coorte nova' passa a 'nova base de pares', 'Como contribuições' sai e o classificador deixa de ser descrito com o CdR e o XGBoost; os tokens 'nenhuma' e O3 são os do texto anterior; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
+  - arquivo: text/latex/tese.tex
+    hash_paragrafo_novo: "6452766927da8ca4"
+    itens:
+      - numeros:+2
+      - numeros:+2019
+      - numeros:+2022
+      - numeros:+36
+      - numeros:+61.696
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: Abstract, parágrafo 2; acrescenta a frase sobre os subescores de similaridade do CdR; os números são os do parágrafo anterior, sem valor novo; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
+  - arquivo: text/latex/tese.tex
+    hash_paragrafo_novo: "2ad85f20b23116e6"
+    itens:
+      - numeros:+3
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: Abstract, parágrafo 4; 'new cohort' passa a 'new set of record pairs', 'As contributions' sai e o 3 é o de O3, como antes; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
+  - arquivo: text/latex/tese.tex
+    hash_paragrafo_novo: "db476fa4cbbbc437"
+    itens:
+      - numeros:-0.5
+      - numeros:-10
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: folha de aprovação, remoção da linha de Myrian Christina de Aragão Costa (NTT/COPPE/UFRJ), substituída por Rômulo Cristóvão de Souza; 0,5 e 10 são medidas do traço de assinatura; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
+  - arquivo: text/latex/tables/editorial/tab_cap8_reruns.tex
+    hash_paragrafo_novo: "37da8f23baf284f8"
+    itens:
+      - tabela_gerada:alterada
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: 'coorte' passa a 'lote' em texto da tabela; a tabela não foi regenerada pelo gerador (exige data/COMPARADORSEMIDENT.csv, ausente na worktree), as trocas de string foram aplicadas igualmente no gerador e nos .tex; números idênticos; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
+  - arquivo: text/latex/tables/tab_cap8_reruns.tex
+    hash_paragrafo_novo: "348456ab0481b18f"
+    itens:
+      - tabela_gerada:alterada
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: mesma troca de 'coorte' por 'lote' em texto da tabela, versão não editorial; números idênticos; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
+  - arquivo: text/latex/tables/editorial/tab_concl_sintese.tex
+    hash_paragrafo_novo: "486f246bd21ec5e3"
+    itens:
+      - tabela_gerada:nova
+    justificativa: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: tabela regenerada por scripts/tabela_sintese_conclusao.py após a troca 'registro da coorte nova' por 'registro da nova base de pares' no gerador; só texto, sem número novo; aprovado pelo autor em 30/11/2026"
+    autora_aprovou: true
 aceites_numeros:
   - {arquivo: text/latex/apendice_estrategias.tex, numero: "0,2", autora_aprovou: true, motivo: "Revisão 2 (auditoria texto x tabela x figura de 2026-11-09, pedido da autora): correção conferida no artefato de origem (arredondamento a partir das contagens exatas ou do valor completo, casas decimais uniformes, nomes e notas que descrevem a tabela, fontes corretas); números alterados conferidos contra data/ e contra HEAD"}
   - {arquivo: text/latex/apendice_estrategias.tex, numero: "0,25", autora_aprovou: true, motivo: "Revisão 2 (auditoria texto x tabela x figura de 2026-11-09, pedido da autora): correção conferida no artefato de origem (arredondamento a partir das contagens exatas ou do valor completo, casas decimais uniformes, nomes e notas que descrevem a tabela, fontes corretas); números alterados conferidos contra data/ e contra HEAD"}
@@ -2944,3 +3049,4 @@ aceites_numeros:
   - {arquivo: text/latex/estudo4_gzcmd.tex, numero: "470", autora_aprovou: true, motivo: "Frases novas do Estudo 4 (PR 84): valores do Haiku 5.5 sem a nota final conferidos em data/filas_llm/llm_real_haiku_sem_nota.csv (FP 2/470, FN 16/36 abaixo do corte, IC de Wilson, VPP projetado) e versão 0.7.0 do pacote (tag v0.7.0-exp); nenhum resultado dos estudos originais foi alterado; aceites conferidos pelo agente e ratificados pela autora em 16/11/2026 na revisão do PR 84"}
   - {arquivo: text/latex/estudo4_gzcmd.tex, numero: "60,4%", autora_aprovou: true, motivo: "Frases novas do Estudo 4 (PR 84): valores do Haiku 5.5 sem a nota final conferidos em data/filas_llm/llm_real_haiku_sem_nota.csv (FP 2/470, FN 16/36 abaixo do corte, IC de Wilson, VPP projetado) e versão 0.7.0 do pacote (tag v0.7.0-exp); nenhum resultado dos estudos originais foi alterado; aceites conferidos pelo agente e ratificados pela autora em 16/11/2026 na revisão do PR 84"}
   - {arquivo: text/latex/apendice_busca.tex, numero: "2026", autora_aprovou: true, motivo: "Ano de Christen2025crl na tabela do protocolo de busca: a referência passou do resumo de conferência do IJPDS (2025) para o artigo completo no ACM Journal of Data and Information Quality, v. 18, n. 1, 2026, DOI 10.1145/3786768 (conferido na Crossref em 2026-11-18); aceito pela autora em 2026-11-18."}
+  - {arquivo: text/latex/siglas.tex, numero: "6", autora_aprovou: true, motivo: "Pedido da orientadora de 28/11/2026 (PDF anotado) e decisão do autor de 30/11/2026: contagem do 6 sobe de 64 para 65 no arquivo por causa das duas linhas novas da lista de siglas (ASR e RRF, que trazem \\[6pt]); o 6 é o espaçamento de linha, sem valor de resultado; aprovado pelo autor em 30/11/2026"}

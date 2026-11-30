@@ -113,13 +113,13 @@ def test_primary_criterion_is_preserved_and_secondary_is_registered_candidate():
     assert "Nenhuma dessas avaliações foi realizada" in paragraph
     for phrase in ("A comparação primária é entre a ordenação pela probabilidade calibrada do classificador (O3)",
                    "e a ordenação pelo escore do OpenRecLink (O1)",
-                   "Para a coorte nova, o registro da v4 candidata",
+                   "Para a nova base de pares, o registro da v4 candidata",
                    r"\path{gzcmd/M_v4_candidata.md}",
                    r"\path{data/v4_candidata_registro.json}",
                    "fixa F4 e CM como filas secundárias",
                    "exclui LLM como evidência, dossiê v5 e encaminhamento conformal",
                    "mantendo referência cega por amostragem estratificada",
-                   "o método de parada com garantia de recuperação permanece pendente de escolha antes da coorte"):
+                   "o método de parada com garantia de recuperação permanece pendente de escolha antes do acesso à nova base de pares"):
         assert phrase in paragraph
     for key in ("Callaghan2020stopping", "Lewis2021certifying",
                 "DiNunzio2026stopping", "Lam2026clerical"):
@@ -128,7 +128,7 @@ def test_primary_criterion_is_preserved_and_secondary_is_registered_candidate():
     # conclusão mantém a referência cega por amostragem estratificada e a recomendação sem fixar o registro da v4.
     conclusion = (LATEX / "conclusao.tex").read_text(encoding="utf-8")
     assert "Fisch2024stratppi" not in conclusion
-    assert r"A referência da coorte nova pode ser obtida por amostragem estratificada \cite{Lam2026clerical}" in conclusion
+    assert r"A referência da nova base de pares pode ser obtida por amostragem estratificada \cite{Lam2026clerical}" in conclusion
 
 
 def test_ablation_keeps_generated_values_with_exact_editorial_glosses():

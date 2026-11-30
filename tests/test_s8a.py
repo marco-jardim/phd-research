@@ -109,7 +109,7 @@ def test_new_framing_contributions_and_adoption_caveats_in_each_summary():
             for term in (
                 'ordenar a fila de revisão manual pela probabilidade calibrada fora da amostra, isolada (O3) ou fundida',
                 'preservar o corte do OpenRecLink e, abaixo dele, ordenar',
-                'a validar em coorte nova com referência cega',
+                'a validar em nova base de pares com referência cega',
                 'a diferença entre O3 e as fusões não foi demonstrada',
                 'O ponto de parada deve ser fixado pelo orçamento humano, lido nessa curva',
             ):

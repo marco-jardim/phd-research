@@ -12,7 +12,7 @@ LATEX = ROOT / "text/latex"
 # Recomendação aprovada (decisão da autora de 2026-11-08, conclusão reescrita): preservar o corte e ordenar abaixo dele
 # pela probabilidade calibrada, isolada (O3) ou fundida (F4; F3 com as MACD), pela curva de esforço; não "só F4".
 APPROVED = (
-    r"Recomenda-se, a validar em coorte nova com referência cega, preservar o corte do "
+    r"Recomenda-se, a validar em nova base de pares com referência cega, preservar o corte do "
     r"OpenRecLink e, abaixo dele, ordenar a fila de revisão manual pela probabilidade "
     r"calibrada fora da amostra, isolada (O3) ou fundida ao escore do OpenRecLink por "
     r"posição recíproca (F4; F3 quando houver as MACD), escolhendo entre elas, e entre "

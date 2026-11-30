@@ -113,7 +113,7 @@ def test_editorial_order_and_limitations_remain_explicit():
     discussion = section.split("\n\n", 2)[1]
     # Revisão 2 (D2/C01r): a Discussão abre pela ordenação; P é o braço do registro interno,
     # nunca o "resultado principal".
-    assert discussion.startswith("Nesta coorte, abaixo do corte do OpenRecLink, a redução da revisão manual veio da ordenação")
+    assert discussion.startswith("Nesta base, abaixo do corte do OpenRecLink, a redução da revisão manual veio da ordenação")
     assert "braço ASR" in discussion
     assert "resultado principal" not in section.split(r"\subsection{Limitações}")[0]
     assert "ASR é o braço do registro interno e não o resultado principal do capítulo" in text
