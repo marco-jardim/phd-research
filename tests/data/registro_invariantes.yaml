@@ -1054,9 +1054,10 @@
     - {arquivo: text/latex/conclusao.tex, vigencia: pos_revisao, exige_todos: ["passo 11", "dispar", "raça"], exige_algum: ["demográf", "estrato", "atributo"]}
 
 - id: C08r
-  descricao: "Recomendação: a validar em coorte nova com referência cega, preservar o corte do OpenRecLink e, abaixo dele, ordenar a fila de revisão manual pela probabilidade calibrada fora da amostra, isolada (O3) ou fundida ao escore (F4; F3 quando houver as MACD), com a escolha entre elas, e entre estimadores, pela curva de esforço conforme o orçamento humano. Ressalva acoplada: nenhuma ordenação dominou em todas as cargas (C12)"
+  descricao: "Recomendação: a validar em nova base de pares com referência cega, preservar o corte do OpenRecLink e, abaixo dele, ordenar a fila de revisão manual pela probabilidade calibrada fora da amostra, isolada (O3) ou fundida ao escore (F4; F3 quando houver as MACD), com a escolha entre elas, e entre estimadores, pela curva de esforço conforme o orçamento humano. Ressalva acoplada: nenhuma ordenação dominou em todas as cargas (C12)"
   tipo: afirmacao
   aprovado_por_autora: "2026-11-08; revisada em 2026-11-08 (F3)"
+  # 2026-11-30: "coorte" passa a "base de pares" (pedido da orientadora; decisão do autor)
   ocorrencias:
     - {arquivo: text/latex/tese.tex, secao: resumo, vigencia: pos_revisao, exige_todos: ["preserv", "corte", "O3", ["F3 e F4", "F4; F3", "F4 (F3", "fusões"], "curva de esforço", ["dominou", "domina", "dominante", "melhor em todas", "superior em todas"]], exige_algum: ["validar", "validação", "validado"]}
     - {arquivo: text/latex/tese.tex, secao: abstract, vigencia: pos_revisao, exige_todos: ["preserve", "cut-off", "O3", ["F3 and F4", "F4; F3", "F4 (F3", "fusion"], "effort curve", ["dominat", "dominan", "uniform"]], exige_algum: ["validate", "validation", "validated"]}
@@ -1065,9 +1066,10 @@
     - {arquivo: text/latex/conclusao.tex, vigencia: pos_revisao, exige_todos: ["preserv", "corte", "O3", ["F3 e F4", "F4; F3", "F4 (F3", "fusões"], "curva de esforço", ["dominou", "domina", "dominante", "melhor em todas", "superior em todas"]], exige_algum: ["validar", "validação", "validado"]}
 
 - id: C02r
-  descricao: "Critério de refutação, acoplado a C01r e C11: em outra coorte, com ordenação e orçamento fixados antes dos desfechos e referência cega independente, a hipótese é refutada se O3 não atingir a recuperação de P com pelo menos 25% menos revisões que O1, pelo limite inferior do IC 95%, em cada uma das duas metas. Ressalva: a margem foi escolhida com os dados de desenvolvimento à vista (reduções pontuais de 75,0% e 43,1%) e não foi testada"
+  descricao: "Critério de refutação, acoplado a C01r e C11: em outra base de pares, com ordenação e orçamento fixados antes dos desfechos e referência cega independente, a hipótese é refutada se O3 não atingir a recuperação de P com pelo menos 25% menos revisões que O1, pelo limite inferior do IC 95%, em cada uma das duas metas. Ressalva: a margem foi escolhida com os dados de desenvolvimento à vista (reduções pontuais de 75,0% e 43,1%) e não foi testada"
   tipo: afirmacao
   aprovado_por_autora: "2026-11-08"
+  # 2026-11-30: "coorte" passa a "base de pares" (pedido da orientadora; decisão do autor)
   ocorrencias:
     - {arquivo: text/latex/capitulo1.tex, vigencia: pos_revisao, exige_todos: ["25", "O1", "O3", ["menos revis", "fewer review"], ["pelo menos", "ao menos", "no mínimo"], ["refut", "falsific"], ["limite inferior", "limite inf"]], exige_algum: ["à vista", "não foi testad", "não testad", "sem teste"]}
     - {arquivo: text/latex/estudo4_gzcmd.tex, vigencia: pos_revisao, exige_todos: ["25", "O1", "O3", ["menos revis", "fewer review"], ["pelo menos", "ao menos", "no mínimo"], ["refut", "falsific"], ["limite inferior", "limite inf"]], exige_algum: ["à vista", "não foi testad", "não testad", "sem teste"]}

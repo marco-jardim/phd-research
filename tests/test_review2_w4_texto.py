@@ -22,7 +22,7 @@ def test_falsification_is_prospective_with_explicit_margin_not_point_differences
     for source in (text("estudo4_gzcmd.tex"), text("conclusao.tex")):
         normalized = source.replace("{,}", ",")
         assert "prospectivo" in normalized
-        assert "outra coorte ou período" in normalized
+        assert "outra base de pares ou período" in normalized
         assert r"25\%" in normalized and "limite inferior" in normalized
         assert "2/36" not in normalized and "5,6 pontos percentuais" not in normalized
         # A conclusão reescrita escreve "entre partições predefinidas".

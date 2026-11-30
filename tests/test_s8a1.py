@@ -142,9 +142,9 @@ def test_effort_uses_saved_hours_per_lost_link_and_keeps_llm_separate():
 def test_hypothesis_bias_and_recommendation_are_not_claimed_as_validation():
     intro = (L / 'capitulo1.tex').read_text(encoding='utf-8')
     conclusion = (L / 'conclusao.tex').read_text(encoding='utf-8')
-    # Conclusão reescrita: a hipótese é declarada como "Constitui hipótese a validar em outra coorte"; a seção
+    # Conclusão reescrita: a hipótese é declarada como "Constitui hipótese a validar em outra base de pares"; a seção
     # "O que a tese sustenta e o que não sustenta" lista as afirmações, e "A tese sustenta" como frase corrida não ocorre.
-    assert 'gerou a hipótese' in intro and 'Constitui hipótese a validar em outra coorte' in conclusion
+    assert 'gerou a hipótese' in intro and 'Constitui hipótese a validar em outra base de pares' in conclusion
     assert 'A tese sustenta' not in conclusion
     assert 'Se a revisão' in intro and 'O3 e O4 também' in intro
     assert 'investigação do LLM como aceitador' in intro
@@ -156,7 +156,7 @@ def test_hypothesis_bias_and_recommendation_are_not_claimed_as_validation():
     study4 = (L / 'estudo4_gzcmd.tex').read_text(encoding='utf-8')
     assert 'a ordenação com parada por orçamento coincide com a regra de duas ações' in study4
     assert 'não equivale a óbito não notificado' in conclusion
-    assert 'A hipótese exige outra coorte ou período, não usados para fixar o corte nem as regras' in conclusion
+    assert 'A hipótese exige outra base de pares ou período, não usados para fixar o corte nem as regras' in conclusion
 
 
 def test_tables_figure_and_derivation_have_explicit_references():

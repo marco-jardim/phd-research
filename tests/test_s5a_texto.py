@@ -51,19 +51,19 @@ def test_objectives_and_conclusion_do_not_recommend_failed_recalibration():
     assert "ordenar a fila de revisão manual pela probabilidade calibrada fora da amostra, isolada (O3) ou fundida" in conclusion
     assert "escolhendo entre elas, e entre estimadores, pela curva de esforço" in conclusion
     assert "a diferença entre O3 e as fusões não foi demonstrada" in conclusion
-    assert "coorte nova com referência cega" in conclusion
+    assert "nova base de pares com referência cega" in conclusion
     hypothesis = conclusion.split(r"\label{sec:concl-trabalhos-futuros}")[1].split("\n\n")[1]
-    assert "A hipótese exige outra coorte ou período" in hypothesis
+    assert "A hipótese exige outra base de pares ou período" in hypothesis
     assert "se a ordenação pela probabilidade calibrada (O3) não atingisse a recuperação obtida por ASR" in hypothesis
     assert r"25\% menos revisões que a ordenação pelo escore do OpenRecLink (O1)" in hypothesis
     assert "limite inferior" in hypothesis
     assert "em cada uma das duas metas" in hypothesis
     assert "$2/36$" not in hypothesis
-    assert "Constitui hipótese a validar em outra coorte" in conclusion
+    assert "Constitui hipótese a validar em outra base de pares" in conclusion
     assert "Recomenda-se a adoção de dois" not in conclusion
     recommendation = conclusion.split(r"\label{sec:concl-recomendacoes}")[1].split(r"\section{Validação e próximos passos}")[0]
     assert "recalibração isotônica" not in recommendation
-    assert "a validar em coorte nova" in recommendation
+    assert "a validar em nova base de pares" in recommendation
     assert "quantifica-se o custo de revisão manual" not in conclusion
     assert "sem demonstrar manutenção integral" not in conclusion
     for path in [LATEX / name for name in ("capitulo1.tex", "capitulo3.tex", "conclusao.tex",

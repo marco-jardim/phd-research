@@ -152,7 +152,7 @@ def test_new_recommendation_is_not_presented_as_an_evaluated_result():
     assert contem(recommendation, 'O LLM não deve aceitar vínculos sozinho', arquivo='text/latex/conclusao.tex')
     assert contem(text, 'nas condições avaliadas, o LLM não deve aceitar vínculos sozinho', arquivo='text/latex/conclusao.tex')
     assert 'valor que estaria subestimado se algum dos dez falsos positivos' in recommendation
-    assert 'A hipótese exige outra coorte ou período, não usados para fixar o corte nem as regras' in recommendation
+    assert 'A hipótese exige outra base de pares ou período, não usados para fixar o corte nem as regras' in recommendation
     assert 'Com ordenação e orçamento fixados antes dos desfechos e referência cega independente' in recommendation
     # "posição de precaução, não estimativa transferível" permanece no Estudo 4 (restrição à aceitação autônoma pelo LLM).
     assert 'posição de precaução' in (LATEX / 'estudo4_gzcmd.tex').read_text(encoding='utf-8')
