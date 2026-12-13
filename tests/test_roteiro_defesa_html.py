@@ -279,8 +279,8 @@ def numeros_sem_apoio_na_linha(celula_numeros: str, celula_fontes: str) -> list[
 
 EXPRESSOES_FALA = {
     "S03": ["preservado", "não foi medido", "referência operacional", "61.485"],
-    "S06": ["veio da ordem", "não da automação", "post hoc", "coorte única", "revisor perfeito simulado",
-            "coorte nova", "seis variantes", "nenhuma fusão teve intervalo da diferença inteiramente abaixo de zero",
+    "S06": ["veio da ordem", "não da automação", "post hoc", "base de pares única", "revisor perfeito simulado",
+            "nova base de pares", "seis variantes", "nenhuma fusão teve intervalo da diferença inteiramente abaixo de zero",
             "não exclui o zero"],
     "S07": ["revisora única", "sem dupla revisão", "hipótese de trabalho", "não são identificáveis",
             "delineamento"],
@@ -288,7 +288,7 @@ EXPRESSOES_FALA = {
     "S09": ["revisor é perfeito simulado", "não é acerto"],
     "S11": ["equivalência não foi demonstrada", "efeito em dados reais não foi medido"],
     "S12": ["otimistas", "inclui zero", "não fundamentam"],
-    "S13": ["mesma coorte", "não equivale a validação externa"],
+    "S13": ["mesma base", "não equivale a validação externa"],
     "S14": ["estimativa pontual", "post hoc", "sem intervalo de confiança que exclua o zero",
             "revisor perfeito simulado", "a ordem se inverte"],
     "S15": ["nenhuma fusão teve intervalo inteiramente abaixo de zero", "seis variantes",
@@ -302,10 +302,10 @@ EXPRESSOES_FALA = {
             "ordem de grandeza", "dezenas de não pares"],
     "S20": ["42,5", "95,0", "96,1", "não demonstra paridade", "raça/cor", "não foi examinada",
             "estrato do processo"],
-    "S21": ["otimistas", "seis variantes", "post hoc", "coorte única", "revisor perfeito simulado"],
+    "S21": ["otimistas", "seis variantes", "post hoc", "base de pares única", "revisor perfeito simulado"],
     "S22": ["revisora única", "não são identificáveis", "247", "revisor perfeito simulado", "post hoc"],
     "S23": ["o3", "f4", "f3", "curva de esforço", "não examinados", "só apoia",
-            "coorte nova", "hipótese de trabalho"],
+            "nova base de pares", "hipótese de trabalho"],
     "S24": ["um só extrato", "revisor perfeito simulado", "0.7.0", "experimental", "não foi publicada",
             "sem labels", "não alimentam os resultados", "dentro do ruído", "o3 e f4 dependem de",
             "altera a recomendação"],
@@ -832,7 +832,7 @@ def test_r7_mensagem_central_das_ancoras(sec):
     assert "isolada, em o3" in s23 and "em f4" in s23 and "f3" in s23
     assert any(re.search(r"\bf3\b", f.lower()) and "quando houver as macd" in f.lower()
                for f in frases(texto_fala(sec["S23"]))), "'quando houver as MACD' não preso a F3 na mesma frase"
-    assert "curva de esforço" in s23 and "coorte nova" in s23
+    assert "curva de esforço" in s23 and "nova base de pares" in s23
     s24 = texto_fala(sec["S24"]).lower()
     assert "altera a recomendação" in s24 and "o1 é a mais forte" in s24
 

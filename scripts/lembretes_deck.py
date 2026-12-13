@@ -72,7 +72,7 @@ AJUSTES = {
     "R06": ('compacto', None),
     "R07": ('', None),
     "R08": ('', None),
-    "R09": ('compacto', None),
+    "R09": ('', None),
     "R10": ('', None),
     "R11": ('', None),
     "R12": ('', None),
@@ -82,13 +82,13 @@ AJUSTES = {
     "R16": ('compacto', None),
     "R17": ('', None),
     "R18": ('compacto', None),
-    "R19": ('mini', None),
+    "R19": ('', None),
     "R20": ('', None),
     "R21": ('', None),
     "R22": ('', None),
     "R23": ('', None),
     "R24": ('', None),
-    "R25": ('compacto', None),
+    "R25": ('', None),
     "R26": ('', None),
     "S02": ('', None),
     "S03": ('', None),
@@ -109,9 +109,9 @@ AJUSTES = {
     "S18": ('', None),
     "S19": ('compacto', None),
     "S20": ('', None),
-    "S21": ('mini', 8),
+    "S21": ('mini', None),
     "S22": ('', None),
-    "S23": ('mini', 12),
+    "S23": ('mini', 8),
     "S24": ('compacto', None),
     "S25": ('', None),
     "S26": ('', None),
@@ -120,7 +120,7 @@ AJUSTES = {
 # </AJUSTES>
 # Reservas cujo corpo desceu um degrau de densidade (classe da <section>, escrita à mão no HTML) para o lembrete
 # caber inteiro: quadro -> classe de partida ("" = padrão). No máximo um degrau por quadro.
-DESCIDAS = {"R25": "denso"}
+DESCIDAS = {"R05": "", "R06": "", "R09": "", "R14": "", "R19": "denso2", "R23": "denso", "R25": "denso1"}
 DENSIDADES = ("", "denso", "denso1", "denso2", "denso3")
 DEMAIS = ("demais termos", "tecla g")      # item fixo, quando há corte
 DEMAIS = ("demais termos", "tecla g")      # item fixo, quando o orçamento retira termos

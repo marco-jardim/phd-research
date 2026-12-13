@@ -791,9 +791,9 @@ def test_h7_sintetico_glosa_duplicada_e_ausente():
 ANCORAS_HTML = [
     ("C10", "S03", ["61.485", "grey area", "referência operacional"]),
     ("C10", "S04", ["grey area", "preservando os vínculos aceitos pelo corte"]),
-    ("C01r", "S06", ["post hoc", "coorte única", "revisor perfeito simulado", "a validar",
+    ("C01r", "S06", ["post hoc", "base de pares única", "revisor perfeito simulado", "a validar",
                      "sem ic que exclua zero", "seis variantes", "nenhuma superou"]),
-    ("C12", "S06", ["post hoc", "coorte única", "revisor perfeito simulado", "a validar",
+    ("C12", "S06", ["post hoc", "base de pares única", "revisor perfeito simulado", "a validar",
                     "sem ic que exclua zero", "seis variantes", "nenhuma superou"]),
     ("C03r", "S07", ["revisora única", "sem dupla revisão", "hipótese de trabalho"]),
     ("C15", "S11", ["equivalência não demonstrada"]),
@@ -810,7 +810,7 @@ ANCORAS_HTML = [
     ("C09r", "S23", ["o3 ou f4", "f3 quando houver as macd", "curva de esforço", "não examinados", "só apoia"]),
     ("C13", "S23", ["o3 ou f4", "f3 quando houver as macd", "curva de esforço", "não examinados", "só apoia"]),
     ("C08r", "S24", ["não alteram a recomendação", "não alimentam os resultados", "o3 e f4 dependem de",
-                     "hipótese para a coorte nova"]),
+                     "hipótese para a nova base de pares"]),
     ("C02r", "S25", ["25", "dados à vista"]),
     ("C10", "S26", ["36 abaixo dele", "entre ordenar a fila e automatizar a decisão"]),
 ]
@@ -880,7 +880,7 @@ CONTEUDO_ACRESCENTADO_AO_QUADRO = [  # decisão A de 2026-11-18: conteúdo da fa
     ("S17", ["344 potenciais pares", "96 ao revisor humano", "25 aceitações", "6,4 a 34,7"]),
     ("S18", ["do asr com 11 revisões, contra 17"]),
     ("S20", ["15 dos 40 pares verdadeiros do passo 11"]),
-    ("S21", ["21 falsos positivos", "outra coorte ou diminua a subnotificação", "paridade entre subgrupos",
+    ("S21", ["21 falsos positivos", "outra base de pares ou para revisores humanos reais", "paridade entre subgrupos",
              "f3 e f4 escolhidas entre seis variantes, sem correção"]),
     ("S22", ["2.522 de maior escore", "revisão restrita a essa faixa", "o2 a o4",
              "do delineamento e da documentação disponível, não do trabalho de revisão"]),
@@ -1170,10 +1170,10 @@ def test_h11_painel_neste_quadro_antes_da_lista_alfabetica(deck, html_bruto):
     assert re.search(r"#neste-quadro[^}]*display:\s*none\s*!important", deck.style), "sem ocultar 'Neste quadro' na impressão"
 
 
-QUADROS_COM_CORTE = ["S15", "S21", "S23"]    # valor final medido no Chrome (scripts/verificar_deck_navegador.py --calibrar)
+QUADROS_COM_CORTE = ["S15", "S23"]    # valor final medido no Chrome (scripts/verificar_deck_navegador.py --calibrar)
 # Regra: mais itens que couberem em algum degrau; empate no número de itens, a letra maior (S15 e S21 mostram 4 de 5 e 8 de 10
 # em mini porque compacto e normal mostram menos itens)
-AJUSTE_DOS_CORTES = {"S15": ("mini", 4), "S21": ("mini", 8), "S23": ("mini", 12)}
+AJUSTE_DOS_CORTES = {"S15": ("mini", 4), "S23": ("mini", 8)}
 
 
 def test_h11_lembrete_inteiro_corte_so_onde_a_medicao_exige_e_com_item_fixo(deck, html_bruto):

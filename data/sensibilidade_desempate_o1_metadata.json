@@ -1,0 +1,95 @@
+{
+  "analysis": "exploratory_post_hoc",
+  "registered": false,
+  "cpu_only": true,
+  "llm_calls": 0,
+  "item": "T01 auditoria do deck de defesa 2026-12-12",
+  "seed": 20261212,
+  "rng": "numpy.default_rng PCG64",
+  "permutations": 300,
+  "rule": "prioridade aleatória independente do rótulo só dentro de blocos de escore empatado da O1; F3/F4 recalculadas com a O1 permutada (RRF 60, desempate do RRF inalterado); O3 e O3 com MACD fixas",
+  "targets": [
+    9,
+    23,
+    36
+  ],
+  "budgets": [
+    50,
+    96,
+    200,
+    400,
+    800
+  ],
+  "margin_pct": 25.0,
+  "quantiles": "P2,5/P97,5 lineares (sensibilidade, não IC)",
+  "definitions": {
+    "F3": {
+      "method": "RRF",
+      "k": 60,
+      "arms": [
+        "O3",
+        "O1",
+        "O3_MACD"
+      ]
+    },
+    "F4": {
+      "method": "RRF",
+      "k": 60,
+      "arms": [
+        "O3",
+        "O1"
+      ]
+    }
+  },
+  "below_cutoff": 61485,
+  "PAR2": 36,
+  "tie_structure": {
+    "escores_distintos": 82,
+    "blocos_empatados": 65,
+    "pares_em_blocos_empatados": 61468,
+    "maior_bloco": 55555
+  },
+  "reproduction": {
+    "expected_reviews_9_23_36": {
+      "O1": [
+        51,
+        501,
+        2521
+      ],
+      "O3": [
+        29,
+        125,
+        23443
+      ],
+      "F3": [
+        12,
+        64,
+        1777
+      ],
+      "F4": [
+        10,
+        112,
+        1387
+      ]
+    },
+    "passed": true
+  },
+  "versions": {
+    "python": "3.13.11",
+    "numpy": "2.4.2",
+    "pandas": "3.0.1"
+  },
+  "input_sha256": {
+    "data/COMPARADORSEMIDENT.csv": "48f064244c46857bd567ee78995ede83d1d434d148236b20d90f67d4438b2b65",
+    "data/pcal_ml_oof.csv": "fee001893e652539490b2db022240f9b025db9fdb31ebe68b6a53b7fc104ff4b",
+    "data/pcal_ml_oof.json": "1a0163b49a4ecd5a794aebce7fa597e190e5081f8e4a35e3ca0ef82e55748aad"
+  },
+  "code_sha256": {
+    "scripts/sensibilidade_desempate_o1.py": "70f0bfd315e4aa088add4bbdba18157f6a4e1ba8c2cdae1517e5c5ee9f6bb70e",
+    "scripts/fusao_filas.py": "8f41b556e8eee6f84ae294ee05dd9ee20cc8b26df24bb416457c35130c314ecd"
+  },
+  "output_sha256": {
+    "sensibilidade_desempate_o1.csv": "b4155542edf910d473afc0127a3c83116a6f953d903c634440459f305720f812"
+  },
+  "outputs_contain": "somente agregados; sem pair_id nem linhas por par"
+}

@@ -68,10 +68,10 @@ Para o ensaio: as siglas e os termos não consagrados que a banca precisa ter em
 
 [//]: # (VOCABULARIO)
 
-- **Abertura (S01 a S06).** Apresentados no bloco: *linkage* [S01]; vigilância do óbito [S02]; SIM [S02]; Sinan [S02]; Sinan-TB [S02]; evento sentinela [S02]; ponto de corte [S03]; par verdadeiro e não par [S03]; revisão manual [S03]; OpenRecLink [S03]; escore [S03]; potenciais pares [S03]; passo [S03]; blocagem [S03]; vínculo [S03]; *grey area* [S03]; referência operacional [S03]; CdR [S05]; fora da amostra [S05]; *bootstrap* [S05]; partição por óbito [S05]; probabilidade calibrada [S06]; IC [S06]; meta [S06]; vigilância (modo) [S06]; LLM [S06]; *post hoc* [S06]; revisor perfeito [S06]. Trazidos de blocos anteriores: nenhum.
-- **Material e medida (S07 a S10).** Apresentados no bloco: nota final [S08]; XGBoost [S08]; orçamento [S08]; curva de esforço [S09]; ASR [S09]; confirmação (modo) [S09]; sensibilidade [S09]; VPP [S09]; O1 [S10]; O3 [S10]; F3 [S10]; fusão por posição recíproca [S10]; MACD [S10]; F4 [S10]; O2 [S10]; O4 [S10]. Trazidos de blocos anteriores: ponto de corte [S03]; par verdadeiro e não par [S03]; revisão manual [S03]; OpenRecLink [S03]; escore [S03]; potenciais pares [S03]; passo [S03]; blocagem [S03]; *grey area* [S03]; referência operacional [S03]; CdR [S05]; fora da amostra [S05]; probabilidade calibrada [S06]; vigilância (modo) [S06]; LLM [S06]; revisor perfeito [S06].
-- **Resultados (S11 a S20).** Apresentados no bloco: subescores [S11]; F1 (métrica) [S12]; *Random Forest* [S12]; AUC-PR [S12]; SMOTE [S12]; *pipeline* [S12]; faixa intermediária da nota final [S13]; ROC [S13]; AUC [S13]; precisão média [S13]; filtro [S18]; NONMATCH [S18]; MATCH [S19]; sensibilidade automática [S20]. Trazidos de blocos anteriores: ponto de corte [S03]; par verdadeiro e não par [S03]; OpenRecLink [S03]; escore [S03]; potenciais pares [S03]; passo [S03]; vínculo [S03]; *grey area* [S03]; CdR [S05]; fora da amostra [S05]; partição por óbito [S05]; probabilidade calibrada [S06]; IC [S06]; meta [S06]; vigilância (modo) [S06]; LLM [S06]; *post hoc* [S06]; revisor perfeito [S06]; nota final [S08]; XGBoost [S08]; orçamento [S08]; curva de esforço [S09]; ASR [S09]; confirmação (modo) [S09]; sensibilidade [S09]; VPP [S09]; O1 [S10]; O3 [S10]; F3 [S10]; F4 [S10]; O2 [S10]; O4 [S10].
-- **Fechamento (S21 a S28).** Apresentados no bloco: subnotificação [S21]; *labels* [S24]; GZ-CMD [S24]; PyPI [S24]; desempate pelo LLM [S24]; carga humana [S26]; *expected loss* [S27]; política v3 e v3.1 [S27]. Trazidos de blocos anteriores: ponto de corte [S03]; par verdadeiro e não par [S03]; revisão manual [S03]; OpenRecLink [S03]; escore [S03]; potenciais pares [S03]; passo [S03]; vínculo [S03]; referência operacional [S03]; CdR [S05]; fora da amostra [S05]; *bootstrap* [S05]; probabilidade calibrada [S06]; IC [S06]; meta [S06]; vigilância (modo) [S06]; LLM [S06]; *post hoc* [S06]; revisor perfeito [S06]; nota final [S08]; XGBoost [S08]; orçamento [S08]; curva de esforço [S09]; ASR [S09]; sensibilidade [S09]; O1 [S10]; O3 [S10]; F3 [S10]; MACD [S10]; F4 [S10]; O2 [S10]; O4 [S10]; subescores [S11]; MATCH [S19].
+- **Abertura (S01 a S06).** Apresentados no bloco: *linkage* [S01]; vigilância do óbito [S02]; SIM [S02]; Sinan [S02]; Sinan-TB [S02]; evento sentinela [S02]; vínculo [S02]; ponto de corte [S03]; par verdadeiro e não par [S03]; revisão manual [S03]; OpenRecLink [S03]; escore [S03]; potenciais pares [S03]; passo [S03]; blocagem [S03]; *grey area* [S03]; referência operacional [S03]; CdR [S05]; fora da amostra [S05]; *bootstrap* [S05]; partição por óbito [S05]; probabilidade calibrada [S06]; IC [S06]; meta [S06]; vigilância (modo) [S06]; LLM [S06]; calibração isotônica [S06]; *post hoc* [S06]; revisor perfeito [S06]. Trazidos de blocos anteriores: nenhum.
+- **Material e medida (S07 a S10).** Apresentados no bloco: subescores [S08]; nota final [S08]; curva de esforço [S08]; *expected loss* [S08]; ASR [S09]; confirmação (modo) [S09]; sensibilidade [S09]; VPP [S09]; O1 [S10]; O3 [S10]; XGBoost [S10]; F3 [S10]; fusão por posição recíproca [S10]; MACD [S10]; F4 [S10]; O4 [S10]; O2 [S10]. Trazidos de blocos anteriores: vínculo [S02]; ponto de corte [S03]; par verdadeiro e não par [S03]; revisão manual [S03]; OpenRecLink [S03]; escore [S03]; potenciais pares [S03]; passo [S03]; blocagem [S03]; *grey area* [S03]; referência operacional [S03]; CdR [S05]; fora da amostra [S05]; probabilidade calibrada [S06]; vigilância (modo) [S06]; LLM [S06]; revisor perfeito [S06].
+- **Resultados (S11 a S20).** Apresentados no bloco: F1 (métrica) [S12]; *Random Forest* [S12]; AUC-PR [S12]; SMOTE [S12]; *pipeline* [S12]; faixa intermediária da nota final [S13]; ROC [S13]; AUC [S13]; precisão média [S13]; QW1 [S13]; orçamento [S16]; filtro [S18]; NONMATCH [S18]; MATCH [S19]; *labels* [S20]; sensibilidade automática [S20]. Trazidos de blocos anteriores: vínculo [S02]; ponto de corte [S03]; par verdadeiro e não par [S03]; OpenRecLink [S03]; escore [S03]; potenciais pares [S03]; passo [S03]; *grey area* [S03]; CdR [S05]; fora da amostra [S05]; partição por óbito [S05]; probabilidade calibrada [S06]; IC [S06]; meta [S06]; vigilância (modo) [S06]; LLM [S06]; *post hoc* [S06]; revisor perfeito [S06]; subescores [S08]; nota final [S08]; curva de esforço [S08]; ASR [S09]; confirmação (modo) [S09]; sensibilidade [S09]; VPP [S09]; O1 [S10]; O3 [S10]; XGBoost [S10]; F3 [S10]; F4 [S10]; O4 [S10]; O2 [S10].
+- **Fechamento (S21 a S28).** Apresentados no bloco: subnotificação [S21]; GZ-CMD [S24]; PyPI [S24]; desempate pelo LLM [S24]; carga humana [S26]; política v3 e v3.1 [S27]. Trazidos de blocos anteriores: vínculo [S02]; ponto de corte [S03]; par verdadeiro e não par [S03]; revisão manual [S03]; OpenRecLink [S03]; escore [S03]; potenciais pares [S03]; passo [S03]; blocagem [S03]; referência operacional [S03]; CdR [S05]; fora da amostra [S05]; *bootstrap* [S05]; probabilidade calibrada [S06]; IC [S06]; meta [S06]; vigilância (modo) [S06]; LLM [S06]; *post hoc* [S06]; revisor perfeito [S06]; subescores [S08]; nota final [S08]; curva de esforço [S08]; *expected loss* [S08]; ASR [S09]; O1 [S10]; O3 [S10]; XGBoost [S10]; F3 [S10]; MACD [S10]; F4 [S10]; O4 [S10]; O2 [S10]; orçamento [S16]; MATCH [S19]; *labels* [S20].
 
 [//]: # (/VOCABULARIO)
 
@@ -117,7 +117,7 @@ Transição: a pergunta se desdobra em cinco objetivos específicos.
 
 Perguntas prováveis: nenhuma específica.
 
-### S05. Cinco objetivos específicos, cinco passos da resposta
+### S05. Cinco objetivos específicos, cinco estudos
 
 Tempo: 60 s (meta de 130 palavras).
 
@@ -131,11 +131,11 @@ Perguntas prováveis: nenhuma específica.
 
 Tempo: 100 s (meta de 217 palavras).
 
-Nesta coorte, a redução do esforço de revisão veio da ordem em que os potenciais pares são revisados, e não da automação. Ordenar a fila pela probabilidade calibrada, isto é, estimada por um modelo que não viu os potenciais pares do mesmo óbito, exigiu menos revisões que ordenar pelo escore do OpenRecLink nas duas metas menores, isto é, nos números de pares verdadeiros a recuperar abaixo do corte, em estimativa pontual com intervalo de confiança que não exclui o zero. Só as fusões da probabilidade calibrada com o escore reduziram as revisões frente ao escore, com intervalo de confiança da diferença inteiramente abaixo de zero, nas metas de 9 e de 36 pares verdadeiros; frente à probabilidade isolada, nenhuma fusão teve intervalo da diferença inteiramente abaixo de zero. Essas fusões foram escolhidas entre seis variantes, sem correção. Já o modelo de linguagem de grande porte, na vigilância, aceitou abaixo do corte 4 pares verdadeiros e 21 falsos positivos: só apoia a revisão. Tudo isso é *post hoc*, de coorte única e sob revisor perfeito simulado, cuja revisão sempre acerta e não é acerto observado, e a validar em coorte nova.
+Nesta base de pares, a redução do esforço de revisão veio da ordem em que os potenciais pares são revisados, e não da automação. Ordenar a fila pela probabilidade calibrada, isto é, ajustada por calibração isotônica e estimada fora da amostra, com partição por óbito, exigiu menos revisões que ordenar pelo escore do OpenRecLink nas duas metas menores, isto é, nos números de pares verdadeiros a recuperar abaixo do corte, em estimativa pontual com intervalo de confiança que não exclui o zero. As fusões da probabilidade calibrada com o escore reduziram as revisões frente ao escore, com intervalo de confiança da diferença inteiramente abaixo de zero, nas metas de 9 e de 36 pares verdadeiros; frente à probabilidade isolada, nenhuma fusão teve intervalo da diferença inteiramente abaixo de zero. Essas fusões foram escolhidas entre seis variantes, sem correção, e o ganho pontual da probabilidade na vigilância depende do estimador. Já o modelo de linguagem de grande porte, na vigilância, aceitou abaixo do corte 4 pares verdadeiros e 21 falsos positivos: só apoia a revisão. Tudo isso é *post hoc*, de base de pares única e sob revisor perfeito simulado, cuja revisão sempre acerta e não é acerto observado, e a validar em nova base de pares.
 
 Transição: os dados e a referência vêm primeiro.
 
-Perguntas prováveis: Costa: multiplicidade na escolha das fusões (R07, pelo índice). Qualquer membro: o intervalo de cada diferença (R08, pelo índice).
+Perguntas prováveis: Costa: multiplicidade na escolha das fusões (R07, pelo índice) e a dependência do estimador (R06). Qualquer membro: o intervalo de cada diferença (R08, pelo índice).
 
 ### S07. Dados: três passos de blocagem e uma referência operacional de revisora única
 
@@ -167,15 +167,15 @@ Transição: as quatro filas que serão medidas vêm a seguir.
 
 Perguntas prováveis: Coeli: revisões em horas (R05, pelo índice). Bastos: a escolha da métrica (R05, pelo índice).
 
-### S10. Quatro filas ordenam os mesmos potenciais pares abaixo do corte
+### S10. O1, O3 e duas fusões ordenam os mesmos potenciais pares abaixo do corte
 
 Tempo: 60 s (meta de 130 palavras).
 
-Quatro filas ordenam os mesmos potenciais pares abaixo do corte. A O1 ordena pelo escore do OpenRecLink. A O3 ordena pela probabilidade calibrada fora da amostra, estimada por XGBoost. As outras duas são fusões por posição recíproca: em cada fila, o potencial par recebe o inverso da soma de uma constante com a sua posição, e a fusão soma esses inversos. A F4, a fusão das filas pela probabilidade e pelo escore, soma os inversos de O3 e O1, e a F3, a mesma fusão acrescida da fila pela probabilidade com as Medidas Contínuas de Diferença de Datas, as MACD, soma ainda os inversos dessa terceira fila. Na curva de esforço aparecem também a O2, a fila pela nota final do CdR, o comparador que gera os subescores, e a O4, a fila pela probabilidade recalibrada do ASR, como comparações.
+Duas filas isoladas e duas fusões ordenam os mesmos potenciais pares abaixo do corte. A O1 ordena pelo escore do OpenRecLink. A O3 ordena pela probabilidade calibrada fora da amostra, estimada por XGBoost. As outras duas são fusões por posição recíproca: em cada fila, o potencial par recebe o inverso da soma de uma constante com a sua posição, e a fusão soma esses inversos. A F4, a fusão das filas pela probabilidade e pelo escore, soma os inversos de O3 e O1, e a F3, a mesma fusão acrescida da fila pela probabilidade com as Medidas Contínuas de Diferença de Datas, as MACD, soma ainda os inversos dessa terceira fila. Na curva de esforço aparecem também a O2, a fila pela nota final do CdR, o comparador que gera os subescores, e a O4, a fila pela probabilidade recalibrada do ASR, como comparações.
 
 Transição: os resultados seguem a ordem dos objetivos, a começar pelo instrumento.
 
-Perguntas prováveis: Costa: as variantes de fusão e a multiplicidade (R07, pelo índice).
+Perguntas prováveis: Costa: as variantes de fusão e a multiplicidade (R07, pelo índice). Qualquer membro: as curvas das fusões (R20).
 
 ### S11. O CdR em Python é aberto e não equivale ao protótipo em Java
 
@@ -201,7 +201,7 @@ Perguntas prováveis: Bastos: vazamento, partição por óbito e escolha da mét
 
 Tempo: 90 s (meta de 195 palavras).
 
-Ainda no segundo objetivo, a probabilidade foi estimada por um XGBoost com 300 árvores sobre 30 atributos: a nota final e os 29 subescores do CdR, o comparador que os calcula. Fora da amostra significa que cada probabilidade vem de um modelo treinado sem os potenciais pares do mesmo óbito; a calibração ajusta os valores do modelo à frequência observada de pares verdadeiros. A avaliação deste quadro cobre a faixa intermediária da nota final do CdR, entre 5 e 9, distinta da *grey area*, que é definida pelo corte do OpenRecLink. Nela, a probabilidade calibrada teve área sob a curva ROC, a AUC, que mede a capacidade de separar pares verdadeiros de não pares, de 0,995, e precisão média de 0,862, contra 0,216 da nota final. A avaliação é fora da amostra, mas na mesma coorte, e não equivale a validação externa (reservas R06 e R22).
+Ainda no segundo objetivo, a probabilidade foi estimada por um XGBoost com 300 árvores sobre 30 atributos: a nota final e os 29 subescores do CdR, o comparador que os calcula. Fora da amostra significa que cada probabilidade vem de um modelo treinado sem os potenciais pares do mesmo óbito; a calibração ajusta os valores do modelo à frequência observada de pares verdadeiros. A avaliação deste quadro cobre a faixa intermediária da nota final do CdR, entre 5 e 9, distinta da *grey area*, que é definida pelo corte do OpenRecLink. Nela, a probabilidade calibrada teve área sob a curva ROC, a AUC, que mede a capacidade de separar pares verdadeiros de não pares, de 0,995, e precisão média de 0,862, contra 0,216 da nota final. A avaliação é fora da amostra, mas na mesma base, com hiperparâmetros do QW1, a comparação de classificadores tabulares, escolhidos nela, e não equivale a validação externa (reservas R06 e R22).
 
 Transição: com a probabilidade em mãos, o terceiro objetivo compara as filas.
 
@@ -217,7 +217,7 @@ Transição: a incerteza dessas diferenças vem a seguir.
 
 Perguntas prováveis: Costa: o ganho de O3 na vigilância depende do estimador (R06, pelo índice). Qualquer membro: a tabela completa do *bootstrap* (R08).
 
-### S15. Com IC, só as fusões com o escore reduzem as revisões frente a O1, e nenhuma supera O3
+### S15. Com IC, F3 e F4 reduziram as revisões frente a O1 nas metas de 9 e 36, sem superar O3
 
 Tempo: 120 s (meta de 260 palavras).
 
@@ -247,7 +247,7 @@ Transição: a comparação com a ordenação, na mesma carga de revisão humana
 
 Perguntas prováveis: Qualquer membro: modelos maiores e dossiê (R10); por que o arranjo sequencial e não as cascatas (R21); a política de quatro ações (R09, pelo índice). Costa: custo computacional (sem reserva; na vigilância, o ASR enviou 344 potenciais pares ao modelo, com 755 chamadas e custo estimado de US$ 0,94, e, na confirmação, 41, a US$ 0,11, pela tarifa aplicada ao consumo registrado, sem custo de pessoal nem processamento local; o QW1 rodou na plataforma Modal, em GPU NVIDIA L4).
 
-### S18. Na vigilância, a automação recupera no máximo um par verdadeiro a mais que a fila ordenada
+### S18. Na vigilância, a automação recupera no máximo um par verdadeiro a mais que O3
 
 Tempo: 110 s (meta de 238 palavras).
 
@@ -267,7 +267,7 @@ Transição: resta o quinto objetivo, a equidade.
 
 Perguntas prováveis: Qualquer membro: a medição completa, com a amostra e os intervalos (R15); o filtro de NONMATCH (R11).
 
-### S20. A perda de sensibilidade concentra-se no passo 11 e é herdada do corte
+### S20. A perda de sensibilidade concentra-se no passo 11 e é herdada do corte e do *label*
 
 Tempo: 100 s (meta de 217 palavras).
 
@@ -281,7 +281,7 @@ Perguntas prováveis: Qualquer membro: o passo 11, a raça/cor e a paridade por 
 
 Tempo: 130 s (meta de 282 palavras).
 
-A tese sustenta que a F4, a fusão das filas pela probabilidade e pelo escore, e a F3, a mesma fusão acrescida da fila pela probabilidade com as MACD, as medidas contínuas de diferença de datas, reduziram as revisões frente a O1, a fila pelo escore do OpenRecLink, nas metas de 9 e de 36 pares verdadeiros, com intervalo de confiança inteiramente abaixo de zero; ambas foram escolhidas entre seis variantes, sem correção para multiplicidade. Sustenta que a ordem da fila altera o número de revisões e que a disparidade de sensibilidade se concentra no passo 11. Sustenta ainda que, na vigilância, a automação recuperou no máximo um par verdadeiro a mais que O3, a fila pela probabilidade calibrada, com 21 falsos positivos. A tese não sustenta que a probabilidade calibrada isolada reduza as revisões, porque os intervalos incluem o zero. Não sustenta que F3 ou F4 superem O3, nem que alguma ordenação domine em todas as cargas. Não sustenta que o modelo de linguagem aceite vínculos sozinho ou reduza a carga. Não sustenta que a redução valha para outra coorte ou diminua a subnotificação, nem que haja paridade entre subgrupos demográficos. As estimativas dos Estudos 2 e 3 são otimistas. Todo o conjunto é *post hoc*, de coorte única e sob revisor perfeito simulado (reservas R07 e R14).
+A tese sustenta que a F4, a fusão das filas pela probabilidade e pelo escore, e a F3, a mesma fusão acrescida da fila pela probabilidade com as MACD, as medidas contínuas de diferença de datas, reduziram as revisões frente a O1, a fila pelo escore do OpenRecLink, nas metas de 9 e de 36 pares verdadeiros, com intervalo de confiança inteiramente abaixo de zero; ambas foram escolhidas entre seis variantes, sem correção para multiplicidade. Sustenta que a disparidade de sensibilidade se concentra no passo 11 e que o CdR, o comparador que calcula os subescores, em Python não equivale ao protótipo em Java. Sustenta ainda que, na vigilância, a automação recuperou no máximo um par verdadeiro a mais que O3, a fila pela probabilidade calibrada, com 21 falsos positivos. A tese não sustenta que a probabilidade calibrada isolada reduza as revisões, porque os intervalos incluem o zero. Não sustenta que F3 ou F4 superem O3, nem que alguma ordenação domine em todas as cargas. Não sustenta que o modelo de linguagem aceite vínculos sozinho ou reduza a carga. Não sustenta que a redução valha para outra base de pares ou para revisores humanos reais, nem que diminua a subnotificação, nem que haja paridade entre subgrupos demográficos. As estimativas dos Estudos 2 e 3 são otimistas. Todo o conjunto é *post hoc*, de base de pares única e sob revisor perfeito simulado (reservas R07 e R14).
 
 Transição: as limitações explicam por que esses limites existem.
 
@@ -291,17 +291,17 @@ Perguntas prováveis: Costa: multiplicidade (R07). Bastos: os Estudos 2 e 3 como
 
 Tempo: 100 s (meta de 217 palavras).
 
-A primeira limitação é a referência operacional. Ela resulta do corte e da revisão manual de origem, feita por revisora única, sem classificação independente e sem registro da ordem de exame, das fontes e da parada. Os 36 pares verdadeiros abaixo do corte estão entre os 2.522 potenciais pares de maior escore, padrão compatível com revisão restrita a essa faixa, o que favoreceria O1; se a revisão incorporou as evidências do CdR, o comparador que gera os subescores, o favorecimento seria da O2, a fila pela nota final, da O3, a fila pela probabilidade calibrada, e da O4, a fila pela probabilidade recalibrada do ASR, o arranjo que preserva o corte. A direção e a magnitude do viés não são identificáveis (reserva R01). A segunda é a coorte única, com 247 pares verdadeiros e 36 abaixo do corte, o que deixa os intervalos largos (reserva R08). A terceira é que o revisor humano não foi observado: todas as contagens supõem revisor perfeito simulado, e a análise é *post hoc*. Essas limitações são de delineamento e de documentação disponível, e não do trabalho de revisão de origem.
+A primeira limitação é a referência operacional. Ela resulta do corte e da revisão manual de origem, feita por revisora única, sem classificação independente e sem registro da ordem de exame, das fontes e da parada. Os 36 pares verdadeiros abaixo do corte estão entre os 2.522 potenciais pares de maior escore, padrão compatível com revisão restrita a essa faixa, o que favoreceria O1; se a revisão incorporou as evidências do CdR, o comparador que gera os subescores, o favorecimento seria da O2, a fila pela nota final, da O3, a fila pela probabilidade calibrada, e da O4, a fila pela probabilidade recalibrada do ASR, o arranjo que preserva o corte. A direção e a magnitude do viés não são identificáveis (reserva R01). A segunda é a base de pares única, com 247 pares verdadeiros e 36 abaixo do corte, o que deixa os intervalos largos (reserva R08). A terceira é que o revisor humano não foi observado: todas as contagens supõem revisor perfeito simulado, e a análise é *post hoc*. Essas limitações são de delineamento e de documentação disponível, e não do trabalho de revisão de origem.
 
 Transição: a recomendação para o serviço vem a seguir.
 
 Perguntas prováveis: Coeli: o erro da referência com revisora única (R01). Qualquer membro: os intervalos (R08).
 
-### S23. Fluxo recomendado, a validar em coorte nova
+### S23. Fluxo recomendado, a validar em nova base de pares
 
 Tempo: 130 s (meta de 282 palavras).
 
-A recomendação, a validar em coorte nova com referência cega, é preservar o corte do OpenRecLink, que aceita os potenciais pares de escore no corte ou acima. Abaixo dele, o Comparador de Registros, o CdR, calcula subescores e nota final, e o XGBoost os converte em probabilidade calibrada fora da amostra. A fila de revisão manual segue essa probabilidade, isolada, em O3, a fila pela probabilidade calibrada, ou fundida ao escore, em F4, a fusão das filas pela probabilidade e pelo escore, ou, quando houver as MACD, as medidas contínuas de diferença de datas, em F3, a mesma fusão acrescida da fila pela probabilidade com essas medidas. Nenhuma ordenação dominou em todas as cargas, e por isso a escolha se faz pela curva de esforço: o serviço traçaria a curva de cada fila sobre uma amostra revisada e adotaria a que recuperasse mais pares verdadeiros no orçamento disponível. A revisão manual vai até o orçamento humano, e a curva desta coorte não fixa o ponto de parada em outra. Os potenciais pares abaixo da parada não foram examinados e devem ser registrados como não examinados, não como não pares, e a ausência de vínculo por esgotamento do orçamento não equivale a óbito não notificado (reserva R04). O modelo de linguagem só apoia a revisão: o MATCH segue ao revisor humano. A recomendação é hipótese de trabalho, e nenhuma etapa foi validada em outra coorte.
+A recomendação, a validar em nova base de pares com referência cega, é preservar o corte do OpenRecLink, que aceita os potenciais pares de escore no corte ou acima. Abaixo dele, o Comparador de Registros, o CdR, calcula subescores e nota final, e o XGBoost os converte em probabilidade calibrada fora da amostra. A fila de revisão manual segue essa probabilidade, isolada, em O3, a fila pela probabilidade calibrada, ou fundida ao escore, em F4, a fusão das filas pela probabilidade e pelo escore, ou, quando houver as MACD, as medidas contínuas de diferença de datas, em F3, a mesma fusão acrescida da fila pela probabilidade com essas medidas. Nenhuma ordenação dominou em todas as cargas, e por isso a escolha se faz pela curva de esforço: o serviço traçaria a curva de cada fila sobre uma amostra revisada e adotaria a que recuperasse mais pares verdadeiros no orçamento disponível. A revisão manual vai até o orçamento humano, e a curva desta base não fixa o ponto de parada em outra. Os potenciais pares abaixo da parada não foram examinados e devem ser registrados como não examinados, não como não pares, e a ausência de vínculo por esgotamento do orçamento não equivale a óbito não notificado (reserva R04). O modelo de linguagem só apoia a revisão: o MATCH segue ao revisor humano. A recomendação é hipótese de trabalho, e nenhuma etapa foi validada em outra coorte.
 
 Transição: antes do critério de refutação, cabe mostrar que as explorações feitas depois dos resultados principais não alteram essa recomendação.
 
@@ -311,7 +311,7 @@ Perguntas prováveis: Coeli: a relação com a subnotificação (R04), as revis�
 
 Tempo: 60 s (meta de 130 palavras).
 
-As explorações posteriores usaram um só extrato, revisor perfeito simulado e a versão 0.7.0 do pacote, experimental e que não foi publicada no PyPI (reserva R19). As referências foram O1, a fila pelo escore do OpenRecLink, e O2, a fila pela nota final, ambas sem *labels* (a classificação de referência de cada potencial par), e O1 é a mais forte delas. Contra O1, nem a fila que reaprende com *labels* verificados nem o desempate pelo modelo de linguagem superaram a ordenação de forma consistente; o desempate entra como hipótese. O3 e F4 dependem de *labels* e não são comparáveis a essas explorações, que orientam o desenho da coorte nova, não alimentam os resultados do capítulo e têm diferenças de um a três pares em 36, dentro do ruído. Nada disso altera a recomendação.
+As explorações posteriores usaram um só extrato, revisor perfeito simulado e a versão 0.7.0 do pacote, experimental e que não foi publicada no PyPI (reserva R19). As referências foram O1, a fila pelo escore do OpenRecLink, e O2, a fila pela nota final, ambas sem *labels* (a classificação de referência de cada potencial par), e O1 é a mais forte delas. Contra O1, nem a fila que reaprende com *labels* verificados nem o desempate pelo modelo de linguagem superaram a ordenação de forma consistente; o desempate entra como hipótese. O3 e F4 dependem de *labels* e não são comparáveis a essas explorações, que orientam o desenho da nova base de pares, não alimentam os resultados do capítulo e têm diferenças de um a três pares em 36, dentro do ruído. Nada disso altera a recomendação.
 
 Transição: resta a refutação.
 
@@ -321,13 +321,13 @@ Perguntas prováveis: Qualquer membro: se a evidência dessas explorações é f
 
 Tempo: 90 s (meta de 195 palavras).
 
-A hipótese central exige outra coorte, com referência cega, e ordenação e orçamento fixados antes dos desfechos. Seria refutada se a O3, a fila pela probabilidade calibrada, não atingisse a recuperação do ASR, o arranjo que preserva o corte, com pelo menos 25% menos revisões que a O1, a fila pelo escore do OpenRecLink, pelo limite inferior do intervalo de 95% entre partições predefinidas, em cada meta, 23 na vigilância e 9 na confirmação. A margem foi escolhida com os dados à vista e não foi testada. O critério para a interpretação de que as quatro ações não acrescentam ganho material está na reserva R09. Como o intervalo da diferença entre O3 e O1 incluiu zero nas três metas, o tamanho da coorte nova deve vir de um cálculo de poder. Os próximos passos são a revisão humana observada, com dupla revisão, e a medida do tempo por revisão com e sem o modelo de linguagem, cujo efeito não foi estimado. Nenhuma dessas avaliações foi realizada.
+A hipótese central exige outra coorte, com referência cega, e ordenação e orçamento fixados antes dos desfechos. Seria refutada se a O3, a fila pela probabilidade calibrada, não atingisse a recuperação do ASR, o arranjo que preserva o corte, com pelo menos 25% menos revisões que a O1, a fila pelo escore do OpenRecLink, pelo limite inferior do intervalo de 95% entre partições predefinidas, em cada meta, 23 na vigilância e 9 na confirmação. A margem foi escolhida com os dados à vista e não foi testada. O critério para a interpretação de que as quatro ações não acrescentam ganho material está na reserva R09. Como o intervalo da diferença entre O3 e O1 incluiu zero nas três metas, o tamanho da nova base de pares deve vir de um cálculo de poder. Os próximos passos são a revisão humana observada, com dupla revisão, e a medida do tempo por revisão com e sem o modelo de linguagem, cujo efeito não foi estimado. Nenhuma dessas avaliações foi realizada.
 
 Transição: seguem as contribuições.
 
 Perguntas prováveis: Qualquer membro: a margem de 25% e as comparações secundárias (R07, pelo índice); o critério para as quatro ações (R09).
 
-### S26. Contribuições: a medida, a decomposição entre ordenação e automação, e o código aberto
+### S26. Contribuições: a medida, a decomposição entre ordenação e automação, o código aberto e os agregados
 
 Tempo: 60 s (meta de 130 palavras).
 
@@ -361,7 +361,7 @@ Perguntas prováveis: nenhuma específica; segue a discussão.
 
 Respostas curtas para quando um quadro de reserva for chamado, de duas a quatro frases. "Origem" indica os quadros principais que remetem a ela por link; as demais se chegam pelo índice (tecla `i`) ou pelo hash.
 
-### R01. Reserva: sem suposições sobre a revisão de origem, o viés de verificação da referência não é identificável
+### R01. Reserva: sem suposições sobre a revisão de origem, a direção dominante e a magnitude do viés de verificação da referência não são identificáveis
 
 Pergunta: O que garante que a referência não favorece uma das filas?
 
@@ -393,7 +393,7 @@ Origem: S23.
 
 Não, e a tese não estimou efeito sobre a subnotificação. Subnotificação é a ausência, no Sinan, do caso de pessoa cujo óbito consta no SIM, e perda de vínculo é erro do próprio *linkage*, que faz caso notificado parecer subnotificado. Abaixo do ponto de parada os potenciais pares ficam registrados como não examinados, não como não pares, e a ausência de vínculo por esgotamento do orçamento não equivale a óbito não notificado. Os 247 pares verdadeiros correspondem a 204 óbitos distintos, e o extrato, que reúne só três passos probabilísticos, não permite estimar subnotificação pela razão entre óbitos e declarações.
 
-### R05. Reserva: a unidade de esforço é a revisão; as horas são cenário, e na confirmação a ordenação pela nota final iguala ASR
+### R05. Reserva: a unidade de esforço é a revisão; as horas são cenário, e na confirmação a ordenação pela nota final domina fracamente ASR
 
 Pergunta: Quantas horas a ordenação economiza?
 
@@ -405,7 +405,7 @@ A tese não mede horas economizadas: a unidade de esforço é a revisão, e as h
 
 Pergunta: Por que XGBoost?
 
-Origem: S13.
+Origem: S06 e S13.
 
 O XGBoost veio do comparativo QW1, a comparação de classificadores tabulares na mesma base, em que teve F1 médio de 0,924 ± 0,030, contra 0,913 ± 0,029 do Random Forest, em validação cruzada 5 × 5. Isso informou a escolha, sem estabelecer superioridade da família, e as métricas fora da amostra não incorporam essa seleção. Com o Random Forest no lugar, com os hiperparâmetros do NB01, sem ajuste, o ganho pontual da O3, a fila pela probabilidade calibrada, na vigilância não se manteve, com 498 revisões contra 501 da O1, a fila pelo escore do OpenRecLink, enquanto na confirmação se manteve, com 32 contra 51.
 
@@ -465,7 +465,7 @@ Origem: S11.
 
 Não, e a equivalência não foi demonstrada. As diferenças são de três tipos: erros do protótipo corrigidos no Python, como o carregador que descarta a primeira linha das tabelas de frequência; divergências de critério em relação a Lucena (2013), como o peso de concordância 0,8 das inversões de data, que o Java segue e o Python atribui 1,0; e melhorias do Python, como os subescores de município e de endereço, estes derivados de critérios já acrescentados à versão em Java. No lote sintético de 500 pares de fronteira a nota final foi idêntica em 11,2%, com diferença de até 4 pontos, e o efeito em dados reais não foi medido. O Estudo 1 cita Paiva (2025) entre os trabalhos que usaram a versão em Java, sem atribuir a ele nenhum efeito específico.
 
-### R14. Reserva: o Estudo 3 não sustenta adoção, e a partição por óbito está no Estudo 4
+### R14. Reserva: o Estudo 3 não sustenta adoção, e a partição por óbito entrou só no controle 2×2
 
 Pergunta: Os Estudos 2 e 3 valem como evidência?
 
@@ -481,7 +481,7 @@ Origem: S19.
 
 Em amostra estratificada de 717 potenciais pares, com os 247 pares verdadeiros e até 100 não pares por faixa, o Claude Haiku 5.5 deu MATCH a 2 de 470 não pares e NONMATCH a 16 dos 36 pares verdadeiros abaixo do corte (44,4%; IC 95% de 29,5% a 60,4%). O VPP, a proporção de aceitos que são pares verdadeiros, projetado ao extrato abaixo do corte, se o modelo revisasse todos os potenciais pares, é de 2,9% (IC 95% de 0,8% a 12,1%), e não o das aceitações da política, de 16,0%, medido com a nota final visível; a comparação é só de ordem de grandeza. O número pequeno de falsos positivos vale só para essa amostra, pois no topo da ordem pela nota final o mesmo modelo deu MATCH a dezenas de não pares (reserva R16). É exploração posterior, com uma única realização do modelo, de evidência moderada para as proporções medidas diretamente e fraca para o VPP projetado.
 
-### R16. Reserva: frente a O2, o desempate pelo LLM encontrou de 2 a 6 pares verdadeiros a mais com 200 a 400 revisões, em uma realização, com IC que excluiu zero em 4 de 48 combinações
+### R16. Reserva: frente a O2, a variante apresentada do desempate pelo LLM encontrou de 2 a 6 pares verdadeiros a mais com 200 a 400 revisões, em uma realização, com IC que excluiu zero em 4 de 48 combinações
 
 Pergunta: O desempate pelo modelo de linguagem sobre a nota final do CdR ajuda?
 
@@ -505,7 +505,7 @@ Origem: S24.
 
 É moderada para os falsos positivos e falsos negativos do Claude Haiku 5.5 sem a nota final e fraca ou muito fraca para as filas com aprendizado. O falso negativo de 44,4% abaixo do corte estende o exame do dossiê, e o VPP, a proporção de aceitos que são pares verdadeiros, projetado, de força fraca, tem a mesma direção e não altera os 16,0%. A fila autocalibrável não superou a O2, a fila pela nota final, nem a O1, a fila pelo escore do OpenRecLink, a partir de 100 revisões, e o ganho da fila com aprendizado sobre O2 não se confirmou na replicação. Nada nessas explorações altera os resultados dos estudos originais, em que a redução de revisões veio da ordenação; comparar com a O3, a fila pela probabilidade calibrada, e com a F4, a fusão da probabilidade com o escore, e replicar em outro extrato ficam pendentes.
 
-### R19. Reserva: o pacote gzcmd-record-*linkage* está na versão 0.6.1 no PyPI, e a instalação não reproduz, por si só, os resultados da tese
+### R19. Reserva: o pacote gzcmd-record-linkage documentado é a versão 0.6.1, publicada no PyPI em 14 de novembro de 2026, e a instalação não reproduz, por si só, os resultados da tese
 
 Pergunta: Qual versão do pacote foi usada, e a instalação reproduz a tese?
 
@@ -517,7 +517,7 @@ O pacote gzcmd-record-linkage está na versão 0.6.1 no PyPI, publicada em 14 de
 
 Pergunta: Como se lê a curva de esforço das fusões?
 
-Origem: S16.
+Origem: S10 e S16.
 
 Cada curva dá, para a fila, as revisões necessárias para recuperar k pares verdadeiros, e menos revisões para o mesmo k indicam fila mais eficiente nessa meta. Com 96 revisões, a O1, a fila pelo escore do OpenRecLink, recupera 19, a O3, a fila pela probabilidade calibrada, 22, a F4, a fusão da probabilidade com o escore, 18, e a F3, a mesma fusão acrescida da fila pela probabilidade com as MACD, as medidas contínuas de diferença de datas, 25; os 36 exigem 2.521 revisões na O1, 23.443 na O3, 1.387 na F4 e 1.777 na F3. São valores pontuais, *post hoc*, e as fusões foram escolhidas entre variantes; nenhuma ordenação domina em todas as cargas, e nenhum intervalo de F3 ou de F4 ficou inteiramente abaixo de zero frente a O3 (reserva R08).
 
@@ -537,7 +537,7 @@ Origem: S13.
 
 As razões 1:1 e 1:5 degradaram o topo da fila: a mediana de pares verdadeiros entre os 96 primeiros foi de 13,0 e de 18,5, contra 22 sem subamostragem. As razões 1:20 e 1:50 não se distinguiram de forma demonstrável do treino sem subamostragem, com 21,0 e 22,5. Os resultados sustentam evitar 1:1 e 1:5, mas não uma razão que melhore de forma estável o topo e a calibração; é análise exploratória, as medianas são entre sementes e o treino sem subamostragem tem uma só execução.
 
-### R23. Reserva: as filas C e CM, com contexto por óbito, exigiram menos revisões que O3 pontualmente, sem vantagem demonstrada sobre F4
+### R23. Reserva: as filas C e CM, com contexto por óbito, exigiram menos revisões que O3 pontualmente; só CM teve IC abaixo de zero frente a O1, na meta de 36
 
 Pergunta: As filas com contexto por óbito, C e CM, superam F4?
 
