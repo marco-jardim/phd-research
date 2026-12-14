@@ -1,0 +1,64 @@
+<section class="quadro" id="R07" data-tipo="reserva" data-passos="2" data-termos="f4|post-hoc|f1-fila|o3|o1|f2|macd|f3|a1-e-a2|amostragem-de-thompson|revisor-perfeito|par-verdadeiro-e-nao-par|ic|bootstrap|cm-fila|orcamento">
+<header><h2 class="titulo">F4 entre seis variantes</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">F4 foi escolhida entre seis variantes, sem correção para multiplicidade, em análise <em lang="en">post hoc</em>.</p>
+<table class="tabela-reserva">
+<caption class="sr">Revisões para recuperar 9, 23 e 36 pares verdadeiros nas seis variantes de fusão</caption>
+<thead>
+<tr>
+<th scope="col">Fila</th>
+<th scope="col" style="text-align:right;">Revisões para 9</th>
+<th scope="col" style="text-align:right;">Revisões para 23</th>
+<th scope="col" style="text-align:right;">Revisões para 36</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">F1, intercala O3 e O1</th>
+<td class="num">49</td>
+<td class="num">114</td>
+<td class="num">1.787</td>
+</tr>
+<tr>
+<th scope="row">F2, intercala O3, O1 e O3 com MACD</th>
+<td class="num">21</td>
+<td class="num">112</td>
+<td class="num">1.999</td>
+</tr>
+<tr>
+<th scope="row">F3, fusão de O3, O1 e O3 com MACD</th>
+<td class="num">12</td>
+<td class="num">64</td>
+<td class="num">1.777</td>
+</tr>
+<tr>
+<th scope="row">F4, fusão de O3 e O1</th>
+<td class="num">10</td>
+<td class="num">112</td>
+<td class="num">1.387</td>
+</tr>
+<tr>
+<th scope="row">A1, amostragem de Thompson com janela (média de 200 repetições)</th>
+<td class="num">26,61</td>
+<td class="num">96,38</td>
+<td class="num">1.829,48</td>
+</tr>
+<tr>
+<th scope="row">A2, amostragem de Thompson sem janela (média de 200 repetições)</th>
+<td class="num">26,61</td>
+<td class="num">96,38</td>
+<td class="num">1.705,85</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<ul>
+<li>sob revisor perfeito simulado, as seis variantes foram avaliadas nos mesmos 36 pares verdadeiros; fixá-las antes do cálculo não constitui pré-registro</li>
+<li>o IC do <em lang="en">bootstrap</em> não incorpora a seleção <em lang="en">post hoc</em>; a verificação pode favorecer O1 na cauda</li>
+<li>na validação, F4 e CM (O3 com atributos de contexto por óbito e MACD) entram como comparações secundárias (F3 com as MACD), com ordenação, orçamento e parada declarados antes do acesso aos dados</li>
+</ul>
+</div>
+</div>
+<footer class="pe"></footer>
+</section>

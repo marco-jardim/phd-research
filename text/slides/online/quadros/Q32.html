@@ -1,0 +1,23 @@
+<section class="quadro" id="Q32" data-tipo="principal" data-bloco="III.4" data-origem="S17" data-etapas="decisao" data-passos="3" data-termos="LLM|VPP|IC|vigilância (modo)|revisor perfeito">
+<header>
+<h2 class="titulo">Na vigilância, abaixo do corte, a automação aceitou 4 pares verdadeiros e 21 falsos positivos</h2>
+</header>
+<div class="corpo cols-figura cols-unidades">
+<div class="grade-unidades" data-total="25" data-destaque="4" data-colunas="5" data-rotulo-destaque="par verdadeiro" data-rotulo-resto="falso positivo"></div>
+<div class="lateral">
+<div class="ancora" data-ancora="4-21">
+<p class="ancora-linha" data-classe="verdadeiro"><b class="valor">4</b><span class="texto-ancora">das 25 aceitações eram pares verdadeiros</span></p>
+<p class="ancora-linha" data-classe="falso"><b class="valor">21</b><span class="texto-ancora">falsos positivos</span></p>
+</div>
+<div class="taxa" data-passo="2"><p class="taxa-valor vpp-taxa">VPP de 16,0%</p><p class="taxa-ic">IC 95% de 6,4 a 34,7; subestimado se algum dos dez falsos positivos em <span class="alvo-regiao">região sem revisão documentada</span> for par verdadeiro</p></div>
+<p class="frase" data-passo="3">Nas condições avaliadas, o LLM não deve aceitar vínculos sozinho.</p>
+</div>
+</div>
+<footer class="pe">
+<p class="ressalva selo"><span class="rotulo-selo">Condições</span> <span class="cond" data-cond="registro-interno">registro interno anterior à avaliação, sem critério de sucesso</span> · <span class="cond" data-cond="leitura-negativa">leitura negativa posterior</span> · <span class="cond" data-cond="revisor-simulado">revisor perfeito simulado</span></p>
+</footer>
+<template class="aprofundamento" data-id="Q32.pictograma" data-alvo=".grade-unidades,.ancora" data-reserva="R10"><h3>25 aceitações abaixo do corte, na vigilância</h3><p>O LLM fez todas as aceitações abaixo do corte: 4 pares verdadeiros e 21 falsos positivos.</p></template>
+<template class="aprofundamento" data-id="Q32.vpp" data-alvo=".vpp-taxa" data-reserva="R10"><h3>VPP das 25 aceitações</h3><p>4 das 25 aceitações eram pares verdadeiros: VPP de 16,0%, com IC 95% de 6,4 a 34,7.</p></template>
+<template class="aprofundamento" data-id="Q32.sem-revisao" data-alvo=".alvo-regiao" data-reserva="R10"><h3>Região sem revisão documentada</h3><p>Dez dos falsos positivos estão em região sem revisão documentada; se algum deles for par verdadeiro, o VPP está subestimado.</p></template>
+<template class="aprofundamento" data-id="Q32.revisor-simulado" data-alvo="[data-cond='revisor-simulado']"><h3>Revisor perfeito simulado</h3><p>Recupera todo par verdadeiro revisado; não é acerto humano observado.</p></template>
+</section>

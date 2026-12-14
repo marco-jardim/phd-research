@@ -1,0 +1,96 @@
+<section class="quadro" id="R21" data-tipo="reserva" data-passos="2" data-termos="cascata|politica-v3-e-v3-1|sensibilidade-automatica|asr|ponto-de-corte|llm|fp|openreclink|vigilancia-modo|confirmacao-modo|potenciais-pares|par-verdadeiro-e-nao-par|par">
+<header><h2 class="titulo">Cascatas v3 e v3.1</h2></header>
+<div class="corpo">
+<div class="pagina">
+<table class="tabela-reserva">
+<caption class="sr">Corte isolado, ASR e cascatas sobre a base inteira, nos 61.696 potenciais pares e 247 pares verdadeiros</caption>
+<thead>
+<tr>
+<th scope="col">Estratégia</th>
+<th scope="col">Modo</th>
+<th scope="col" style="text-align:right;">Humano (pares)</th>
+<th scope="col" style="text-align:right;">LLM (pares)</th>
+<th scope="col" style="text-align:right;">Sensibilidade automática (%)</th>
+<th scope="col" style="text-align:right;">FP automáticos</th>
+<th scope="col" style="text-align:right;">Perdidos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><span class="nobr">OpenRecLink, corte isolado</span></th>
+<td>ambos</td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td class="num">85,4</td>
+<td class="num">0</td>
+<td class="num">36</td>
+</tr>
+<tr>
+<th scope="row"><span class="nobr">Arranjo sequencial ASR</span></th>
+<td>vigilância</td>
+<td class="num">96</td>
+<td class="num">344</td>
+<td class="num">87,0</td>
+<td class="num">21</td>
+<td class="num">13</td>
+</tr>
+<tr>
+<th scope="row"><span class="nobr">Arranjo sequencial ASR</span></th>
+<td>confirmação</td>
+<td class="num">17</td>
+<td class="num">41</td>
+<td class="num">88,7</td>
+<td class="num">4</td>
+<td class="num">27</td>
+</tr>
+<tr>
+<th scope="row"><span class="nobr">Cascata v3.1</span></th>
+<td>vigilância</td>
+<td class="num">111</td>
+<td class="num">347</td>
+<td class="num">78,5</td>
+<td class="num">34</td>
+<td class="num">15</td>
+</tr>
+<tr>
+<th scope="row"><span class="nobr">Cascata v3.1</span></th>
+<td>confirmação</td>
+<td class="num">127</td>
+<td class="num">44</td>
+<td class="num">53,4</td>
+<td class="num">0</td>
+<td class="num">28</td>
+</tr>
+<tr>
+<th scope="row"><span class="nobr">Cascata v3</span></th>
+<td>vigilância</td>
+<td class="num">61</td>
+<td class="num">1.410</td>
+<td class="num">58,3</td>
+<td class="num">35</td>
+<td class="num">91</td>
+</tr>
+<tr>
+<th scope="row"><span class="nobr">Cascata v3</span></th>
+<td>confirmação</td>
+<td class="num">25</td>
+<td class="num">435</td>
+<td class="num">40,5</td>
+<td class="num">6</td>
+<td class="num">130</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<p class="abertura-reserva">As cascatas v3.1 e v3, aplicadas à base inteira, tiveram sensibilidade automática menor que a de ASR, que preserva o corte.</p>
+<ul>
+<li>cascata: etapa de desenvolvimento anterior ao arranjo sequencial, que aplica a política de três ações (v3) e a de quatro ações (v3.1) aos 61.696 potenciais pares, sem preservar o corte</li>
+<li>na vigilância, a cascata v3.1 aceitou 194 pares verdadeiros, contra 215 de ASR; a vantagem de ASR vem inteiramente dos 211 pares que o corte já aceita, preservados por construção: a cascata não aceitou automaticamente 27 deles na vigilância e 87 na confirmação</li>
+<li>nos 36 pares verdadeiros abaixo do corte, na vigilância, ASR aceitou 4 contra 10 da cascata e perdeu 13 contra 9</li>
+<li>os 85,4% e os zero FP do corte isolado decorrem da definição de PAR = 1, que é a do próprio corte</li>
+<li>sensibilidade automática: sem revisão humana; FP: falsos positivos aceitos automaticamente</li>
+</ul>
+</div>
+</div>
+<footer class="pe"><p class="ressalva selo selo-longo"><span class="rotulo-selo">Condições</span> <span class="cond"><span>os valores descrevem decisões da cadeia</span></span> <span class="cond"><span>não o desempenho isolado do modelo</span></span> <span class="cond"><span>a sensibilidade automática observada não é projeção prospectiva</span></span> <span class="cond"><span>pois as proporções por faixa foram estimadas com respostas que a cascata reutiliza</span></span></p></footer>
+</section>

@@ -1,0 +1,26 @@
+<section class="quadro" id="Q44" data-tipo="principal" data-bloco="IV" data-origem="S23" data-etapas="orl corte acima cdr prob fila parada decisao" data-passos="6" data-termos="curva de esforço|orçamento|MACD|O3|F3|F4|LLM|MATCH|CdR|XGBoost|par verdadeiro e não par">
+<header>
+<h2 class="titulo" data-longo>Fluxo recomendado, a validar em nova base de pares</h2>
+</header>
+<div class="corpo">
+<figure class="mapa contida" data-espinha="fluxo" data-esmaecer="decisao" data-acender="orl corte acima|preserva cdr|prob|fila|parada|parada">
+<!-- ESPINHA -->
+</figure>
+<p class="caminho legenda-caminho">
+<span data-passo="4">Fila: <span class="fila" data-fila="O3" data-forma="curta"></span> ou <span class="fila" data-fila="F4" data-forma="curta"></span>, pela curva de esforço (nenhuma ordenação dominou em todas as cargas). <span class="fila" data-fila="F3" data-forma="curta"></span> quando houver as MACD.</span>
+<span data-passo="5">Revisão manual até o orçamento humano.</span>
+<span data-passo="6">Abaixo da parada: <i class="alvo-nao-examinados">não examinados</i>. O LLM só apoia a revisão.</span>
+</p>
+</div>
+<footer class="pe">
+<p class="ressalva selo"><span class="rotulo-selo">Condições</span> <span class="cond" data-cond="a-validar">a validar em nova base de pares com referência cega</span></p>
+</footer>
+<template class="aprofundamento" data-id="Q44.orl" data-alvo="[data-etapa='orl']"><h3>OpenRecLink: preservado</h3><p>O OpenRecLink aceita no corte ou acima; o fluxo preserva o corte e atua abaixo dele.</p></template>
+<template class="aprofundamento" data-id="Q44.cdr" data-alvo="[data-etapa='cdr']"><h3>CdR abaixo do corte</h3><p>O CdR calcula subescores e nota final dos potenciais pares abaixo do corte.</p></template>
+<template class="aprofundamento" data-id="Q44.xgboost" data-alvo="[data-etapa='prob']"><h3>XGBoost: probabilidade calibrada</h3><p>O XGBoost converte subescores e nota final em probabilidade calibrada fora da amostra.</p></template>
+<template class="aprofundamento" data-id="Q44.fila" data-alvo="[data-etapa='fila']"><h3>Fila: O3 ou F4</h3><p>Fila: O3 ou F4 (F3 quando houver as MACD), pela curva de esforço e entre estimadores. Nenhuma ordenação dominou em todas as cargas.</p></template>
+<template class="aprofundamento" data-id="Q44.parada" data-alvo="[data-etapa='parada']"><h3>Revisão manual até o orçamento humano</h3><p>A revisão manual vai até o orçamento humano; a curva desta base não fixa o ponto de parada em outra.</p></template>
+<template class="aprofundamento" data-id="Q44.orcamento" data-alvo="[data-passo='5']" data-reserva="R05"><h3>Orçamento humano</h3><p>Número de revisões que o serviço pode fazer.</p></template>
+<template class="aprofundamento" data-id="Q44.nao-examinados" data-alvo=".alvo-nao-examinados" data-reserva="R04"><h3>Não examinados</h3><p>Abaixo da parada, os potenciais pares são não examinados, não “não pares”. A ausência de vínculo por esgotamento do orçamento não equivale a óbito não notificado.</p></template>
+<template class="aprofundamento" data-id="Q44.decisao" data-alvo="[data-etapa='decisao']" data-reserva="R11"><h3>Decisão com LLM: só apoia</h3><p>O LLM só apoia a revisão; o <code>MATCH</code> segue ao revisor humano. O envio de dossiês a provedores externos, como nesta avaliação, não deve se estender a dados do serviço, que exigiriam modelo executado em ambiente controlado, não avaliado na tese.</p></template>
+</section>

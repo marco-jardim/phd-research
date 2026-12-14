@@ -1,0 +1,22 @@
+<section class="quadro" id="Q45" data-tipo="principal" data-bloco="IV" data-origem="S24" data-etapas="fila decisao" data-passos="4" data-termos="O1|O2|O3|F4|GZ-CMD|PyPI|desempate pelo LLM|LLM|revisor perfeito|potenciais pares">
+<header>
+<h2 class="titulo" data-longo>Explorações posteriores não alteram a recomendação</h2>
+</header>
+<div class="corpo centrado" data-fantasma>
+<p class="linha-figura" data-passo="1">Contra <span class="fila" data-fila="O1"></span>, a mais forte das referências sem <i>labels</i>, nenhuma estratégia a superou de forma consistente.</p>
+<div class="linhas-exploracao">
+<p class="frase" data-linha="1" data-passo="2">fila que reaprende com <i>labels</i> verificados: não superou <span class="fila" data-fila="O1" data-forma="curta"></span> de forma consistente</p>
+<p class="frase" data-linha="2" data-passo="3">desempate pelo LLM sobre <span class="fila" data-fila="O1" data-forma="curta"></span>: variou sem padrão consistente; hipótese para a nova base de pares</p>
+<p class="frase" data-linha="3" data-passo="4"><span class="fila" data-fila="O3" data-forma="curta"></span> e <span class="fila" data-fila="F4" data-forma="curta"></span> dependem de <i>labels</i> e não são comparáveis a essas explorações</p>
+</div>
+</div>
+<footer class="pe">
+<p class="ressalva selo"><span class="rotulo-selo">Condições</span> <span class="cond" data-cond="revisor-simulado">revisor perfeito simulado</span> · <span class="cond" data-cond="orientam">orientam o desenho da nova base de pares e não alimentam os resultados</span></p>
+<!-- GLOSSA -->
+</footer>
+<template class="aprofundamento" data-id="Q45.linha-1" data-alvo="[data-linha='1']" data-reserva="R17"><h3>Fila que reaprende com labels verificados</h3><p>Contra O1, a fila que reaprende com labels verificados não superou O1 de forma consistente: perdeu para O1 entre 96 e 400 revisões.</p></template>
+<template class="aprofundamento" data-id="Q45.linha-2" data-alvo="[data-linha='2']" data-reserva="R16"><h3>Desempate pelo LLM</h3><p>O desempate pelo LLM sobre O1 variou sem padrão consistente e entra como hipótese para a nova base de pares; diferenças de um a três pares em 36 ficam dentro do ruído.</p></template>
+<template class="aprofundamento" data-id="Q45.linha-3" data-alvo="[data-linha='3']"><h3>O3 e F4 dependem de labels</h3><p>O3 e F4 dependem de labels e não são comparáveis a essas explorações. Contra O1, a mais forte das referências sem labels, nenhuma estratégia testada a superou de forma consistente.</p></template>
+<template class="aprofundamento" data-id="Q45.selo" data-alvo="[data-cond='orientam']" data-reserva="R18"><h3>Força da evidência</h3><p>As explorações usaram um só extrato, com revisor perfeito simulado, e orientam o desenho da nova base de pares e não alimentam os resultados do capítulo.</p></template>
+<template class="aprofundamento" data-id="Q45.versao" data-alvo="[data-cond='revisor-simulado']" data-reserva="R19"><h3>Condições das explorações: versão 0.7.0</h3><p>As explorações usaram revisor perfeito simulado e a versão experimental 0.7.0 do pacote GZ-CMD, não publicada no PyPI.</p></template>
+</section>

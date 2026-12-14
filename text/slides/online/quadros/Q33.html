@@ -1,0 +1,26 @@
+<section class="quadro" id="Q33" data-tipo="principal" data-bloco="III.4" data-origem="S18" data-etapas="decisao fila" data-passos="4" data-termos="vigilância (modo)|ASR|O3|par verdadeiro e não par|post hoc|revisor perfeito">
+<header>
+<h2 class="titulo">Na vigilância, a automação recupera <span class="nobr">no máximo</span> um par verdadeiro a mais que <span class="nobr">O3</span></h2>
+</header>
+<div class="corpo corpo-comparacao centrado">
+<p class="ancora-cabeca">pares verdadeiros recuperados com 96 revisões humanas</p>
+<div class="barras" data-max="23" data-fantasma>
+<div class="barra principal" data-serie="ASR" data-tom="asr" data-valor="23" data-passo="1"><span class="rotulo-barra coluna-asr"><b>ASR</b> · arranjo sequencial recalibrado, <span class="com-llm">com LLM abaixo do corte</span></span><span class="barra-linha"><span class="barra-cheia"></span><b class="valor">23</b></span></div>
+<div class="barra principal" data-fila="O3" data-valor="22" data-passo="2"><span class="coluna-o3 rotulo-fila"><span class="fila" data-fila="O3"></span> <span class="nota-apoio">sem LLM</span></span><span class="barra-linha"><span class="barra-cheia"></span><b class="valor">22</b></span></div>
+</div>
+<div class="ancora" data-ancora="4-21" data-passo="3">
+<p class="ancora-linha" data-classe="falso"><b class="valor">21</b><span class="texto-ancora">falsos positivos que o ASR acrescenta</span></p>
+</div>
+<p class="frase" data-passo="4">Um par de diferença não sustenta superioridade.</p>
+</div>
+<footer class="pe">
+<p class="ressalva selo"><span class="rotulo-selo">Condições</span> <span class="cond" data-cond="revisor-simulado">revisor perfeito simulado</span> · <span class="cond" data-cond="post-hoc"><i>post hoc</i></span></p>
+<!-- GLOSSA -->
+</footer>
+<template class="aprofundamento" data-id="Q33.coluna-asr" data-alvo=".barra[data-serie='ASR']" data-reserva="R05"><h3>ASR na vigilância</h3><p>Com 96 revisões humanas, o ASR recupera 23 pares verdadeiros e acrescenta 21 falsos positivos.</p></template>
+<template class="aprofundamento" data-id="Q33.coluna-o3" data-alvo=".barra[data-fila='O3']" data-reserva="R05"><h3>O3: probabilidade calibrada fora da amostra</h3><p>Com as mesmas 96 revisões humanas, ordenar pela probabilidade calibrada recupera 22 pares verdadeiros, sem LLM.</p></template>
+<template class="aprofundamento" data-id="Q33.llm" data-alvo=".com-llm" data-reserva="R10"><h3>344 potenciais pares enviados ao LLM</h3><p>Na vigilância, o ASR enviou 344 potenciais pares ao LLM e 96 ao revisor humano.</p></template>
+<template class="aprofundamento" data-id="Q33.colunas" data-alvo=".barras,.ancora-cabeca" data-reserva="R05"><h3>ASR e O3 na mesma carga</h3><p>A comparação fixa a carga em 96 revisões humanas: 23 pares verdadeiros no ASR, 22 em O3.</p></template>
+<template class="aprofundamento" data-id="Q33.post-hoc" data-alvo="[data-cond='post-hoc']"><h3>post hoc</h3><p>Análise posterior, escolhida com dados à vista.</p></template>
+<template class="aprofundamento" data-id="Q33.revisor-simulado" data-alvo="[data-cond='revisor-simulado']"><h3>Revisor perfeito simulado</h3><p>Recupera todo par verdadeiro revisado; não é acerto humano observado.</p></template>
+</section>

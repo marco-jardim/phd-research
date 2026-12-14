@@ -1,0 +1,23 @@
+<section class="quadro" id="Q25" data-tipo="principal" data-bloco="III.2" data-origem="S13" data-etapas="prob" data-passos="3" data-termos="precisão média|QW1|XGBoost|AUC|ROC|subescores|nota final|probabilidade calibrada|faixa intermediária da nota final">
+<header>
+<h2 class="titulo">A probabilidade calibrada fora da amostra separa os pares na faixa intermediária da nota final</h2>
+</header>
+<div class="corpo" data-fantasma>
+<p class="legenda" data-passo="1" data-modelo="xgboost"><b>XGBoost</b> com 300 árvores sobre 30 atributos do extrato: os 29 subescores e a nota final</p>
+<div class="coluna-figura" data-passo="2" data-precisao="barras">
+<p class="ancora-cabeca">precisão média na faixa intermediária da nota final</p>
+<div class="barras em-linha rotulos-largos" data-max="1">
+<div class="barra principal" data-tom="destaque" data-valor="0,862"><span class="rotulo-barra">probabilidade calibrada</span><span class="barra-linha"><span class="barra-cheia"></span><b class="valor">0,862</b></span></div>
+<div class="barra" data-tom="neutro" data-valor="0,216"><span class="rotulo-barra">nota final</span><span class="barra-linha"><span class="barra-cheia"></span><b class="valor">0,216</b></span></div>
+</div>
+</div>
+<p class="linha-figura" data-passo="3" data-auc="roc">AUC de 0,995: a probabilidade calibrada separa os pares.</p>
+</div><footer class="pe">
+<p class="ressalva selo"><span class="rotulo-selo">Condições</span> <span class="cond" data-cond="mesma-base">mesma base, com hiperparâmetros do QW1 escolhidos nela</span> · <span class="cond" data-cond="sem-validacao-externa">não equivale a validação externa</span></p>
+<!-- GLOSSA -->
+</footer>
+<template class="aprofundamento" data-id="Q25.cartao-precisao" data-alvo="[data-precisao='barras']"><h3>Precisão média</h3><p>Resume a curva precisão-sensibilidade: 0,862 para a probabilidade calibrada, contra 0,216 para a nota final, na faixa intermediária.</p></template>
+<template class="aprofundamento" data-id="Q25.cartao-auc" data-alvo="[data-auc='roc']"><h3>AUC de 0,995</h3><p>AUC é a área sob a curva ROC e mede a capacidade de separar pares verdadeiros de não pares.</p></template>
+<template class="aprofundamento" data-id="Q25.xgboost" data-alvo="[data-modelo='xgboost']" data-reserva="R06"><h3>XGBoost</h3><p>Extreme Gradient Boosting, classificador de árvores. Os 30 atributos são os 29 subescores do CdR e a nota final.</p></template>
+<template class="aprofundamento" data-id="Q25.treinamento" data-alvo="[data-cond='mesma-base']" data-reserva="R22"><h3>Treinamento</h3><p>Cada probabilidade vem de modelo treinado sem os potenciais pares do mesmo óbito; a calibração ajusta os valores do modelo à frequência observada de pares verdadeiros.</p></template>
+</section>

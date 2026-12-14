@@ -1,0 +1,72 @@
+<section class="quadro" id="R11" data-tipo="reserva" data-passos="2" data-termos="filtro|nonmatch|o3|carga-humana|par-verdadeiro-e-nao-par|llm|vpn|ic|vigilancia-modo|revisor-perfeito|vinculo|match|unsure|orcamento|confirmacao-modo">
+<header><h2 class="titulo">Filtro de <code>NONMATCH</code></h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">O filtro de <code>NONMATCH</code> recupera mais que O3 só com a carga humana fixada e descarta pares verdadeiros.</p>
+<table class="tabela-reserva">
+<caption class="sr">Filtro de NONMATCH: pares enviados ao LLM, carga humana, recuperados e descartados</caption>
+<thead>
+<tr>
+<th scope="col" style="text-align:right;"><var>k</var> ao LLM</th>
+<th scope="col" style="text-align:right;">Carga humana <var>H</var></th>
+<th scope="col" style="text-align:right;">Recuperados</th>
+<th scope="col" style="text-align:right;">Descartados</th>
+<th scope="col" style="text-align:right;">O3, mesmo <var>H</var></th>
+<th scope="col">Valor preditivo negativo (VPN, %; IC 95%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">17</td>
+<td class="num">5</td>
+<td class="num">4</td>
+<td class="num">2</td>
+<td class="num">3</td>
+<td>83,3 (55,2 a 95,3)</td>
+</tr>
+<tr>
+<td class="num">29</td>
+<td class="num">7</td>
+<td class="num">6</td>
+<td class="num">3</td>
+<td class="num">4</td>
+<td>86,4 (66,7 a 95,3)</td>
+</tr>
+<tr>
+<td class="num">58</td>
+<td class="num">17</td>
+<td class="num">11</td>
+<td class="num">9</td>
+<td class="num">6</td>
+<td>78,0 (63,3 a 88,0)</td>
+</tr>
+<tr>
+<td class="num">96</td>
+<td class="num">22</td>
+<td class="num">13</td>
+<td class="num">9</td>
+<td class="num">6</td>
+<td>87,8 (78,5 a 93,5)</td>
+</tr>
+<tr>
+<td class="num">125</td>
+<td class="num">26</td>
+<td class="num">13</td>
+<td class="num">10</td>
+<td class="num">7</td>
+<td>89,9 (82,4 a 94,4)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<ul>
+<li>vigilância, revisor perfeito após o filtro; <code>NONMATCH</code> (decisão de não aceitar como vínculo) descarta; <code>MATCH</code> e <code>UNSURE</code> (inconclusivo) vão ao humano</li>
+<li>com <var>k</var> = 96, o filtro descarta 74 pares, nove deles verdadeiros (12,2%), proporção acima de <var>C</var><sub>H</sub>/<var>C</var><sub>FN</sub> = 0,02</li>
+<li>custo na unidade da tese: 1.172,5 no filtro (<var>H</var> = 22, mais 96 avaliações do LLM) e 796 em O3 (96 revisões); é outro critério e outro orçamento, e a conta não substitui o veredito “ajuda” registrado no protocolo</li>
+<li><var>H</var> = 22 é de uma réplica; na outra, 18 (confirmação)</li>
+<li>uso exploratório, protocolo fixado antes dos desfechos, sem validação prospectiva</li>
+</ul>
+</div>
+</div>
+<footer class="pe"></footer>
+</section>

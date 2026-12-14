@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="padrao">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--TITULO_TESE--></title>
+<style>
+/*TOKENS_CSS*/
+/*DECK_CSS*/
+</style>
+</head>
+<body>
+<div id="palco" class="palco" role="application" aria-label="Defesa de doutorado">
+<main id="quadros">
+<!--QUADROS-->
+</main>
+<div id="reservas">
+<!--RESERVAS-->
+</div>
+<button type="button" id="retorno-reserva" class="retorno-reserva" data-controle="voltar" hidden>← voltar a <span class="retorno-id"></span></button>
+<div id="cartao" class="cartao-aprof" role="dialog" aria-label="Aprofundamento" hidden></div>
+<aside id="painel-glossario" class="painel painel-glossario" role="dialog" aria-label="Glossário" hidden>
+<h2>Glossário</h2>
+<h3 id="gl-neste-titulo">Neste quadro</h3>
+<dl id="gl-neste"></dl>
+<h3>Todos os termos</h3>
+<!--GLOSSARIO-->
+</aside>
+<nav id="painel-indice" class="painel painel-indice indice" aria-label="Índice de quadros" hidden>
+<h2>Índice</h2>
+<!--INDICE-->
+</nav>
+<div id="painel-mapa" class="painel painel-mapa" role="dialog" aria-label="Mapa clicável" hidden>
+<h2>Mapa: escolha uma etapa</h2>
+<!--MAPA-->
+<p class="dica">Clique numa etapa para saltar para a abertura do bloco.</p>
+</div>
+<div id="tela-neutra" class="tela-neutra" hidden><p><!--TITULO_TESE--></p></div>
+<nav class="controles" aria-label="Controles do modo livre">
+<button type="button" data-controle="recuar">anterior</button>
+<button type="button" data-controle="avancar">próximo</button>
+<button type="button" data-controle="indice">índice</button>
+<button type="button" data-controle="glossario">glossário</button>
+<button type="button" data-controle="mapa">mapa</button>
+</nav>
+<div id="contador" class="sr" aria-live="polite"></div>
+</div>
+<script>
+/*PROTOCOLO_JS*/
+/*DECK_JS*/
+</script>
+</body>
+</html>

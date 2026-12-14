@@ -1,0 +1,25 @@
+<section class="quadro" id="Q43" data-tipo="principal" data-bloco="IV" data-origem="S22" data-etapas="grey" data-passos="2" data-termos="revisor perfeito|post hoc|IC">
+<header>
+<h2 class="titulo">Segunda e terceira limitações: base de pares única e revisor humano não observado</h2>
+</header>
+<div class="corpo centrado">
+<div class="par-cartoes" data-fantasma>
+<div class="cartao" data-cartao="base" data-passo="1">
+<p class="cartao-titulo">base de pares única</p>
+<div class="ancora compacta" data-ancora="36">
+<p class="ancora-cabeca">247 pares verdadeiros</p>
+<p class="ancora-linha" data-classe="verdadeiro"><b class="valor">36</b><span class="texto-ancora">abaixo do corte</span></p>
+</div>
+<p class="legenda"><span class="alvo-ic">IC largos</span>; o ganho pontual de <span class="fila" data-fila="O3" data-forma="curta"></span> na vigilância não se manteve com Random Forest</p>
+</div>
+<div class="cartao" data-cartao="revisor" data-passo="2">
+<p class="cartao-titulo">revisor humano não observado</p>
+<p>contagens sob revisor perfeito simulado; sensibilidade humana real não medida; análise <i>post hoc</i></p>
+</div>
+</div>
+</div>
+<footer class="pe"></footer>
+<template class="aprofundamento" data-id="Q43.cartao-base" data-alvo="[data-cartao='base']"><h3>Base de pares única</h3><p>Uma só base de pares, com 247 pares verdadeiros, 36 deles abaixo do corte. O ganho pontual de O3 na vigilância não se manteve quando o Random Forest substituiu o XGBoost: 498 revisões, contra 501 de O1.</p></template>
+<template class="aprofundamento" data-id="Q43.cartao-revisor" data-alvo="[data-cartao='revisor']"><h3>Revisor humano não observado</h3><p>As contagens supõem revisor perfeito simulado: recupera todo par verdadeiro revisado. A sensibilidade humana real não foi medida. A análise é post hoc.</p></template>
+<template class="aprofundamento" data-id="Q43.ic-largos" data-alvo=".alvo-ic" data-reserva="R08"><h3>IC largos</h3><p>Com 36 pares verdadeiros abaixo do corte, as réplicas do bootstrap variam muito; em 971 das 2.000 restaram menos de 36.</p></template>
+</section>

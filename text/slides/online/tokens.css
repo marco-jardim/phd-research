@@ -1,0 +1,36 @@
+/* tokens.css: único lugar com literais de cor, fonte, escala e duração do deck online.
+   Os componentes (deck.css) só leem variáveis. Uso: font-size: calc(var(--u) * var(--fs-corpo)); */
+:root {
+  --cor-fundo:#FFFFFF; --cor-superficie:#EEF1F4; --cor-superficie-destaque:#E3EEF7;
+  --cor-tinta:#14202B; --cor-marca:#263C50; --cor-tinta-2:#3F4B57; --cor-esmaecida:#5E6B78;
+  --cor-destaque:#0072B2; --cor-alerta:#D55E00;
+  /* fio decorativo (divisórias e trilho do progresso; nunca a única marca de uma informação) */
+  --cor-fio:#C3CCD5;
+  /* texto claro sobre --cor-marca (faixa da capa): 7,8:1 */
+  --cor-sobre-marca:#C9D7E4;
+  --cor-o1:var(--cor-tinta); --cor-o2:#A86F00; --cor-o3:#0072B2; --cor-o4:#009E73;
+  --cor-f3:#D55E00; --cor-f4:#CC79A7;
+  /* ASR: tom próprio no deck novo (o gerador e o deck antigo não mudam); distinto de F3 e do falso positivo */
+  --cor-asr:#7A4E9C;
+  --cor-par-verdadeiro:var(--cor-destaque); --cor-falso-positivo:var(--cor-alerta);
+  --fonte-titulo:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",Calibri,Lato,system-ui,sans-serif;
+  --fonte-texto:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",Calibri,Lato,system-ui,sans-serif;
+  --fonte-pequena:"Segoe UI Variable Small","Segoe UI",Calibri,system-ui,sans-serif;
+  --fonte-mono:"Cascadia Mono",Consolas,"JetBrains Mono",monospace;
+  --fonte-math:"Cambria Math",Cambria,serif;
+  --u:1cqw;
+  /* escala em unidades de palco (1u = 1% da largura): piso absoluto de 1,7u (16 px a 960 px de largura) */
+  --fs-display:16; --fs-ancora:6; --fs-numero-apoio:3.6;
+  --fs-capa:4.3; --fs-titulo:3.4; --fs-titulo-longo:2.9; --fs-subtitulo:2.8; --fs-corpo:2.6;
+  --fs-secundario:2.1; --fs-selo:1.9; --fs-tabela-reserva:1.85; --fs-minimo:1.8; --fs-piso:1.7;
+  --peso-titulo:600; --peso-numero:650; --entrelinha-titulo:1.12; --entrelinha-corpo:1.3;
+  --margem-x:5; --margem-topo:3; --cabecalho-max:11; --rodape-max:6; --calha:1.6;
+  --traco-fino:.18; --traco:.25; --traco-destaque:.35; --traco-serie:.45; --raio:.5;
+  --dur-rapida:120ms; --dur-media:200ms; --dur-max:300ms; --curva:cubic-bezier(.2,0,0,1);
+}
+@supports not (width:1cqw) {
+  :root { --u:calc(min(100vw, 100vh * 16 / 9) / 100); }
+}
+@media (prefers-reduced-motion: reduce) { :root { --dur-rapida:0ms; --dur-media:0ms; --dur-max:0ms; } }
+:root[data-animacao="desligada"] { --dur-rapida:0ms; --dur-media:0ms; --dur-max:0ms; }
+:root[data-tema="academico"] { --fonte-titulo:"Sitka Heading","Sitka Display",Cambria,Georgia,serif; }

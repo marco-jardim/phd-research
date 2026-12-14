@@ -1,0 +1,107 @@
+<section class="quadro" id="R18" data-tipo="reserva" data-passos="3" data-termos="fp|fn|llm|nota-final|dossie|ponto-de-corte|vpp|o2|o1|triagem|desempate-pelo-llm|bandit|o3|f4">
+<header><h2 class="titulo">Força da evidência das explorações</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">A evidência das explorações posteriores é moderada para o FP e o FN do LLM e fraca ou muito fraca para as filas com aprendizado.</p>
+<table class="tabela-reserva">
+<caption class="sr">Força da evidência das explorações posteriores e relação com a tese</caption>
+<thead>
+<tr>
+<th scope="col">Achado</th>
+<th scope="col">Força</th>
+<th scope="col">Relação com a tese</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">FP e FN do Claude Haiku 5.5 sem a nota final</th>
+<td>Moderada</td>
+<td>Estende o exame do dossiê; FN de 44,4% abaixo do corte</td>
+</tr>
+<tr>
+<th scope="row">VPP projetado sem a nota final</th>
+<td>Fraca</td>
+<td>Mesma direção; não altera os 16,0%</td>
+</tr>
+<tr>
+<th scope="row">Fila autocalibrável</th>
+<td>Fraca</td>
+<td>Não superou O2 nem O1 a partir de 100 revisões</td>
+</tr>
+<tr>
+<th scope="row">Triagem pelo LLM</th>
+<td>Fraca</td>
+<td>Acima de O2 na simulação e na execução real; abaixo de O1 com 100 e 200 revisões</td>
+</tr>
+<tr>
+<th scope="row">Fila com aprendizado contra O1</th>
+<td>Fraca</td>
+<td>Perde entre 96 e 400 revisões; com 50 e 800, acima, dentro do ruído com a escala de O1</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<table class="tabela-reserva">
+<caption class="sr">Força da evidência das explorações posteriores e relação com a tese</caption>
+<thead>
+<tr>
+<th scope="col">Achado</th>
+<th scope="col">Força</th>
+<th scope="col">Relação com a tese</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Ganho da fila com aprendizado sobre O2</th>
+<td>Muito fraca</td>
+<td>Não confirmado na replicação; depende da escala de partida</td>
+</tr>
+<tr>
+<th scope="row">Desempate pelo LLM</th>
+<td>Fraca</td>
+<td>Hipótese para a nova base de pares; sobre O1, de −3,5 a +5,7 em média, com cobertura de 8% a 18%</td>
+</tr>
+<tr>
+<th scope="row">LLM como atributo</th>
+<td>Fraca</td>
+<td>Supõe o LLM gratuito</td>
+</tr>
+<tr>
+<th scope="row">LLM como auditor</th>
+<td>Fraca</td>
+<td>Sem apoio nesta prevalência</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<table class="tabela-reserva">
+<caption class="sr">Força da evidência das explorações posteriores e relação com a tese</caption>
+<thead>
+<tr>
+<th scope="col">Achado</th>
+<th scope="col">Força</th>
+<th scope="col">Relação com a tese</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><em lang="en">Bandit</em> sobre faixas de posição</th>
+<td>Fraca</td>
+<td>Não superou O2 no extrato (só com a permutação do analista); sobre O1, de −10,1 a +0,4</td>
+</tr>
+<tr>
+<th scope="row">Nome da mãe ausente subponderado</th>
+<td>Muito fraca</td>
+<td>Depende de pares novos</td>
+</tr>
+<tr>
+<th scope="row">LLM reduz o tempo por revisão</th>
+<td>Pendente</td>
+<td>Exige revisores reais</td>
+</tr>
+</tbody></table>
+<p class="nota-apoio">As 12 hipóteses de engenharia de filas, avaliadas em 39 células sintéticas, tiveram 4 confirmadas, 6 refutadas, 1 inconclusiva (refutada pela letra da regra) e 1 não testável, pela classificação do relatório; as hipóteses constam de documento datado de 15 de novembro de 2026 e versionado com os resultados, sem anterioridade verificável.</p>
+</div>
+</div>
+<footer class="pe"><p class="ressalva selo selo-longo"><span class="rotulo-selo">Condições</span> <span class="cond"><span>nada nestas explorações altera os resultados dos estudos originais</span></span> <span class="cond"><span>em que a redução de revisões veio da ordenação</span></span> <span class="cond"><span>pendentes: comparar estas estratégias com O3 e F4 e replicar em outro extrato</span></span></p></footer>
+</section>

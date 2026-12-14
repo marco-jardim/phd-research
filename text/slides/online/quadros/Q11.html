@@ -1,0 +1,37 @@
+<section class="quadro" id="Q11" data-tipo="principal" data-bloco="I" data-origem="S06" data-etapas="fila decisao" data-passos="3" data-termos="IC|meta|vigilância (modo)|probabilidade calibrada|LLM">
+<header>
+<h2 class="titulo">A resposta em três achados</h2>
+</header>
+<div class="corpo">
+<div class="par-cartoes tres achados" data-fantasma>
+<div class="cartao cartao-achado cartao-1" data-passo="1" data-tom-fila="O3">
+<p class="cartao-titulo"><span class="fila" data-fila="O3"></span></p>
+<p>Menos revisões que pelo escore nas duas metas menores, em estimativa pontual.</p>
+<p class="ressalva selo selo-cartao"><span class="cond" data-cond="sem-ic"><span class="incerteza" data-estado="pontual"></span>sem IC que exclua zero</span>
+<span class="cond" data-cond="depende-estimador">na vigilância, depende do estimador</span></p>
+</div>
+<div class="cartao cartao-achado cartao-2" data-passo="2" data-tom-fila="F4">
+<p class="cartao-titulo">Fusões com o escore</p>
+<p>Com IC, menos revisões que pelo escore nas metas de 9 e 36 pares verdadeiros; nenhuma superou, com IC, a probabilidade isolada.</p>
+<p class="ressalva selo selo-cartao"><span class="cond" data-cond="seis-variantes"><span class="incerteza" data-estado="reduziu"></span>escolhidas entre seis variantes, sem correção</span></p>
+</div>
+<div class="cartao cartao-achado cartao-3" data-passo="3" data-tom="alerta">
+<p class="cartao-titulo">LLM na vigilância</p>
+<p>Aceitou, abaixo do corte:</p>
+<div class="ancora compacta" data-ancora="4-21">
+<p class="ancora-linha" data-classe="verdadeiro"><b class="valor">4</b><span class="texto-ancora">pares verdadeiros</span></p>
+<p class="ancora-linha" data-classe="falso"><b class="valor">21</b><span class="texto-ancora">falsos positivos</span></p>
+</div>
+<p class="conclusao-cartao">Só apoia a revisão.</p>
+</div>
+</div>
+</div>
+<footer class="pe">
+<p class="ressalva selo"><span class="rotulo-selo">Condições</span> <span class="cond" data-cond="post-hoc"><i>post hoc</i></span> · <span class="cond" data-cond="base-unica">base de pares única</span> · <span class="cond" data-cond="revisor-simulado">revisor perfeito simulado</span> · <span class="cond" data-cond="a-validar">a validar</span></p>
+<!-- GLOSSA -->
+</footer>
+<template class="aprofundamento" data-id="Q11.cartao-1" data-alvo=".cartao-1" data-reserva="R06"><h3>Probabilidade calibrada</h3><p>Isotônica, estimada fora da amostra, com partição por óbito. A redução é pontual: sem IC que exclua zero e, na vigilância, dependente do estimador.</p></template>
+<template class="aprofundamento" data-id="Q11.cartao-2" data-alvo=".cartao-2" data-reserva="R07"><h3>Fusões da probabilidade com o escore</h3><p>Com IC, menos revisões que pelo escore nas metas de 9 e 36 pares verdadeiros; nenhuma superou, com IC, a probabilidade isolada. Escolhidas entre seis variantes, sem correção. Na meta de 36, parte do ganho vem de priorizar a faixa de 2.522 potenciais pares de maior escore.</p></template>
+<template class="aprofundamento" data-id="Q11.cartao-2b" data-alvo=".cartao-2 .cond" data-reserva="R08"><h3>Incerteza das diferenças</h3><p>Intervalos de confiança por <i>bootstrap</i> agrupado por óbito.</p></template>
+<template class="aprofundamento" data-id="Q11.cartao-3" data-alvo=".cartao-3" data-reserva="R10"><h3>LLM na vigilância</h3><p>Na vigilância, o LLM aceitou abaixo do corte 4 pares verdadeiros e 21 falsos positivos: só apoia a revisão.</p></template>
+</section>

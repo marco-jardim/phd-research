@@ -1,0 +1,25 @@
+<section class="quadro" id="Q22" data-tipo="principal" data-bloco="III.2" data-origem="S12" data-etapas="prob" data-passos="2" data-termos="AUC-PR|F1 (métrica)|Random Forest|VPP|sensibilidade|IC">
+<header>
+<h2 class="titulo">A ordem dos classificadores depende da métrica</h2>
+</header>
+<div class="corpo centrado">
+<div class="par-cartoes podios" data-fantasma>
+<div class="cartao-numero cartao" data-passo="1" data-podio="f1">
+<p class="ancora-cabeca">no limiar de 0,5, pelo <i>F</i><sub>1</sub></p>
+<p class="resultado-podio">Random Forest (floresta aleatória): <b class="valor-apoio">0,910</b></p>
+<p class="legenda"><i>F</i><sub>1</sub>: média harmônica entre VPP e sensibilidade</p>
+</div>
+<div class="cartao-numero cartao" data-passo="2" data-podio="aucpr">
+<p class="ancora-cabeca">pela AUC-PR</p>
+<p class="resultado-podio">a regressão logística supera o Random Forest só pontualmente</p>
+<p class="legenda"><span class="incerteza" data-estado="pontual"></span> o IC da diferença inclui zero</p>
+</div>
+</div>
+</div>
+<footer class="pe">
+<p class="ressalva selo"><span class="rotulo-selo">Condições</span> <span class="cond" data-cond="otimistas">estimativas internas otimistas</span> · <span class="cond" data-cond="sem-adocao">não fundamentam adoção</span></p>
+<!-- GLOSSA -->
+</footer>
+<template class="aprofundamento" data-id="Q22.podio-f1" data-alvo="[data-podio='f1']" data-reserva="R25"><h3>Pelo F1, no limiar de 0,5</h3><p>Com IC 95%, o Random Forest não se distinguiu em F1 de cada um destes: Random Forest com SMOTE, Gradient Boosting e MLP (perceptron multicamadas). O F1 é a média harmônica entre a sensibilidade e o VPP.</p></template>
+<template class="aprofundamento" data-id="Q22.podio-aucpr" data-alvo="[data-podio='aucpr']" data-reserva="R25"><h3>Pela AUC-PR</h3><p>Random Forest, 0,9564; Random Forest com SMOTE, 0,9726; regressão logística, 0,9667. A regressão logística, com pesos de classe balanceados, tem o limiar de 0,5 mal posicionado por construção; VPP baixo nesse ponto não indica menor discriminação.</p></template>
+</section>

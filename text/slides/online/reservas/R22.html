@@ -1,0 +1,66 @@
+<section class="quadro" id="R22" data-tipo="reserva" data-passos="2" data-termos="subamostragem|par-verdadeiro-e-nao-par|ponto-de-corte|par|brier|sensibilidade|passo|calibracao-isotonica|precisao-media|ic|referencia-operacional">
+<header><h2 class="titulo">Subamostragem dos negativos</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">A subamostragem de 1:1 e de 1:5 dos negativos degradou o topo da fila; 1:20 e 1:50 não se distinguiram de forma demonstrável do treino sem subamostragem.</p>
+<table class="tabela-reserva">
+<caption class="sr">Subamostragem dos negativos no treinamento: pares verdadeiros no topo 96, Brier e sensibilidade no topo 96</caption>
+<thead>
+<tr>
+<th scope="col">Razão positivos:negativos</th>
+<th scope="col" style="text-align:right;">Pares verdadeiros abaixo do corte (PAR = 2) no topo 96, mediana [mínimo; máximo]</th>
+<th scope="col" style="text-align:right;">Brier</th>
+<th scope="col" style="text-align:right;">Sensibilidade no topo 96, passo 11 (%)</th>
+<th scope="col" style="text-align:right;">Sensibilidade no topo 96, sexo masculino (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Sem subamostragem</th>
+<td class="num">22</td>
+<td class="num">0,000629</td>
+<td class="num">64,0</td>
+<td class="num">57,7</td>
+</tr>
+<tr>
+<th scope="row">1:1</th>
+<td class="num">13,0 [8; 17]</td>
+<td class="num">0,000999</td>
+<td class="num">38,0</td>
+<td class="num">25,0</td>
+</tr>
+<tr>
+<th scope="row">1:5</th>
+<td class="num">18,5 [16; 21]</td>
+<td class="num">0,000806</td>
+<td class="num">54,0</td>
+<td class="num">46,2</td>
+</tr>
+<tr>
+<th scope="row">1:20</th>
+<td class="num">21,0 [18; 22]</td>
+<td class="num">0,000698</td>
+<td class="num">64,0</td>
+<td class="num">53,8</td>
+</tr>
+<tr>
+<th scope="row">1:50</th>
+<td class="num">22,5 [20; 24]</td>
+<td class="num">0,000648</td>
+<td class="num">66,0</td>
+<td class="num">59,6</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<ul>
+<li>subamostram-se apenas os negativos do treinamento; a prevalência original é mantida na avaliação e na calibração isotônica</li>
+<li>o treino sem subamostragem tem uma execução e cada razão, dez sementes, de modo que não há distribuição de referência para comparar as medianas</li>
+<li>com 1:50, a mediana é de 22,5 no topo 96 e de 24 no topo 125, contra 22 e 23, e a precisão média é de 0,300, contra 0,283</li>
+<li>com 1:1, a sensibilidade nos três passos e no sexo masculino cai entre 25 e 33 pontos percentuais; no feminino, a queda é de 10 pontos</li>
+<li>os resultados sustentam evitar 1:1 e 1:5; não sustentam uma razão que melhore de forma estável o topo e a calibração</li>
+</ul>
+</div>
+</div>
+<footer class="pe"><p class="ressalva selo selo-longo"><span class="rotulo-selo">Condições</span> <span class="cond"><span>análise exploratória, posterior à avaliação principal</span></span> <span class="cond"><span>medianas entre sementes</span></span> <span class="cond"><span>com mínimo e máximo entre colchetes, que não são IC</span></span> <span class="cond"><span>a linha sem subamostragem não corresponde à referência operacional</span></span></p></footer>
+</section>

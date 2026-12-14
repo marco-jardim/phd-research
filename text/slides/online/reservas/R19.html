@@ -1,0 +1,74 @@
+<section class="quadro" id="R19" data-tipo="reserva" data-passos="3" data-termos="pypi|politica-v3-e-v3-1|subamostragem|api|f1-fila|f4|a1-e-a2|bootstrap|refrec|c-fila|cm-fila|fora-da-amostra|calibracao-isotonica|neyman-e-pearson|platt-scaling|potenciais-pares|blocagem">
+<header><h2 class="titulo">Versões do pacote</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">O pacote <code>gzcmd-record-linkage</code> documentado é a versão 0.6.1, publicada no PyPI em 14 de novembro de 2026, e a instalação não reproduz, por si só, os resultados da tese.</p>
+<table class="tabela-reserva">
+<caption class="sr">Versões do pacote</caption>
+<thead>
+<tr>
+<th scope="col">Versão</th>
+<th scope="col">Situação</th>
+<th scope="col">O que acrescentou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">0.3.0</th>
+<td>anterior à 0.4.0</td>
+<td>apenas a política v3</td>
+</tr>
+<tr>
+<th scope="row">0.4.0</th>
+<td>publicada em 4 de novembro de 2026</td>
+<td>política v3.1 de quatro ações, selecionável por <code style="margin-right:-.3em;">policy_version</code>; v3 mantida como padrão para reproduzir o perfil histórico</td>
+</tr>
+<tr>
+<th scope="row">0.4.1 e 0.4.2</th>
+<td>6 e 7 de novembro de 2026</td>
+<td>correções e utilitários posteriores à 0.4.0</td>
+</tr>
+<tr>
+<th scope="row">0.5.0</th>
+<td>nunca publicada no PyPI</td>
+<td>conteúdo incluído na 0.6.0</td>
+</tr>
+<tr>
+<th scope="row">0.6.0</th>
+<td>publicada em 13 de novembro de 2026</td>
+<td>arranjo sequencial, avaliação sob restrição de tipo de erro, subamostragem e transporte para a API da Anthropic</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<table class="tabela-reserva">
+<caption class="sr">Versões do pacote</caption>
+<thead>
+<tr>
+<th scope="col">Versão</th>
+<th scope="col">Situação</th>
+<th scope="col">O que acrescentou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">0.6.1</th>
+<td>publicada no PyPI em 14 de novembro de 2026</td>
+<td>difere da 0.6.0 apenas na documentação</td>
+</tr>
+<tr>
+<th scope="row">0.7.0</th>
+<td>experimental, não publicada no PyPI (<em lang="en">tag</em> <code style="margin-right:-.3em;">v0.7.0-exp</code>)</td>
+<td>usada nas explorações posteriores; distinta da avaliada nos capítulos</td>
+</tr>
+</tbody></table>
+<h3>Módulos</h3><div class="duas-colunas"><ul><li><code>arranjo_corte</code> e <code>arranjo_robustez</code> (arranjo sequencial e estabilidade)</li><li><code>fusion</code> (F1 a F4 e A1 e A2), <code>robustness</code> (<em lang="en">bootstrap</em> por REFREC) e <code>context</code> (filas C e CM, exploratórias)</li><li><code>oof</code> (calibração isotônica aninhada fora da amostra)</li></ul><ul><li><code>np_policy</code> e <code>np_evaluation</code> (política de Neyman e Pearson)</li><li><code style="margin-right:-.3em;">subamostragem</code></li><li>para o transporte à API da Anthropic, a classe <code>AnthropicReviewer</code> (extra <code style="margin-right:-.3em;">[anthropic]</code>)</li></ul></div>
+</div>
+<div class="pagina">
+<ul>
+<li>instalação: Python 3.10 ou superior e <code style="margin-right:-.3em;">pip install gzcmd-record-linkage==0.6.1</code>; perfil histórico: <code>run_v3</code> com <code>p_cal="platt"</code> e <code>policy_version="v3"</code></li><li>não gera potenciais pares nem executa blocagem; ajuste e avaliação no mesmo conjunto não estimam desempenho independente</li>
+</ul>
+</div>
+</div>
+<footer class="pe"><p class="ressalva selo selo-longo"><span class="rotulo-selo">Condições</span> <span class="cond"><span>a instalação não fornece os modelos ajustados nem reproduz</span></span> <span class="cond"><span>por si só, os resultados da tese</span></span> <span class="cond"><span>sem exercício independente de auditoria das justificativas</span></span></p></footer>
+</section>

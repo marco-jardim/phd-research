@@ -1,0 +1,34 @@
+<section class="quadro" id="Q27" data-tipo="principal" data-bloco="III.3" data-origem="S14" data-etapas="fila parada" data-passos="4" data-termos="O1|O2|O3|O4|ASR|post hoc|IC|meta|curva de esforço">
+<header>
+<h2 class="titulo" data-longo>A ordem da fila muda o número de revisões: 125 contra 501 para 23 pares verdadeiros, estimativa pontual</h2>
+</header>
+<div class="corpo cols-figura">
+<div class="coluna-figura">
+<figure class="figura" data-figura="curva_esforco" data-revelar="O1 meta-23|O3|O2 O4|ASR">
+<!-- FIGURA:curva_esforco --><!-- /FIGURA:curva_esforco -->
+</figure>
+<p class="linha-figura" data-passo="4">Na recuperação integral a ordem se inverte.</p>
+</div>
+<div class="lateral compacta">
+<div class="ancora" data-ancora="125-501">
+<p class="ancora-cabeca">revisões para recuperar 23 pares verdadeiros<span class="alvo-estimador" data-passo="2">; na vigilância, depende do estimador</span></p>
+<div class="barras" data-max="501">
+<div class="barra" data-fila="O1" data-valor="501" data-passo="1"><span class="fila" data-fila="O1"></span><span class="barra-linha"><span class="barra-cheia"></span><b class="valor">501</b></span></div>
+<div class="barra principal" data-fila="O3" data-valor="125" data-passo="2"><span class="fila" data-fila="O3"></span><span class="barra-linha"><span class="barra-cheia"></span><b class="valor">125</b></span></div>
+</div>
+</div>
+<div class="etiquetas" data-passo="3"><span class="fila" data-fila="O2"></span><span class="fila" data-fila="O4"></span></div>
+</div>
+</div>
+<footer class="pe">
+<p class="ressalva selo"><span class="rotulo-selo">Condições</span> <span class="cond" data-cond="estimativa-pontual"><span class="incerteza" data-estado="pontual"></span>estimativa pontual</span> · <span class="cond" data-cond="sem-ic">sem IC que exclua zero</span> · <span class="cond" data-cond="post-hoc"><i>post hoc</i></span> · <span class="cond" data-cond="revisor-simulado">revisor perfeito simulado</span></p>
+<!-- GLOSSA -->
+</footer>
+<template class="aprofundamento" data-id="Q27.o1" data-alvo="[data-serie='O1'],.barra[data-fila='O1']" data-reserva="R17"><h3>O1: ordenação pelo escore do OpenRecLink</h3><p>51, 501 e 2.521 revisões para recuperar 9, 23 e 36 pares verdadeiros. O1 desempata pelo identificador do par; em 300 desempates aleatórios, O3 exigiu menos revisões que O1 nas metas de 9 e 23 em todos (análise posterior à tese).</p></template>
+<template class="aprofundamento" data-id="Q27.o3" data-alvo="[data-serie='O3'],.barra[data-fila='O3']" data-reserva="R08"><h3>O3: probabilidade calibrada fora da amostra</h3><p>29, 125 e 23.443 revisões para recuperar 9, 23 e 36 pares verdadeiros.</p></template>
+<template class="aprofundamento" data-id="Q27.o24" data-alvo="[data-serie='O2'],[data-serie='O4'],.etiquetas"><h3>O2 e O4: comparações</h3><p>O2 ordena pela nota final do CdR; O4, pela probabilidade recalibrada de ASR.</p></template>
+<template class="aprofundamento" data-id="Q27.asr" data-alvo="[data-serie='ASR']" data-reserva="R05"><h3>Pontos de ASR</h3><p>96 revisões na vigilância e 17 na confirmação, com falsos positivos e pares enviados ao LLM: na vigilância, 23 pares verdadeiros, 21 falsos positivos e 344 pares enviados ao LLM; na confirmação, 9, 4 e 41.</p></template>
+<template class="aprofundamento" data-id="Q27.estimador" data-alvo=".alvo-estimador" data-reserva="R06"><h3>Na vigilância, depende do estimador</h3><p>Com Random Forest no lugar do XGBoost, a fila pela probabilidade calibrada exigiu 498 revisões para 23 pares verdadeiros, contra 501 de O1.</p></template>
+<template class="aprofundamento" data-id="Q27.post-hoc" data-alvo="[data-cond='post-hoc']"><h3>post hoc</h3><p>Análise posterior, escolhida com dados à vista.</p></template>
+<template class="aprofundamento" data-id="Q27.revisor-simulado" data-alvo="[data-cond='revisor-simulado']"><h3>Revisor perfeito simulado</h3><p>Recupera todo par verdadeiro revisado; não é acerto humano observado.</p></template>
+</section>

@@ -1,0 +1,57 @@
+<section class="quadro" id="R25" data-tipo="reserva" data-passos="2" data-termos="f1-metrica|auc-pr|random-forest|smote|gradient-boosting|svm|ic|mlp|vpp|smotetomek|xgboost|gz-cmd|qw1|validacao-cruzada|vazamento-de-alvo|particao-por-linha|pipeline">
+<header><h2 class="titulo">Classificadores e balanceamento</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">A ordem dos classificadores depende da métrica, e as nove estratégias de balanceamento não puderam ser ordenadas.</p>
+<table class="tabela-reserva">
+<caption class="sr">F1 no limiar de 0,5 e AUC-PR dos classificadores da comparação inicial</caption>
+<thead>
+<tr>
+<th scope="col">Classificador</th>
+<th scope="col" style="text-align:right;"><var>F</var><sub>1</sub> no limiar de 0,5</th>
+<th scope="col" style="text-align:right;">AUC-PR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Random Forest</th>
+<td class="num">0,910</td>
+<td class="num">0,9564</td>
+</tr>
+<tr>
+<th scope="row">Random Forest com SMOTE</th>
+<td class="num">0,908</td>
+<td class="num">0,9726</td>
+</tr>
+<tr>
+<th scope="row">Gradient Boosting</th>
+<td class="num">0,870</td>
+<td class="num">0,9045</td>
+</tr>
+<tr>
+<th scope="row">Regressão logística</th>
+<td class="num" rowspan="3">entre 0,427 e 0,515</td>
+<td class="num">0,9667</td>
+</tr>
+<tr>
+<th scope="row">Empilhamento</th>
+<td class="num">0,9609</td>
+</tr>
+<tr>
+<th scope="row">Máquina de vetores de suporte (SVM)</th>
+<td class="num">0,5715</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<ul>
+<li>com IC 95%, o <var>F</var><sub>1</sub> do Random Forest não se distinguiu do Random Forest com SMOTE, do Gradient Boosting nem do perceptron multicamadas (MLP), e superou os da SVM, da regressão logística e do empilhamento; a AUC-PR da MLP foi de 0,9360</li>
+<li>a regressão logística, com pesos de classe balanceados, tem o limiar de 0,5 mal posicionado por construção: o VPP baixo nesse ponto não indica menor discriminação</li>
+<li>nove estratégias de balanceamento, avaliadas no Random Forest: <var>F</var><sub>1</sub> médio de 0,880 (pesos de classe balanceados) a 0,918 (SMOTETomek 0,3), sem ordenar os métodos</li>
+<li>repetidas no Random Forest e no XGBoost com os hiperparâmetros do GZ‑CMD, nenhuma elevou o <var>F</var><sub>1</sub> nem a AUC-PR com IC acima de zero</li>
+<li>QW1 (comparação posterior de classificadores tabulares), validação cruzada 5 × 5: <var>F</var><sub>1</sub> de 0,924 ± 0,030 no XGBoost e de 0,913 ± 0,029 no Random Forest; diferença não testada formalmente e sem superioridade da família</li>
+</ul>
+</div>
+</div>
+<footer class="pe"><p class="ressalva selo selo-longo"><span class="rotulo-selo">Condições</span> <span class="cond"><span>estimativas internas otimistas (vazamento de alvo</span></span> <span class="cond"><span>partição por linha e limiares escolhidos no teste)</span></span> <span class="cond"><span>não fundamentam a adoção dos <em lang="en">pipelines</em> avaliados</span></span></p></footer>
+</section>

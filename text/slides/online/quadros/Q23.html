@@ -1,0 +1,31 @@
+<section class="quadro" id="Q23" data-tipo="principal" data-bloco="III.2" data-origem="S12" data-etapas="prob" data-passos="3" data-termos="SMOTE|pipeline|partição por óbito|partição por linha|nota final">
+<header>
+<h2 class="titulo">As primeiras estimativas eram otimistas</h2>
+</header>
+<div class="corpo">
+<div class="cartao-numero par-numeros" data-passo="1">
+<p class="ancora-cabeca">o <i>F</i><sub>1</sub> do Random Forest com SMOTE</p>
+<div class="numeros-lado">
+<div class="num-lado"><p class="rotulo-num">partição por linha</p><p class="numero">0,931</p></div>
+<span class="seta-num" aria-hidden="true">→</span>
+<div class="num-lado principal"><p class="rotulo-num">partição por óbito</p><p class="numero">0,846</p></div>
+</div>
+</div>
+<div class="duas-colunas colunas-7-5" data-fantasma>
+<div class="esquema-particao" data-passo="2" data-esquema="particao">
+<p class="ancora-cabeca">por linha</p>
+<p><span class="cond">potenciais pares do mesmo óbito podem cair um no treino e outro no teste</span></p>
+<p class="ancora-cabeca">por óbito</p>
+<p><span class="cond">treino ou teste: os dois juntos</span></p>
+</div>
+<p class="nota-apoio estudo-3" data-passo="3" data-estudo="3"><b>Estudo 3:</b> a vantagem sobre a nota final reproduzia, quase inteiramente, aceitações do corte</p>
+</div>
+</div>
+<footer class="pe">
+<p class="ressalva selo"><span class="rotulo-selo">Condições</span> <span class="cond" data-cond="queda-rf-smote">queda medida no Random Forest com SMOTE</span> · <span class="cond" data-cond="sem-adocao">os estudos não fundamentam adoção dos <i>pipelines</i></span></p>
+<!-- GLOSSA -->
+</footer>
+<template class="aprofundamento" data-id="Q23.numero" data-alvo=".numero" data-reserva="R25"><h3>Queda do <i>F</i><sub>1</sub> com partição por óbito</h3><p>A queda foi medida no Random Forest com SMOTE. O otimismo vem de três fontes: indicadores de encerramento (vazamento de alvo), partição por linha e limiares escolhidos no teste.</p></template>
+<template class="aprofundamento" data-id="Q23.particao" data-alvo="[data-esquema='particao']"><h3>Partição por óbito</h3><p>O mesmo óbito fica na mesma partição: dois potenciais pares do mesmo óbito não ficam um no treino e outro no teste.</p></template>
+<template class="aprofundamento" data-id="Q23.estudo3" data-alvo="[data-estudo='3']" data-reserva="R14"><h3>Estudo 3</h3><p>No teste de 18.509 potenciais pares e 74 pares verdadeiros, o Random Forest com SMOTE detectou 67 vínculos, contra 43 da nota final de 8 ou mais; dos 27 vínculos recuperados por ele e não detectados pela nota final, 25 já eram aceitos pelo corte.</p></template>
+</section>

@@ -1,0 +1,48 @@
+<section class="quadro" id="R06" data-tipo="reserva" data-passos="2" data-termos="xgboost|qw1|o3|vigilancia-modo|subescores|nota-final|particao-por-obito|f1-metrica|random-forest|validacao-cruzada|confirmacao-modo|o1|faixa-intermediaria-da-nota-final|auc|precisao-media|ponto-de-corte|platt-scaling|f1-fila|particao-por-linha|fora-da-amostra">
+<header><h2 class="titulo">Por que XGBoost</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">O XGBoost veio do comparativo QW1, e o ganho de O3 na vigilância depende do estimador.</p>
+<table class="tabela-reserva">
+<caption class="sr">Estimador, validação e resultados que sustentam a escolha do XGBoost</caption>
+<tbody>
+<tr>
+<th scope="row" style="width:calc(var(--u)*25);">Estimador</th>
+<td>XGBoost com 300 árvores sobre 30 atributos (29 subescores e a nota final), sem identificadores, datas brutas nem a referência (Chen e Guestrin, 2016)</td>
+</tr>
+<tr>
+<th scope="row">Validação</th>
+<td>aninhada, com cinco partições externas e cinco internas agrupadas por óbito, semente 42</td>
+</tr>
+<tr>
+<th scope="row">Escolha no QW1 (comparação de classificadores tabulares)</th>
+<td><var>F</var><sub>1</sub> médio de 0,924 ± 0,030 no XGBoost e de 0,913 ± 0,029 no Random Forest, em validação cruzada 5 × 5</td>
+</tr>
+<tr>
+<th scope="row">Random Forest na curva</th>
+<td>32 revisões na confirmação (O3: 29; O1: 51) e 498 na vigilância (O3: 125; O1: 501)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<table class="tabela-reserva">
+<caption class="sr">Estimador, validação e resultados que sustentam a escolha do XGBoost</caption>
+<tbody>
+<tr>
+<th scope="row" style="width:calc(var(--u)*25);">Faixa intermediária</th>
+<td>AUC de 0,995 e precisão média de 0,862, contra 0,873 e 0,216 da nota final</td>
+</tr>
+<tr>
+<th scope="row">Abaixo do corte</th>
+<td>precisão média de 0,283 em O3 e de 0,130 em O1; AUC de 0,985 e de 0,990</td>
+</tr>
+<tr>
+<th scope="row"><em lang="en">Platt scaling</em></th>
+<td>aplicado à nota final, mantém a ordem e não acrescenta informação discriminativa</td>
+</tr>
+</tbody></table>
+<p class="nota-apoio"><strong>Condições:</strong> a diferença de F1 de cerca de 0,01 não foi testada, e os desvios-padrão descrevem a dispersão entre partições, não a incerteza da diferença; avaliação principal interna, com partição por linha, sem recalcular a validação cruzada histórica; as métricas fora da amostra não incorporam essa seleção.</p>
+</div>
+</div>
+<footer class="pe"><p class="ressalva selo selo-longo"><span class="rotulo-selo">Condições</span> <span class="cond"><span>o QW1 informou a escolha na mesma base</span></span> <span class="cond"><span>sem estabelecer superioridade da família</span></span></p></footer>
+</section>

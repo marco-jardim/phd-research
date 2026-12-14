@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 398" class="espinha" role="img" font-size="22">
+<title>Mapa do pós-processamento do linkage probabilístico</title>
+<desc>O OpenRecLink gera os potenciais pares por blocagem e decide por um ponto de corte por passo; acima dele os vínculos são aceitos e mantidos. Abaixo do corte, na grey area, o pós-processamento tem cinco componentes: a preservação do corte, a probabilidade calibrada fora da amostra (objetivo 2), a ordenação da fila e o ponto de parada pela curva de esforço (objetivo 3) e a decisão por expected loss com revisão assistida por LLM (objetivo 4). O CdR (objetivo 1) não é componente: é a entrada que fornece os subescores e a nota final à probabilidade. A equidade (objetivo 5) é transversal: examina as decisões sobre a base inteira.</desc>
+<g id="grey" data-etapa="grey" class="etapa moldura">
+<rect class="moldura-caixa" x="176" y="84" width="830" height="244" rx="14"/>
+<path class="liga" d="M541 64V72"/>
+<polygon class="ponta" points="528,71 554,71 541,84"/>
+<text class="rot-moldura" x="194" y="108">pós-processamento abaixo do corte: <tspan font-style="italic">grey area</tspan>, cinco componentes</text>
+</g>
+<g id="orl" data-etapa="orl" class="etapa origem">
+<rect class="no" x="4" y="4" width="330" height="60" rx="8"/>
+<text x="169" y="29.5">OpenRecLink:</text>
+<text x="169" y="53.5">blocagem e escore</text>
+</g>
+<g id="corte" data-etapa="corte" class="etapa origem">
+<path class="liga" d="M334 34H382"/>
+<polygon class="ponta" points="380,23 396,34 380,45"/>
+<rect class="no corte-forma" x="396" y="4" width="290" height="60" rx="30"/>
+<text x="541" y="29.5">ponto de corte por passo</text>
+<text x="541" y="53.5">(preservado)</text>
+</g>
+<g id="acima" data-etapa="acima" class="etapa origem">
+<path class="liga" d="M686 34H732"/>
+<polygon class="ponta" points="730,23 746,34 730,45"/>
+<rect class="no" x="746" y="4" width="260" height="60" rx="8"/>
+<text x="876" y="29.5">acima: vínculos</text>
+<text x="876" y="53.5">aceitos e mantidos</text>
+</g>
+<g id="cdr" data-etapa="cdr" class="etapa entrada">
+<text class="rot-entrada" x="90" y="128">entrada</text>
+<rect class="no no-entrada" x="4" y="140" width="156" height="112" rx="8"/>
+<text x="82" y="177.5">CdR:</text>
+<text x="82" y="203.5">subescores</text>
+<text x="82" y="229.5">e nota final</text>
+<path class="liga liga-entrada" d="M82 252V266H425V264"/>
+<polygon class="ponta" points="413,265 437,265 425,253"/>
+<g id="obj1" class="selo-obj"><circle cx="18" cy="136" r="16"/><text x="18" y="144">1</text></g>
+</g>
+<g id="preserva" data-etapa="preserva" class="etapa">
+<rect class="no" x="183" y="140" width="152" height="112" rx="8"/>
+<text x="259" y="190.5">preservação</text>
+<text x="259" y="216.5">do corte</text>
+</g>
+<g id="prob" data-etapa="prob" class="etapa">
+<polygon class="seta" points="336,186 347,196 336,206"/>
+<rect class="no" x="349" y="140" width="152" height="112" rx="8"/>
+<text x="425" y="168">probabilidade</text>
+<text x="425" y="193">calibrada</text>
+<text x="425" y="218">fora da</text>
+<text x="425" y="243">amostra</text>
+<g id="obj2" class="selo-obj"><circle cx="363" cy="136" r="16"/><text x="363" y="144">2</text></g>
+</g>
+<g id="fila" data-etapa="fila" class="etapa">
+<polygon class="seta" points="502,186 513,196 502,206"/>
+<rect class="no" x="515" y="140" width="152" height="112" rx="8"/>
+<text x="591" y="190.5">ordenação</text>
+<text x="591" y="216.5">da fila</text>
+<path class="fio-chamada" d="M591 252V258"/>
+<text class="chamada chamada-sim" x="591" y="285">✓ origem</text>
+<text class="chamada chamada-sim" x="591" y="309">da redução</text>
+<path class="colchete" d="M523 140V132H825V140"/>
+<g id="obj3" class="selo-obj"><circle cx="674" cy="132" r="16"/><text x="674" y="140">3</text></g>
+</g>
+<g id="parada" data-etapa="parada" class="etapa">
+<polygon class="seta" points="668,186 679,196 668,206"/>
+<rect class="no" x="681" y="140" width="152" height="112" rx="8"/>
+<text x="757" y="168">ponto de</text>
+<text x="757" y="193">parada pela</text>
+<text x="757" y="218">curva de</text>
+<text x="757" y="243">esforço</text>
+</g>
+<g id="decisao" data-etapa="decisao" class="etapa">
+<polygon class="seta" points="834,186 845,196 834,206"/>
+<rect class="no" x="847" y="140" width="152" height="112" rx="8"/>
+<text x="923" y="177.5">decisão por</text>
+<text x="923" y="203.5" font-style="italic">expected loss</text>
+<text x="923" y="229.5">com LLM</text>
+<path class="fio-chamada" d="M923 252V258"/>
+<text class="chamada chamada-nao chamada-dir" x="980" y="285">✗ não reduziu além</text>
+<text class="chamada chamada-nao chamada-dir" x="980" y="309">da ordenação</text>
+<g id="obj4" class="selo-obj"><circle cx="861" cy="136" r="16"/><text x="861" y="144">4</text></g>
+</g>
+<g id="equidade" data-etapa="equidade" class="etapa">
+<rect class="no faixa" x="4" y="338" width="1002" height="56" rx="8"/>
+<text x="505" y="360">equidade, transversal: decisões sobre a base inteira,</text>
+<text x="505" y="385">por estrato de processo e por subgrupo demográfico</text>
+<g id="obj5" class="selo-obj"><circle cx="18" cy="334" r="16"/><text x="18" y="342">5</text></g>
+</g>
+</svg>

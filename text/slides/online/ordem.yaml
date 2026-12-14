@@ -1,0 +1,112 @@
+# ordem.yaml: ordem Q01..Q50, blocos, termos de rodapé e destinos do mapa do deck online.
+# Fonte única da sequência; os fragmentos em quadros/ e reservas/ são validados contra ela.
+# `estreia`: termos do rodapé de glossário que estreiam no quadro; `retorno`: termos retomados nas aberturas.
+# `excecao_numeros`: motivo para passar de três números visíveis por passo fora de figura e de selo (T-DENS).
+titulo_tese: "Aprendizado de Máquina Aplicado ao Pós-Processamento do Linkage Probabilístico de Bases de Dados de Saúde"
+glossario_fonte: text/slides/defesa.html
+logo_ufrj: text/latex/fig_doc/logo_ufrj.jpg
+
+blocos:
+  I:     {rotulo: "I · problema",      tempo_s: 505}
+  II:    {rotulo: "II · método",       tempo_s: 245}
+  III.1: {rotulo: "III · objetivo 1",  tempo_s: 80}
+  III.2: {rotulo: "III · objetivo 2",  tempo_s: 190}
+  III.3: {rotulo: "III · objetivo 3",  tempo_s: 330}
+  III.4: {rotulo: "III · objetivo 4",  tempo_s: 300}
+  III.5: {rotulo: "III · objetivo 5",  tempo_s: 100}
+  IV:    {rotulo: "IV · fechamento",   tempo_s: 650}
+
+# etapa do mapa que cada nó do mapa clicável abre (abertura do bloco)
+mapa_destinos: {orl: Q12, corte: Q12, acima: Q12, grey: Q12, preserva: Q12, cdr: Q19, prob: Q21, fila: Q26, parada: Q26, decisao: Q30, equidade: Q37}
+
+quadros:
+  Q01: {bloco: I,     tipo: principal, origem: [S01],           tempo_s: 20,  estreia: []}
+  Q02: {bloco: I,     tipo: principal, origem: [S02],           tempo_s: 25,  estreia: [evento sentinela]}
+  Q03: {bloco: I,     tipo: principal, origem: [S02],           tempo_s: 25,  estreia: [vigilância do óbito, escore]}
+  Q04: {bloco: I,     tipo: principal, origem: [S02],           tempo_s: 20,  estreia: [vínculo]}
+  Q05: {bloco: I,     tipo: principal, origem: [S03],           tempo_s: 45,  estreia: [potenciais pares, passo]}
+  Q06: {bloco: I,     tipo: principal, origem: [S03],           tempo_s: 75,  estreia: [par verdadeiro e não par],
+        excecao_numeros: "o título traz 211, 247 e 36 (passo 1) e a caixa da grey area soma 61.485 no passo 3; os quatro valores são exigidos pela ficha e cada um entra em um passo"}
+  Q07: {bloco: I,     tipo: principal, origem: [S04],           tempo_s: 60,  estreia: []}
+  Q08: {bloco: I,     tipo: principal, origem: [S08],           tempo_s: 85,  estreia: [CdR, LLM, expected loss]}
+  Q09: {bloco: I,     tipo: principal, origem: [S05],           tempo_s: 60,  estreia: [bootstrap, fora da amostra],
+        excecao_numeros: "os números de 1 a 5 identificam objetivos e, com 'passo 11' no texto do objetivo 5, não são dados; cada passo revela uma linha da tabela"}
+  Q10: {bloco: I,     tipo: principal, origem: [S06],           tempo_s: 25,  estreia: [post hoc, revisor perfeito]}
+  Q11: {bloco: I,     tipo: principal, origem: [S06],           tempo_s: 65,  estreia: [IC, meta, vigilância (modo)],
+        excecao_numeros: "as metas 9 e 36 do cartão 2 (passo 2) e a âncora 4 e 21 do cartão 3 (passo 3) somam quatro números; cada cartão entra em um passo"}
+  Q12: {bloco: II,    tipo: abertura,  origem: [S08],           tempo_s: 10,  estreia: [], retorno: [referência operacional, potenciais pares]}
+  Q13: {bloco: II,    tipo: principal, origem: [S07],           tempo_s: 45,  estreia: []}
+  Q14: {bloco: II,    tipo: principal, origem: [S07],           tempo_s: 45,  estreia: [revisão manual]}
+  Q15: {bloco: II,    tipo: principal, origem: [S09],           tempo_s: 30,  estreia: []}
+  Q16: {bloco: II,    tipo: principal, origem: [S09],           tempo_s: 30,  estreia: [sensibilidade]}
+  Q17: {bloco: II,    tipo: principal, origem: [S10],           tempo_s: 55,  estreia: [fusão por posição recíproca, nota final, MACD]}
+  Q18: {bloco: II,    tipo: principal, origem: [S06, S09, S22, S23], tempo_s: 30, estreia: []}
+  Q19: {bloco: III.1, tipo: abertura,  origem: [S08, S05],      tempo_s: 10,  estreia: [], retorno: [CdR, subescores]}
+  Q20: {bloco: III.1, tipo: principal, origem: [S11],           tempo_s: 70,  estreia: []}
+  Q21: {bloco: III.2, tipo: abertura,  origem: [S08, S05],      tempo_s: 10,  estreia: [], retorno: [probabilidade calibrada, fora da amostra]}
+  Q22: {bloco: III.2, tipo: principal, origem: [S12],           tempo_s: 45,  estreia: [AUC-PR]}
+  Q23: {bloco: III.2, tipo: principal, origem: [S12],           tempo_s: 45,  estreia: [SMOTE, pipeline]}
+  Q24: {bloco: III.2, tipo: principal, origem: [S13],           tempo_s: 25,  estreia: []}
+  Q25: {bloco: III.2, tipo: principal, origem: [S13],           tempo_s: 65,  estreia: [precisão média, QW1],
+        excecao_numeros: "300 árvores, 30 atributos e 29 subescores são âncoras da ficha (descrição do modelo, passo 1) e somam-se às duas precisões médias e à AUC dos passos seguintes; no máximo três números novos por passo"}
+  Q26: {bloco: III.3, tipo: abertura,  origem: [S08, S05],      tempo_s: 10,  estreia: [], retorno: [curva de esforço, meta]}
+  Q27: {bloco: III.3, tipo: principal, origem: [S14],           tempo_s: 120, estreia: []}
+  Q28: {bloco: III.3, tipo: principal, origem: [S15],           tempo_s: 110, estreia: [],
+        excecao_numeros: "as medianas de F4 (−38 e −1.203) e de F3 (−35 e −894) são âncoras da ficha e somam-se às metas 9 e 36 do título; entram duas por passo (passos 3 e 4)"}
+  Q29: {bloco: III.3, tipo: principal, origem: [S16],           tempo_s: 90,  estreia: [orçamento],
+        excecao_numeros: "cada passo revela uma carga (96 revisões, 9, 23 e 36 pares) e o melhor valor dela, dois números novos por passo; a conclusão só é lida depois das quatro, que ficam visíveis"}
+  Q30: {bloco: III.4, tipo: abertura,  origem: [S08, S05],      tempo_s: 10,  estreia: [], retorno: [ASR, expected loss]}
+  Q31: {bloco: III.4, tipo: principal, origem: [S17],           tempo_s: 50,  estreia: [],
+        excecao_numeros: "o nome do modelo (Claude Haiku 5.5) traz a versão 5.5, que não é dado; com as contagens 344, 96 e 25 somam quatro números visíveis"}
+  Q32: {bloco: III.4, tipo: principal, origem: [S17],           tempo_s: 70,  estreia: [],
+        excecao_numeros: "no passo 2, a taxa e o seu IC (16,0; 6,4 a 34,7) são âncoras da ficha e somam-se à frequência natural (4, 21, 25)"}
+  Q33: {bloco: III.4, tipo: principal, origem: [S18],           tempo_s: 60,  estreia: [],
+        excecao_numeros: "no passo 4, o custo em falsos positivos (21, a âncora de Q32) acompanha a carga (96) e os dois resultados (23 e 22)"}
+  Q34: {bloco: III.4, tipo: principal, origem: [S18],           tempo_s: 50,  estreia: [confirmação (modo)],
+        excecao_numeros: "o passo 3 soma às barras (11 e 17 revisões para os mesmos 9 pares verdadeiros) a linha da revisão de fidelidade: com as mesmas 17 revisões, O3 recupera 6 (conclusao.tex, abertura: 9 contra 6); são quatro valores de uma só comparação"}
+  Q35: {bloco: III.4, tipo: principal, origem: [S19],           tempo_s: 30,  estreia: []}
+  Q36: {bloco: III.4, tipo: principal, origem: [S19],           tempo_s: 30,  estreia: [MATCH]}
+  Q37: {bloco: III.5, tipo: abertura,  origem: [S08, S05],      tempo_s: 10,  estreia: [], retorno: [passo, sensibilidade]}
+  Q38: {bloco: III.5, tipo: principal, origem: [S20],           tempo_s: 90,  estreia: [sensibilidade automática, labels],
+        excecao_numeros: "o quadro compara a sensibilidade automática por passo: os passos 6, 9 e 11, as três sensibilidades e a contagem 15 dos 40 são o dado, revelados em quatro passos com no máximo três números novos cada"}
+  Q39: {bloco: IV,    tipo: abertura,  origem: [S08],           tempo_s: 10,  estreia: [], retorno: [post hoc, revisor perfeito]}
+  Q40: {bloco: IV,    tipo: principal, origem: [S21],           tempo_s: 55,  estreia: []}
+  Q41: {bloco: IV,    tipo: principal, origem: [S21],           tempo_s: 65,  estreia: [subnotificação]}
+  Q42: {bloco: IV,    tipo: principal, origem: [S22],           tempo_s: 55,  estreia: []}
+  Q43: {bloco: IV,    tipo: principal, origem: [S22],           tempo_s: 45,  estreia: []}
+  Q44: {bloco: IV,    tipo: principal, origem: [S23],           tempo_s: 130, estreia: []}
+  Q45: {bloco: IV,    tipo: principal, origem: [S24],           tempo_s: 60,  estreia: [GZ-CMD, PyPI, desempate pelo LLM]}
+  Q46: {bloco: IV,    tipo: principal, origem: [S25],           tempo_s: 45,  estreia: [],
+        excecao_numeros: "o critério de refutação é uma frase só da tese (conclusao.tex, seção de validação): 25% menos revisões, pelo limite inferior do intervalo de 95% entre partições predefinidas, nas metas de 23 e 9; o 95 é o nível do intervalo, exigido pela revisão de fidelidade no lugar de 'IC 95%'"}
+  Q47: {bloco: IV,    tipo: principal, origem: [S25],           tempo_s: 45,  estreia: []}
+  Q48: {bloco: IV,    tipo: principal, origem: [S26],           tempo_s: 60,  estreia: [carga humana]}
+  Q49: {bloco: IV,    tipo: principal, origem: [S27],           tempo_s: 60,  estreia: [política v3 e v3.1]}
+  Q50: {bloco: IV,    tipo: principal, origem: [S28],           tempo_s: 20,  estreia: []}
+
+reservas:
+  R01: {titulo_curto: "Viés de verificação da referência", paginas: 2}
+  R02: {titulo_curto: "Pseudonimização e ética", paginas: 2}
+  R03: {titulo_curto: "Um corte por passo, não dois limiares", paginas: 2}
+  R04: {titulo_curto: "Não examinados não são óbitos não notificados", paginas: 1}
+  R05: {titulo_curto: "A unidade de esforço é a revisão", paginas: 2}
+  R06: {titulo_curto: "Por que XGBoost", paginas: 2}
+  R07: {titulo_curto: "F4 entre seis variantes", paginas: 2}
+  R08: {titulo_curto: "Bootstrap agrupado por óbito", paginas: 2}
+  R09: {titulo_curto: "Política de expected loss: quatro ações", paginas: 2}
+  R10: {titulo_curto: "Quatro modelos de linguagem", paginas: 2}
+  R11: {titulo_curto: "Filtro de NONMATCH", paginas: 2}
+  R12: {titulo_curto: "Equidade por passo, sexo e encerramento", paginas: 2}
+  R13: {titulo_curto: "CdR em Python e protótipo em Java", paginas: 2}
+  R14: {titulo_curto: "Estudo 3 e partição por óbito", paginas: 2}
+  R15: {titulo_curto: "Claude Haiku 5.5 com a nota final oculta", paginas: 3}
+  R16: {titulo_curto: "Desempate pelo LLM frente a O2", paginas: 2}
+  R17: {titulo_curto: "Explorações contra O1", paginas: 3}
+  R18: {titulo_curto: "Força da evidência das explorações", paginas: 3}
+  R19: {titulo_curto: "Versões do pacote", paginas: 3}
+  R20: {titulo_curto: "Curvas de esforço das fusões", paginas: 2}
+  R21: {titulo_curto: "Cascatas v3 e v3.1", paginas: 2}
+  R22: {titulo_curto: "Subamostragem dos negativos", paginas: 2}
+  R23: {titulo_curto: "Filas C e CM", paginas: 2}
+  R24: {titulo_curto: "Importância por SHAP", paginas: 2}
+  R25: {titulo_curto: "Classificadores e balanceamento", paginas: 2}
+  R26: {titulo_curto: "Posição na literatura", paginas: 3}

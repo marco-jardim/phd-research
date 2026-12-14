@@ -1,0 +1,19 @@
+<section class="quadro" id="Q08" data-tipo="principal" data-bloco="I" data-origem="S08" data-etapas="orl corte" data-sem-mini="1" data-passos="3" data-termos="CdR|LLM|expected loss">
+<header>
+<h2 class="titulo">O corte é preservado; <span class="nobr">o pós-processamento</span> atua abaixo dele</h2>
+</header>
+<div class="corpo">
+<figure class="mapa" data-espinha="completo" data-revelar-etapas="orl corte acima|grey preserva cdr prob fila parada decisao|equidade">
+<!-- ESPINHA -->
+</figure>
+</div>
+<footer class="pe"><!-- GLOSSA --></footer>
+<template class="aprofundamento" data-id="Q08.orl" data-alvo="[data-etapa='orl']"><h3>OpenRecLink: blocagem e escore</h3><p>O programa gera os potenciais pares por blocagem e calcula o escore de cada um.</p></template>
+<template class="aprofundamento" data-id="Q08.corte" data-alvo="[data-etapa='corte']" data-reserva="R03"><h3>Ponto de corte por passo, preservado</h3><p>Um ponto de corte por passo de blocagem separa o que o OpenRecLink aceita como vínculo do que segue para revisão manual. A tese o preserva.</p></template>
+<template class="aprofundamento" data-id="Q08.cdr" data-alvo="[data-etapa='cdr']"><h3>CdR: subescores e nota final</h3><p>O Comparador de Registros, reimplementado em Python e em código aberto, calcula subescores por campo e a nota final de cada potencial par.</p></template>
+<template class="aprofundamento" data-id="Q08.prob" data-alvo="[data-etapa='prob']"><h3>Probabilidade calibrada fora da amostra</h3><p>Estimativa da probabilidade de par verdadeiro por classificador, calibrada fora da amostra, com partição por óbito.</p></template>
+<template class="aprofundamento" data-id="Q08.fila" data-alvo="[data-etapa='fila']"><h3>Ordenação da fila</h3><p>Define a ordem em que os potenciais pares abaixo do corte chegam à revisão manual.</p></template>
+<template class="aprofundamento" data-id="Q08.parada" data-alvo="[data-etapa='parada']"><h3>Ponto de parada pela curva de esforço</h3><p>Onde a revisão manual termina, escolhido pela curva de esforço conforme o orçamento humano.</p></template>
+<template class="aprofundamento" data-id="Q08.decisao" data-alvo="[data-etapa='decisao']" data-reserva="R09"><h3>Decisão por <i>expected loss</i> com LLM</h3><p>Para cada potencial par, a política escolhe a ação de menor <i>expected loss</i>: aceitar, rejeitar, enviar ao LLM ou ao revisor humano.</p></template>
+<template class="aprofundamento" data-id="Q08.equidade" data-alvo="[data-etapa='equidade']"><h3>Equidade, transversal</h3><p>Decisões sobre a base inteira, examinadas por estrato de processo e por subgrupo demográfico.</p></template>
+</section>

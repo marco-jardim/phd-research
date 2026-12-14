@@ -1,0 +1,46 @@
+<section class="quadro" id="R09" data-tipo="reserva" data-passos="2" data-termos="expected-loss|potenciais-pares|vinculo|llm|probabilidade-calibrada|par-verdadeiro-e-nao-par|nota-final|vigilancia-modo|confirmacao-modo|revisor-perfeito|orcamento|asr|o3|carga-humana">
+<header><h2 class="titulo">Política de <em lang="en">expected loss</em>: quatro ações</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">A política de <em lang="en">expected loss</em> escolhe, para cada potencial par, entre quatro ações.</p>
+<table class="tabela-reserva">
+<caption class="sr">As quatro ações e a respectiva expected loss</caption>
+<thead>
+<tr>
+<th scope="col">Ação</th>
+<th scope="col"><em lang="en">expected loss</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">aceitar como vínculo (<var>M</var>)</th>
+<td>(1 − <var>p</var>) <var>C</var><sub>FP</sub></td>
+</tr>
+<tr>
+<th scope="row">rejeitar (<var>N</var>)</th>
+<td><var>p</var> <var>C</var><sub>FN</sub></td>
+</tr>
+<tr>
+<th scope="row">revisão humana (<var>H</var>)</th>
+<td><var>C</var><sub>H</sub> + <var>p</var> <var>e</var><sub>FN,h</sub> <var>C</var><sub>FN</sub> + (1 − <var>p</var>) <var>e</var><sub>FP,h</sub> <var>C</var><sub>FP</sub></td>
+</tr>
+<tr>
+<th scope="row">revisão por LLM (<var>L</var>)</th>
+<td><var>C</var><sub>LLM</sub> + <var>p</var> <var>e</var><sub>FN</sub> <var>C</var><sub>FN</sub> + (1 − <var>p</var>) <var>e</var><sub>FP</sub> <var>C</var><sub>FP</sub> + <var>u</var> ℒ<sub>H</sub>(<var>p</var>)</td>
+</tr>
+</tbody></table>
+<ul>
+<li><var>p</var>: probabilidade calibrada de par verdadeiro; a decisão é a ação de menor <em lang="en">expected loss</em></li>
+</ul>
+</div>
+<div class="pagina">
+<ul>
+<li>guardas: nota final abaixo de 5 rejeita; nota final de 9 ou mais com <var>p</var> ≥ 0,9 aceita</li>
+<li>custos: <var>C</var><sub>H</sub> = 1 e <var>C</var><sub>LLM</sub> = 0,005; <var>C</var><sub>FP</sub>/<var>C</var><sub>FN</sub> de 10/50 na vigilância e de 100/20 na confirmação; erro humano hipotético de 0,05</li>
+<li>com revisor perfeito, a ordenação com parada por orçamento coincide com a regra de duas ações; isso não é evidência a favor das quatro</li>
+<li>a interpretação de que as quatro ações não acrescentam ganho seria refutada se ASR recuperasse mais pares verdadeiros que O3 na mesma carga humana, por diferença superior à amplitude entre réplicas de partições predefinidas, em outra base de pares; nenhuma dessas avaliações foi realizada</li>
+</ul>
+</div>
+</div>
+<footer class="pe"></footer>
+</section>

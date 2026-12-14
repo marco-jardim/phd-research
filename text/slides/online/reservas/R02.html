@@ -1,0 +1,47 @@
+<section class="quadro" id="R02" data-tipo="reserva" data-passos="2" data-termos="caae|qw1|dossie|api|refrec|sim|comprec|sinan-tb|pair-id|passo|lgpd">
+<header><h2 class="titulo">Pseudonimização e ética</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">O extrato é pseudonimizado, não anônimo, e parte do processamento ocorreu fora da instituição.</p>
+<table class="tabela-reserva">
+<caption class="sr">Aspectos éticos e de proteção de dados</caption>
+<tbody>
+<tr>
+<th scope="row" style="width:calc(var(--u)*25);">Pareceres</th>
+<td>Comitê de Ética em Pesquisa do IESC-UFRJ (CAAE 43856720.1.0000.5286) e da Secretaria Municipal de Saúde do Rio de Janeiro (CAAE 43856720.1.3001.5279)</td>
+</tr>
+<tr>
+<th scope="row">Extrato</th>
+<td>sem nomes, nome da mãe ou endereço nominal, com quase-identificadores; o autor não teve acesso às bases nominais</td>
+</tr>
+<tr>
+<th scope="row">Fora da instituição</th>
+<td>extrato pseudonimizado, com datas completas e identificadores internos, na plataforma Modal (experimentos QW1, comparação de classificadores tabulares); dossiês de revisão a interfaces de programação (APIs) externas: Anthropic, OpenCode Go, Levanto, Fireworks AI e OpenAI</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<table class="tabela-reserva">
+<caption class="sr">Aspectos éticos e de proteção de dados</caption>
+<tbody>
+<tr>
+<th scope="row" style="width:calc(var(--u)*25);">Dossiês</th>
+<td>sem datas completas nem identificadores internos (REFREC, registro do SIM; COMPREC, registro do <span class="nobr">Sinan-TB</span>); incluem o <code>pair_id</code></td>
+</tr>
+<tr>
+<th scope="row"><code>pair_id</code></th>
+<td>SHA-256 sem sal de COMPREC, REFREC e PASSO, truncado em 16 caracteres; recalculável por quem os detém; não garante anonimização</td>
+</tr>
+<tr>
+<th scope="row">Lei Geral de Proteção de Dados (LGPD)</th>
+<td>a aplicabilidade da LGPD à transferência de dados pseudonimizados a operadores externos, inclusive no exterior, não foi objeto de análise específica nos pareceres; a tese a registra como limitação</td>
+</tr>
+<tr>
+<th scope="row">Recomendação</th>
+<td>dados do serviço: execução local, em ambiente controlado, sem envio a APIs externas</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+<footer class="pe"></footer>
+</section>

@@ -1,0 +1,98 @@
+<section class="quadro" id="R17" data-tipo="reserva" data-passos="3" data-termos="o1|escore|openreclink|desempate-aleatorio|o2|bandit|desempate-pelo-llm|llm|o3|f3|f4|meta|nota-final|amostragem-de-thompson|labels">
+<header><h2 class="titulo">Explorações contra O1</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">Contra O1, nenhuma exploração superou a ordenação pelo escore do OpenRecLink de forma consistente.</p>
+<table class="tabela-reserva">
+<caption class="sr">Pares verdadeiros abaixo do corte encontrados (de 36) por O1, O2 e pelas estratégias exploratórias, por número de revisões humanas</caption>
+<thead>
+<tr><th></th><th colspan="5" style="text-align:center;">revisões humanas</th></tr>
+<tr>
+<th scope="col">Ordem ou estratégia</th>
+<th scope="col" style="text-align:right;">50</th>
+<th scope="col" style="text-align:right;">96</th>
+<th scope="col" style="text-align:right;">200</th>
+<th scope="col" style="text-align:right;">400</th>
+<th scope="col" style="text-align:right;">800</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><span style="display:inline-flex;align-items:baseline;gap:0;white-space:nowrap;"><span class="fila" data-fila="O1"></span><span>, ordem do arquivo</span></span></th>
+<td class="num">12</td>
+<td class="num">19</td>
+<td class="num">21</td>
+<td class="num">23</td>
+<td class="num">25</td>
+</tr>
+<tr>
+<th scope="row"><span style="display:inline-flex;align-items:baseline;gap:0;white-space:nowrap;"><span class="fila" data-fila="O1"></span><span>, desempate aleatório (média)</span></span></th>
+<td class="num">8,7</td>
+<td class="num">19,0</td>
+<td class="num">19,8</td>
+<td class="num">21,4</td>
+<td class="num">25,0</td>
+</tr>
+<tr>
+<th scope="row"><span class="fila" data-fila="O2"></span></th>
+<td class="num">10</td>
+<td class="num">12</td>
+<td class="num">13</td>
+<td class="num">13</td>
+<td class="num">17</td>
+</tr>
+<tr>
+<th scope="row">Fila com aprendizado, escala de O1</th>
+<td class="num">9,8</td>
+<td class="num">12,0</td>
+<td class="num">13,8</td>
+<td class="num">19,6</td>
+<td class="num">27,8</td>
+</tr>
+<tr>
+<th scope="row">Fila com aprendizado, escala plana de O2</th>
+<td class="num">14,0</td>
+<td class="num">15,0</td>
+<td class="num">17,0</td>
+<td class="num">19,0</td>
+<td class="num">33,0</td>
+</tr>
+<tr>
+<th scope="row"><em lang="en">Bandit</em> sobre faixas de O1</th>
+<td class="num">3,0</td>
+<td class="num">9,0</td>
+<td class="num">20,0</td>
+<td class="num">20,6</td>
+<td class="num">21,4</td>
+</tr>
+<tr>
+<th scope="row">Desempate pelo LLM sobre O1 (janela de 1.000)</th>
+<td class="num">13,9</td>
+<td class="num">22,0</td>
+<td class="num">22,5</td>
+<td class="num">23,5</td>
+<td class="num">27,0</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<ul>
+<li>O1 com desempate aleatório: média de 300 sorteios; estratégias: médias de 30 sementes de desempate de O1.</li>
+<li>A fila com aprendizado é a de exploração, sem reservar 5% das revisões a uma amostra de estimação.</li>
+<li>Do desempate pelo LLM, só a janela de 1.000 é mostrada (diferença média sobre O1 de +2,0 a +5,3); nas de 500, 2.000 e 3.000, de −3,5 a +5,7, e o LLM só tem decisões reais para 12,5% da janela de 1.000.</li>
+<li>A O1 dos quadros da curva de esforço, da incerteza e da tabela das filas desempata pelo identificador do par (8, 20 e 21 pares com 50, 200 e 400 revisões); em 300 desempates aleatórios, O3, F3 e F4 ficaram abaixo de O1 nas metas de 9 e 23 em todos (análise posterior à tese).</li>
+</ul>
+<ul>
+<li>O1 tem grandes blocos de empate, e a ordem do arquivo traz os positivos mais cedo: com 50 revisões, ela dá 12 pares, e o desempate aleatório, principal na tabela, 8,7 em média (5 a 12)</li>
+</ul>
+</div>
+<div class="pagina">
+<ul>
+<li>a fila com aprendizado perde para O1 entre 96 e 400 revisões (de −7,1 a −1,6 pares com a escala de O1; de −4,1 a −2,2 com a escala plana de O2); com 50 e 800, fica acima: +1,2 e +2,8 pares com a escala de O1 (diferença pareada), dentro do ruído de um a três pares, e +5,4 e +8,0 com a escala plana; o modelo não foi ajustado à escala do escore de O1 (distribuições a priori fixadas para a nota final), o que limita a leitura da perda</li>
+<li>o <em lang="en">bandit</em> (escolhe, a cada passo, qual faixa de posição revisar, por amostragem de Thompson) sobre faixas de O1 fica de −10,1 a +0,4 par</li>
+<li>o desempate pelo LLM só usou decisões reais independentes do <em lang="en">label</em>, de 8% a 18% de cada janela de O1; a diferença média foi inconsistente, de −3,5 a +5,7 pares, e com 96 revisões variou de −3,5 a +2,9 conforme a janela</li>
+</ul>
+</div>
+</div>
+<footer class="pe"><p class="ressalva selo selo-longo"><span class="rotulo-selo">Condições</span> <span class="cond"><span>revisor perfeito simulado</span></span> <span class="cond"><span>diferenças de um a três pares em 36 são ruído</span></span> <span class="cond"><span>evidência fraca</span></span> <span class="cond"><span>O3 e F4 dependem de <em lang="en">labels</em> e não foram comparadas a estas explorações</span></span></p></footer>
+</section>

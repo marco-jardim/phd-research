@@ -1,0 +1,72 @@
+<section class="quadro" id="R16" data-tipo="reserva" data-passos="2" data-termos="o2|desempate-pelo-llm|llm|par-verdadeiro-e-nao-par|ic|orcamento|ponto-de-corte|nota-final|match|unsure|nonmatch|bootstrap">
+<header><h2 class="titulo">Desempate pelo LLM frente a O2</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">Frente a O2, a variante apresentada do desempate pelo LLM encontrou de 2 a 6 pares verdadeiros a mais com 200 a 400 revisões, em uma realização, com IC que excluiu zero em 4 de 48 combinações.</p>
+<table class="tabela-reserva">
+<caption class="sr">Pares verdadeiros abaixo do corte encontrados (de 36) com a janela reordenada pelo LLM e diferença para O2, por número de revisões humanas</caption>
+<thead>
+<tr>
+<th scope="col">Ordem</th>
+<th scope="col" style="text-align:right;">50</th>
+<th scope="col" style="text-align:right;">100</th>
+<th scope="col" style="text-align:right;">200</th>
+<th scope="col" style="text-align:right;">400</th>
+<th scope="col" style="text-align:right;">800</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><span class="fila" data-fila="O2"></span></th>
+<td class="num">10</td>
+<td class="num">12</td>
+<td class="num">13</td>
+<td class="num">13</td>
+<td class="num">17</td>
+</tr>
+<tr>
+<th scope="row">Janela de 500</th>
+<td class="num">12 (+2)</td>
+<td class="num">14 (+2)</td>
+<td class="num">15 (+2)</td>
+<td class="num">15 (+2)</td>
+<td class="num">17 (0)</td>
+</tr>
+<tr>
+<th scope="row">Janela de 1.000</th>
+<td class="num">10 (0)</td>
+<td class="num">14 (+2)</td>
+<td class="num">17 (+4)</td>
+<td class="num">17 (+4)</td>
+<td class="num">17 (0)</td>
+</tr>
+<tr>
+<th scope="row">Janela de 2.000</th>
+<td class="num">11 (+1)</td>
+<td class="num">11 (−1)</td>
+<td class="num">17 (+4)</td>
+<td class="num">18 (+5)</td>
+<td class="num">18 (+1)</td>
+</tr>
+<tr>
+<th scope="row">Janela de 3.000</th>
+<td class="num">11 (+1)</td>
+<td class="num">11 (−1)</td>
+<td class="num">16 (+3)</td>
+<td class="num">19 (+6)</td>
+<td class="num">19 (+2)</td>
+</tr>
+</tbody></table>
+<p class="nota-apoio">Colunas: revisões humanas. Com orçamento igual ou maior que a janela, as duas ordens revisam o mesmo conjunto.</p>
+</div>
+<div class="pagina">
+<ul>
+<li>no desempate, o LLM não decide nada: dá veredito aos <var>W</var> primeiros pares abaixo do corte na ordem pela nota final e reordena essa janela (<code style="margin-right:-.3em;">MATCH</code>, <code>UNSURE</code> e <code style="margin-right:-.3em;">NONMATCH</code>, cada grupo na ordem da nota final); o humano decide todo par que revisa</li>
+<li>as janelas de 500 a 3.000 pares custaram de 1.055 a 6.411 chamadas; na de 3.000, o LLM deu <code>MATCH</code> a 58 dos 2.980 não pares</li>
+<li>com 25 a 100 revisões, esta e outras duas variantes (não apresentadas aqui) deram resultados mistos, de −3 a +2</li>
+<li>o IC 95% do <em lang="en">bootstrap</em> pareado excluiu zero em 4 das 48 combinações de variante, janela e orçamento (50 a 400 revisões), todas com 400 revisões e janelas de 2.000 ou 3.000 (+5 e +6), sem correção para multiplicidade</li>
+</ul>
+</div>
+</div>
+<footer class="pe"><p class="ressalva selo selo-longo"><span class="rotulo-selo">Condições</span> <span class="cond"><span>revisor perfeito simulado</span></span> <span class="cond"><span>uma realização do LLM</span></span> <span class="cond"><span>evidência fraca</span></span> <span class="cond"><span>entra como hipótese para a nova base de pares</span></span></p></footer>
+</section>

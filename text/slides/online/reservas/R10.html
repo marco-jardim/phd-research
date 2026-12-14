@@ -1,0 +1,67 @@
+<section class="quadro" id="R10" data-tipo="reserva" data-passos="2" data-termos="vpp|vigilancia-modo|v1|match|confirmacao-modo|ic|par-verdadeiro-e-nao-par|ponto-de-corte|llm|dossie|subescores|v4|post-hoc">
+<header><h2 class="titulo">Quatro modelos de linguagem</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">Quatro modelos de linguagem tiveram VPP próximo na vigilância, sem ganho demonstrável pelo tamanho.</p>
+<table class="tabela-reserva">
+<caption class="sr">Quatro modelos de linguagem: aceitações, falsos positivos e VPP</caption>
+<thead>
+<tr>
+<th scope="col">Modelo</th>
+<th scope="col" style="text-align:right;">Resultados disponíveis em V1</th>
+<th scope="col" style="text-align:right;"><code>MATCH</code> em V1</th>
+<th scope="col" style="text-align:right;">Falsos positivos em V1</th>
+<th scope="col" style="text-align:right;">VPP em V1, vigilância (%)</th>
+<th scope="col" style="text-align:right;">VPP na confirmação (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><span class="nobr">Claude Haiku 5.5</span></th>
+<td class="num">25</td>
+<td class="num">25</td>
+<td class="num">21</td>
+<td class="num">16,0</td>
+<td class="num">66,7</td>
+</tr>
+<tr>
+<th scope="row"><span class="nobr">Claude Sonnet 5.5</span></th>
+<td class="num">21</td>
+<td class="num">21</td>
+<td class="num">17</td>
+<td class="num">19,0</td>
+<td class="num">66,7</td>
+</tr>
+<tr>
+<th scope="row"><span class="nobr">Claude Opus 5.5</span></th>
+<td class="num">25</td>
+<td class="num">21</td>
+<td class="num">17</td>
+<td class="num">19,0</td>
+<td class="num">72,7</td>
+</tr>
+<tr>
+<th scope="row"><span class="nobr">Claude Fable 5.1</span></th>
+<td class="num">25</td>
+<td class="num">22</td>
+<td class="num">18</td>
+<td class="num">18,2</td>
+<td class="num">72,7</td>
+</tr>
+</tbody></table>
+<ul>
+<li>V1: as 25 aceitações históricas do Claude Haiku 5.5 na vigilância</li>
+</ul>
+</div>
+<div class="pagina">
+<ul>
+<li>revisor de referência: Claude Haiku 5.5; VPP de 16,0% na vigilância (IC 95% de 6,4 a 34,7), com 9,06 falsos positivos previstos contra 21 observados</li>
+<li>dez dos 21 falsos positivos estão em região sem revisão documentada; se algum for par verdadeiro, o VPP está subestimado</li>
+<li>confirmação: 12 aceitações abaixo do corte, 8 verdadeiras; 17 pares ao revisor humano e 41 ao LLM</li>
+<li>o dossiê traz 14 dos 29 subescores; 18 pares verdadeiros rejeitados por ao menos dois de três revisores originais não foram rejeitados pelo DeepSeek V4.1 Flash nem pelo Claude Haiku 5.5 sem as saídas do motor</li>
+<li>os achados são compatíveis com ancoragem ou abstenção generalizada, sem identificar o mecanismo</li>
+</ul>
+</div>
+</div>
+<footer class="pe"><p class="ressalva selo selo-longo"><span class="rotulo-selo">Condições</span> <span class="cond"><span>comparação <em lang="en">post hoc</em></span></span> <span class="cond"><span>pares escolhidos após os resultados</span></span> <span class="cond"><span>cobertura incompleta do Claude Sonnet 5.5</span></span></p></footer>
+</section>

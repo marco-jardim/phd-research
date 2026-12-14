@@ -1,0 +1,71 @@
+<section class="quadro" id="R24" data-tipo="reserva" data-passos="2" data-termos="shap|nota-final|random-forest|smote|potenciais-pares|vazamento-de-alvo|ablacao">
+<header><h2 class="titulo">Importância por SHAP</h2></header>
+<div class="corpo">
+<div class="pagina">
+<table class="tabela-reserva">
+<caption class="sr">Soma da importância absoluta por família de atributos no Random Forest com SMOTE</caption>
+<thead>
+<tr>
+<th scope="col">Família</th>
+<th scope="col" style="text-align:right;">Atributos</th>
+<th scope="col" style="text-align:right;">Soma</th>
+<th scope="col" style="text-align:right;">Proporção (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">nome</th>
+<td class="num">12</td>
+<td class="num">0,2041</td>
+<td class="num">38,5</td>
+</tr>
+<tr>
+<th scope="row">nome da mãe</th>
+<td class="num">9</td>
+<td class="num">0,0360</td>
+<td class="num">6,8</td>
+</tr>
+<tr>
+<th scope="row">nascimento</th>
+<td class="num">12</td>
+<td class="num">0,0750</td>
+<td class="num">14,2</td>
+</tr>
+<tr>
+<th scope="row">endereço/município</th>
+<td class="num">12</td>
+<td class="num">0,0083</td>
+<td class="num">1,6</td>
+</tr>
+<tr>
+<th scope="row">nota final e derivados</th>
+<td class="num">2</td>
+<td class="num">0,0721</td>
+<td class="num">13,6</td>
+</tr>
+<tr>
+<th scope="row">indicadores de óbito</th>
+<td class="num">2</td>
+<td class="num">0,0041</td>
+<td class="num">0,8</td>
+</tr>
+<tr>
+<th scope="row">outros</th>
+<td class="num">9</td>
+<td class="num">0,1301</td>
+<td class="num">24,6</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<p class="abertura-reserva">Na importância por valores de Shapley (SHAP), a família do nome responde por 38,5%, valor que descreve o modelo e não efeitos causais.</p>
+<ul>
+<li>Random Forest com SMOTE ajustado na base inteira (150 árvores, profundidade máxima de 12), com valores SHAP em amostra aleatória de 2.000 potenciais pares da própria base</li>
+<li>soma, por família, da média do valor absoluto dos valores SHAP para a classe positiva; cada um dos 58 atributos conta uma vez</li>
+<li>a soma não elimina a dependência entre famílias, não identifica efeitos causais e não ordena atributos redundantes</li>
+<li>os indicadores de óbito constituem vazamento de alvo</li>
+</ul>
+</div>
+</div>
+<footer class="pe"><p class="ressalva selo selo-longo"><span class="rotulo-selo">Condições</span> <span class="cond"><span>valores calculados dentro da amostra de treinamento</span></span> <span class="cond"><span>em modelo que não é o Random Forest com SMOTE avaliado no teste da ablação</span></span> <span class="cond"><span>o gerador histórico admite gravar importância de Gini no mesmo arquivo</span></span> <span class="cond"><span>e o CSV, sozinho, não certifica o método</span></span></p></footer>
+</section>

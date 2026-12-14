@@ -1,0 +1,32 @@
+<section class="quadro" id="R14" data-tipo="reserva" data-passos="2" data-termos="particao-por-obito|potenciais-pares|par-verdadeiro-e-nao-par|random-forest|smote|vinculo|nota-final|par|ponto-de-corte|revisao-manual|fp|vazamento-de-alvo|particao-por-linha|refrec|f1-metrica|labels|pipeline">
+<header><h2 class="titulo">Estudo 3 e partição por óbito</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">O Estudo 3 não sustenta adoção, e a partição por óbito entrou só no controle 2×2.</p>
+<table class="tabela-reserva">
+<caption class="sr">Resultados do Estudo 3 no teste</caption>
+<tbody>
+<tr>
+<th scope="row" style="width:calc(var(--u)*25);">Estudo 3, teste</th>
+<td>Com 18.509 potenciais pares e 74 pares verdadeiros: Random Forest com SMOTE (limiar 0,5): 67 vínculos detectados; nota final ≥ 8: 43</td>
+</tr>
+<tr>
+<th scope="row">Dos 27 recuperados só pelo Random Forest com SMOTE</th>
+<td>(40 comuns; 3 só pela nota final ≥ 8; saldo de 24): 25 com PAR = 1 (par verdadeiro pelo corte, já aceito); 2 com PAR = 2 (par verdadeiro pela revisão manual de origem)</td>
+</tr>
+<tr>
+<th scope="row">Dos 70 positivos preditos (67 VP e 3 FP)</th>
+<td>dos 67 VP, 62 com PAR = 1 e 5 com PAR = 2; os três FP, abaixo do corte</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<ul>
+<li>otimismo por três fontes: indicadores de encerramento (vazamento de alvo), partição por linha e limiares escolhidos no teste</li>
+<li>partição por óbito (REFREC) só no controle 2×2 (cenário D: <var>F</var><sub>1</sub> de 0,846, 63 VP e 14 FP) e no Estudo 4 (cinco partições externas e cinco internas, semente 42, sem os indicadores de encerramento)</li>
+<li>reprodução: <code style="margin-right:-.3em;">scripts/banca_b_recuperados_por_par.py</code>, <code style="margin-right:-.3em;">data/banca_b_recuperados_por_par.json</code>, <code style="margin-right:-.3em;">data/epidemiological_impact.csv</code>; agregados no repositório público da tese e <em lang="en">labels</em> no depósito do Zenodo, de acesso restrito</li>
+</ul>
+</div>
+</div>
+<footer class="pe"><p class="ressalva selo"><span class="rotulo-selo">Condições</span> <span class="cond"><span>os estudos 2 e 3 não fundamentam a adoção dos <em lang="en">pipelines</em> avaliados</span></span></p></footer>
+</section>

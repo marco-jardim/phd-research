@@ -1,0 +1,37 @@
+<section class="quadro" id="Q05" data-tipo="principal" data-bloco="I" data-origem="S03" data-passos="3" data-termos="potenciais pares|passo|blocagem|ponto de corte|vínculo">
+<header>
+<h2 class="titulo">O OpenRecLink decide por um ponto de corte</h2>
+</header>
+<div class="corpo centrado">
+<div class="duas-colunas colunas-6-6 alinhar-centro">
+<div class="pilha">
+<p class="texto-principal">O OpenRecLink compara o escore de cada potencial par a um ponto de corte, um por passo de blocagem; a blocagem é a etapa de geração de candidatos por chaves comuns.</p>
+<p class="frase" data-passo="3">O corte é preservado.</p>
+<p class="nota-apoio"><b class="realce-marca">OpenRecLink</b> (Camargo Jr. e Coeli, 2015), sucessor do RecLink (Camargo Jr. e Coeli, 2000)</p>
+</div>
+<figure class="ilustracao">
+<svg class="ilustracao" viewBox="0 0 760 420" role="img" aria-label="Régua vertical do escore com o ponto de corte: no ponto de corte ou acima, aceito como vínculo; abaixo, revisão manual, sem limiar inferior" font-size="28" style="--largura:47">
+<g class="alvo-regiao-acima" data-passo="2"><rect class="f-superficie-destaque" x="90" y="44" width="430" height="128"/>
+<text class="f-tinta" x="108" y="88">no ponto de corte ou acima:</text>
+<text class="f-marca" x="108" y="126" font-weight="650">aceito como vínculo</text></g>
+<g class="alvo-regiao-abaixo" data-passo="2"><rect class="f-superficie" x="90" y="188" width="430" height="192"/>
+<text class="f-tinta" x="108" y="240">abaixo:</text>
+<text class="f-marca" x="108" y="278" font-weight="650">revisão manual</text>
+<path class="f-nenhum t-esmaecida" d="M90 380H520" stroke-width="4" stroke-dasharray="12 10"/>
+<text class="alvo-sem-limiar f-tinta-2" x="108" y="352">sem limiar inferior</text></g>
+<g class="alvo-regua" aria-hidden="true"><path class="f-nenhum t-esmaecida" d="M50 388V54" stroke-width="4"/><path class="f-esmaecida" d="M50 30L38 56H62Z"/>
+<text class="f-tinta-2" x="74" y="30">maior escore</text><text class="f-tinta-2" x="74" y="412">menor escore</text></g>
+<g class="alvo-corte"><path class="f-nenhum t-destaque" d="M50 180H540" stroke-width="7" stroke-linecap="round"/>
+<text class="f-destaque" x="552" y="174" font-weight="650">ponto de corte</text>
+<text class="f-tinta-2" x="552" y="208" data-passo="2">um por passo</text></g>
+</svg>
+</figure>
+</div>
+</div>
+<footer class="pe"><!-- GLOSSA --></footer>
+<template class="aprofundamento" data-id="Q05.regua" data-alvo=".alvo-regua"><h3>Régua do escore</h3><p>O escore de cada potencial par é comparado ao ponto de corte do seu passo de blocagem.</p></template>
+<template class="aprofundamento" data-id="Q05.corte" data-alvo=".alvo-corte"><h3>Ponto de corte</h3><p>Um ponto de corte por passo de blocagem, sem limiar inferior. A tese o preserva.</p></template>
+<template class="aprofundamento" data-id="Q05.regiao-acima" data-alvo=".alvo-regiao-acima"><h3>No ponto de corte ou acima</h3><p>Aceito como vínculo; esses vínculos são mantidos.</p></template>
+<template class="aprofundamento" data-id="Q05.regiao-abaixo" data-alvo=".alvo-regiao-abaixo"><h3>Abaixo do ponto de corte</h3><p>Segue para revisão manual.</p></template>
+<template class="aprofundamento" data-id="Q05.sem-limiar-inferior" data-alvo=".alvo-sem-limiar" data-reserva="R03"><h3>Sem limiar inferior</h3><p>No método de Fellegi e Sunter há dois limiares: acima do superior, aceita; abaixo do inferior, descarta. No processo de origem, o OpenRecLink foi aplicado com um ponto de corte por passo, sem limiar inferior de rejeição.</p></template>
+</section>

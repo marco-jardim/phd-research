@@ -1,0 +1,42 @@
+<section class="quadro" id="R03" data-tipo="reserva" data-passos="2" data-termos="openreclink|ponto-de-corte|passo|fellegi-e-sunter|grey-area|potenciais-pares|faixa-intermediaria-da-nota-final|nota-final|cdr|par-verdadeiro-e-nao-par|escore">
+<header><h2 class="titulo">Um corte por passo, não dois limiares</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">O OpenRecLink usou um corte por passo, não os dois limiares de Fellegi e Sunter, e o corte é preservado.</p>
+<ul>
+<li>Fellegi e Sunter: dois limiares; acima do superior, aceita; abaixo do inferior, descarta; entre eles, região entre limiares (Fellegi e Sunter, 1969)</li>
+<li>OpenRecLink: um corte por passo, sem limiar inferior; a <em lang="en">grey area</em> reúne todos os potenciais pares abaixo do corte</li>
+<li>o corte é preservado por integrar o processo que produziu a referência, sem presumir superioridade sobre estratégia determinística</li>
+</ul>
+</div>
+<div class="pagina">
+<table class="tabela-reserva">
+<thead>
+<tr>
+<th scope="col">Região</th>
+<th scope="col">definição</th>
+<th scope="col" style="text-align:right;">potenciais pares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><em lang="en">grey area</em></th>
+<td>abaixo do corte do OpenRecLink</td>
+<td class="num">61.485</td>
+</tr>
+<tr>
+<th scope="row">faixa intermediária da nota final</th>
+<td>nota final do CdR em [5,9); contém 151 pares verdadeiros</td>
+<td class="num">21.620</td>
+</tr>
+<tr>
+<th scope="row">faixa de maior escore</th>
+<td>abaixo do corte; contém os 36 pares verdadeiros</td>
+<td class="num">2.522</td>
+</tr>
+</tbody></table>
+<p class="nota-apoio">O corte da nota final em 9 é cenário hipotético do CdR: recuperaria 37,7% dos pares verdadeiros e perderia 62,3%.</p>
+</div>
+</div>
+<footer class="pe"></footer>
+</section>

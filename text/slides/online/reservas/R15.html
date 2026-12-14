@@ -1,0 +1,53 @@
+<section class="quadro" id="R15" data-tipo="reserva" data-passos="3" data-termos="nota-final|match|par-verdadeiro-e-nao-par|nonmatch|ponto-de-corte|fp|fn|unsure|potenciais-pares|vpp|ic|llm">
+<header><h2 class="titulo">Claude Haiku 5.5 com a nota final oculta</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">Com a nota final oculta, o Claude Haiku 5.5 deu <code>MATCH</code> a 2 de 470 não pares e <code>NONMATCH</code> a 16 dos 36 pares verdadeiros abaixo do corte.</p>
+<table class="tabela-reserva">
+<caption class="sr">Claude Haiku 5.5 com a nota final oculta: contagens, denominadores e proporções, com IC 95% de Wilson</caption>
+<thead>
+<tr>
+<th scope="col">Lado do corte</th>
+<th scope="col">Falsos positivos (FP), entre não pares</th>
+<th scope="col">Falsos negativos (FN), entre pares verdadeiros</th>
+<th scope="col"><code>UNSURE</code> (inconclusivo), entre todos os revisados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Todos</th>
+<td>2/470 = 0,4% (0,1 a 1,5)</td>
+<td>45/247 = 18,2% (13,9 a 23,5)</td>
+<td>50/717 = 7,0% (5,3 a 9,1)</td>
+</tr>
+<tr>
+<th scope="row">Acima</th>
+<td>sem não pares</td>
+<td>29/211 = 13,7% (9,7 a 19,0)</td>
+<td>24/211 = 11,4% (7,8 a 16,4)</td>
+</tr>
+<tr>
+<th scope="row">Abaixo</th>
+<td>2/470 = 0,4% (0,1 a 1,5)</td>
+<td>16/36 = 44,4% (29,5 a 60,4)</td>
+<td>26/506 = 5,1% (3,5 a 7,4)</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<ul>
+<li>FP é <code>MATCH</code> entre não pares; FN, <code>NONMATCH</code> entre pares verdadeiros; <code>UNSURE</code> fica nos denominadores; os dois FP estão abaixo do corte</li>
+<li>amostra estratificada em seis faixas da nota final, com os 247 pares verdadeiros e até 100 não pares por faixa (470): 717 potenciais pares, que não representam a fila</li>
+<li>VPP projetado ao extrato abaixo do corte: 2,9% (IC 95% de 0,8% a 12,1%), ou 4,8% (1,5% a 20,9%) sem a faixa <code>low</code></li>
+</ul>
+</div>
+<div class="pagina">
+<ul>
+<li>é o VPP que se teria se o LLM revisasse todos os potenciais pares abaixo do corte, com prevalência de 0,06%, e não o das aceitações da política, de 16,0% (4 dos 25 aceitos dentre os 344 pares selecionados), medido com a nota final visível</li>
+<li>comparação só de ordem de grandeza, sem comparação pareada: a nota final oculta coincide com a mudança de população, e as faixas extremas da nota final, <code>low</code> (um par verdadeiro abaixo do corte) e <code>high</code> (dois não pares), são tratadas como não medidas</li>
+<li>o FP pequeno vale só para essa amostra; no topo da ordem pela nota final, o mesmo modelo deu <code>MATCH</code> a dezenas de não pares (reserva <button type="button" data-ir="R16">R16</button>); que os FP se concentrem nos não pares de maior nota final de cada faixa é hipótese não testada</li>
+</ul>
+</div>
+</div>
+<footer class="pe"><p class="ressalva selo"><span class="rotulo-selo">Condições</span> <span class="cond"><span>exploração posterior, uma única realização do LLM</span></span> <span class="cond"><span>evidência moderada para as proporções medidas diretamente e fraca para o VPP projetado</span></span></p></footer>
+</section>

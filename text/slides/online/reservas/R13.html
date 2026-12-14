@@ -1,0 +1,33 @@
+<section class="quadro" id="R13" data-tipo="reserva" data-passos="2" data-termos="cdr|escore|subescores|nota-final">
+<header><h2 class="titulo">CdR em Python e protótipo em Java</h2></header>
+<div class="corpo">
+<div class="pagina">
+<p class="abertura-reserva">As diferenças entre o CdR em Python e o protótipo em Java são de três tipos.</p>
+<table class="tabela-reserva">
+<caption class="sr">Três tipos de diferença entre o CdR em Python e o protótipo em Java</caption>
+<tbody>
+<tr>
+<th scope="row" style="width:calc(var(--u)*25);">Erros do protótipo, corrigidos no Python</th>
+<td>o carregador descarta a primeira linha e inverte a ordem das tabelas de frequência; um contador desloca os escores do nome da mãe quando o nome do paciente está ausente</td>
+</tr>
+<tr>
+<th scope="row">Divergências de critério em relação a Lucena (2013)</th>
+<td>peso de concordância 0,8 das inversões de data (o Java segue, o Python atribui 1,0); dígitos dos nomes (o Java os retira); limiar de nomes comuns (ambos exigem mais de 1.000 ocorrências; Lucena, a partir de 1.000); casas decimais (duas no Python, de duas a quatro no Java; indeterminável)</td>
+</tr>
+<tr>
+<th scope="row">Melhorias do Python</th>
+<td>subescores de município e de endereço, estes derivados de critérios já acrescentados à versão em Java por Paiva (2025); código aberto sob licença GPL-3.0; posições fixas dos subescores</td>
+</tr>
+</tbody></table>
+</div>
+<div class="pagina">
+<ul>
+<li>lote sintético de 500 pares de fronteira (dois sublotes de 250, com e sem acentos), 19 subescores de nome e de data e a nota final</li>
+<li>concordância de 99,2% nas abreviações e de 91,6% a 93,2% nos fragmentos inicial e final dos nomes; nota final idêntica em 11,2%, com diferença de até 4 pontos</li>
+<li>os erros do primeiro tipo podem alterar a nota final; o efeito em dados reais não foi medido</li>
+<li>o protótipo em Java é de Peçanha (2015) e Paiva (2025); a comparação usou a versão de 2015, sem os critérios de Paiva, e a versão de Paiva não foi ensaiada</li>
+</ul>
+</div>
+</div>
+<footer class="pe"><p class="ressalva selo"><span class="rotulo-selo">Condições</span> <span class="cond"><span>a observação é sobre o protótipo e suas diferenças documentadas</span></span> <span class="cond"><span>as versões não são equivalentes</span></span></p></footer>
+</section>

@@ -394,3 +394,197 @@ def test_cli_exit_codes(tmp_path, monkeypatch, svgs):
     assert fig.main(["--verificar", str(path)]) == 1
     assert fig.main(["--injetar", str(path)]) == 0
     assert fig.main(["--verificar", str(path)]) == 0
+
+
+# ---------------------------------------------------------------- atributos para o deck novo (F4)
+
+def _root(svg):
+    return ET.fromstring(svg)
+
+
+def _series_set(root, tag):
+    return {e.get("data-serie") for e in root.iter(SVG_NS + tag) if e.get("data-serie")}
+
+
+def test_curva_esforco_traz_data_serie_em_caminhos_legenda_e_asr():
+    root = _root(fig.render_curva_esforco(curve_rows(n=200), comparator_rows()))
+    curvas = [g for g in root.iter(SVG_NS + "g") if g.get("class") == "curvas"][0]
+    assert [p.get("data-serie") for p in curvas.iter(SVG_NS + "path")] == ["O1", "O2", "O3", "O4"]
+    itens = [g for g in root.iter(SVG_NS + "g") if g.get("class") == "legenda-item"]
+    assert [g.get("data-serie") for g in itens] == ["O1", "O2", "O3", "O4"]
+    asr = [g for g in root.iter(SVG_NS + "g") if g.get("data-serie") == "ASR"]
+    assert [g.get("data-modo") for g in asr] == ["vigilancia", "confirmacao"]
+    assert all(g.find(SVG_NS + "circle") is not None for g in asr)
+
+
+def test_curva_fusoes_traz_data_serie_em_caminhos_e_legenda():
+    root = _root(fig.render_curva_fusoes(fila_rows(), xmax=30))
+    curvas = [g for g in root.iter(SVG_NS + "g") if g.get("class") == "curvas"][0]
+    assert [p.get("data-serie") for p in curvas.iter(SVG_NS + "path")] == ["O1", "O3", "F3", "F4"]
+    itens = [g for g in root.iter(SVG_NS + "g") if g.get("class") == "legenda-item"]
+    assert [g.get("data-serie") for g in itens] == ["O1", "O3", "F3", "F4"]
+
+
+def test_incerteza_traz_data_painel_e_data_serie():
+    root = _root(fig.render_incerteza(*contrasts()))
+    paineis = [g.get("data-painel") for g in root.iter(SVG_NS + "g") if g.get("data-painel")]
+    assert paineis == ["9", "23", "36", "9", "23", "36"]  # gráficos e rótulos de cada painel
+    for tag in ("path", "circle"):
+        assert _series_set(root, tag) == {"O3", "F3", "F4"}
+    for painel in (g for g in root.iter(SVG_NS + "g") if g.get("data-painel")):
+        for circle in painel.iter(SVG_NS + "circle"):
+            assert circle.get("data-serie") in {"O3", "F3", "F4"}
+
+
+
+def test_anotacao_desligada_por_padrao_e_atributos_nao_mudam_o_desenho():
+    off = fig.render_curva_esforco(curve_rows(n=200), comparator_rows())
+    assert "data-anotacao" not in off
+    on = fig.render_curva_esforco(curve_rows(n=200), comparator_rows(), anotacoes=True)
+    assert on != off
+    strip = re.sub(r' data-(serie|painel|modo)="[^"]*"', "", off)
+    assert 'data-' not in strip.replace("data-anotacao", "")
+
+
+def test_anotacao_meta_23_igual_aos_csvs():
+    curva = fig.pgf_curva.read_rows(fig.CURVA_CSV)
+    comp = fig.pgf_curva.read_rows(fig.COMPARADOR_CSV)
+    svg = fig.render_curva_esforco(curva, comp, anotacoes=True)
+    root = _root(svg)
+    grupo = [g for g in root.iter(SVG_NS + "g") if g.get("data-anotacao") == "meta-23"]
+    assert len(grupo) == 1
+    marcas = {t.get("data-serie"): t.text for t in grupo[0].iter(SVG_NS + "text")}
+    esperado = {}
+    for nome, serie in (("O3_p_cal_ml", "O3"), ("O1_SCORE", "O1")):
+        pontos = fig.pgf_curva.curve_series(curva, nome)
+        esperado[serie] = fig.pt(next(k for k, y in pontos if y >= 23))
+    assert marcas == esperado == {"O3": "125", "O1": "501"}
+
+
+def test_atributos_novos_sao_deterministicos_e_cli_aceita_anotacoes():
+    a = fig.render_curva_esforco(curve_rows(n=200), comparator_rows(), anotacoes=True)
+    b = fig.render_curva_esforco(curve_rows(n=200), comparator_rows(), anotacoes=True)
+    assert a == b
+    with pytest.raises(ValueError):
+        fig.first_k_at([(1, 0), (2, 5)], 23)
+
+
+# ---------------------------------------------------------------- variante online (deck novo)
+
+@pytest.fixture(scope="module")
+def online():
+    return fig.render_all(anotacoes=True, variante="online")
+
+
+def test_online_deterministica_e_saida_padrao_inalterada(online, real):
+    assert fig.render_all(anotacoes=True, variante="online") == online
+    assert fig.render_all() == real  # a saída padrão (deck antigo e arquivos versionados) não depende da variante
+    for name in fig.FIGURAS:
+        assert online[name] != real[name]
+        assert "data-variante" not in real[name]
+    with pytest.raises(ValueError, match="Variante"):
+        fig.render_all(variante="outra")
+
+
+@pytest.mark.parametrize("name", fig.FIGURAS)
+def test_online_letra_no_piso_na_largura_de_exibicao(name, online):
+    root = parse(online[name])
+    largura = fig.LARGURA_ONLINE_U[name]
+    assert root.get("data-variante") == "online" and root.get("data-largura-u") == str(largura)
+    sizes = [float(v) for v in re.findall(r'font-size="([\d.]+)"', online[name])]
+    assert sizes and min(sizes) >= fig.fonte_minima_online(name)
+    assert min(sizes) / 1000 * largura >= fig.PISO_LETRA_U  # em u, na largura em que a figura é exibida
+
+
+@pytest.mark.parametrize("name", fig.FIGURAS)
+def test_online_bem_formada_e_acessivel_como_a_padrao(name, online):
+    root = parse(online[name])
+    assert root.get("class") == f"figura figura-{name}" and root.get("role") == "img"
+    assert root.find(SVG_NS + "title").text and len(root.find(SVG_NS + "desc").text) > 60
+    ids = [e.get("id") for e in root.iter() if e.get("id")]
+    assert ids and all(i.startswith(name + "-") for i in ids)
+    for forbidden in FORBIDDEN:
+        assert forbidden not in online[name], forbidden
+    visible = "".join(t.text or "" for t in root.iter(SVG_NS + "text"))
+    assert not re.search(r"-\d", visible) and not re.search(r"\d,\d{3}(?!\d)", visible)
+    for style in root.iter(SVG_NS + "style"):
+        assert all(sel.strip().startswith(f".figura-{name}") for sel in re.findall(r"([^{}]+)\{", style.text))
+
+
+def test_online_mesmas_cores_que_a_padrao_e_tracos_mais_grossos(online, real):
+    cor = re.compile(r'(?:stroke|fill)="(#[0-9A-Fa-f]{6}|currentColor)"')
+    for name in fig.FIGURAS:
+        assert set(cor.findall(online[name])) <= set(cor.findall(real[name])) | {"#ffffff"}, name
+    curvas = lambda svg: [float(p.get("stroke-width")) for g in parse(svg).iter(SVG_NS + "g")  # noqa: E731
+                          if g.get("class") == "curvas" for p in g.iter(SVG_NS + "path")]
+    for name in ("curva_esforco", "curva_fusoes"):
+        assert min(curvas(online[name])) >= 2 * max(curvas(real[name]))
+
+
+def test_online_curvas_iguais_aos_csvs_e_anotacoes_com_os_mesmos_numeros():
+    curva = fig.pgf_curva.read_rows(fig.CURVA_CSV)
+    comp = fig.pgf_curva.read_rows(fig.COMPARADOR_CSV)
+    svg = fig.render_curva_esforco(curva, comp, anotacoes=True, variante="online")
+    series = fig._series_curva(curva)
+    frame = fig.FrameOnline(series[0][1][-1][0], max(y for _, pts in series for _, y in pts),
+                            fig.fonte_minima_online("curva_esforco") + 2)
+    for name, points in series:
+        assert f'd="{fig.step_path(points, frame.px, frame.py)}"' in svg, name
+    # na variante online o ponto de ASR leva só o nome do modo; os números ficam no desc (lidos do CSV)
+    for texto in ("ASR vig.", "ASR conf."):
+        assert f">{texto}</text>" in svg, texto
+    assert "falsos positivos, +" not in svg
+    desc = parse(svg).find(SVG_NS + "desc").text
+    for texto in ("23 pares verdadeiros com 96 revisões, 21 falsos positivos e 344 pares avaliados pelo LLM",
+                  "9 pares verdadeiros com 17 revisões, 4 falsos positivos e 41 pares avaliados pelo LLM"):
+        assert texto in desc, texto
+    grupo = [g for g in parse(svg).iter(SVG_NS + "g") if g.get("data-anotacao") == "meta-23"]
+    assert {t.get("data-serie"): t.text for t in grupo[0].iter(SVG_NS + "text")} == {"O3": "125", "O1": "501"}
+    # os rótulos de ASR mudam com o CSV (nada fixado à mão)
+    alterado = fig.render_curva_esforco(curve_rows(), comparator_rows(fp="22", llm="345"), variante="online")
+    assert "22 falsos positivos e 345 pares avaliados pelo LLM" in alterado
+    filas = list(fig.stream_rows_filtered(fig.FILAS_CSV))
+    fus = fig.render_curva_fusoes(filas, variante="online")
+    sf = fig.load_filas(filas)
+    ff = fig.FrameOnline(fig.XMAX_FUSOES, 36, fig.fonte_minima_online("curva_fusoes") + 2)
+    for name, _ in fig.FILAS_FUSOES:
+        assert f'd="{fig.step_path(sorted(sf[name]), ff.px, ff.py)}"' in fus, name
+    assert ">O3 chega aos 36 pares verdadeiros</text>" in fus and ">em 23.443 revisões</text>" in fus
+
+
+def test_online_incerteza_com_os_mesmos_marcadores_e_paineis(online, real):
+    svg = online["incerteza_ordenacoes"]
+    assert svg.count('class="cheio"') == real["incerteza_ordenacoes"].count('class="cheio"') == 4
+    assert svg.count('class="vazado"') == real["incerteza_ordenacoes"].count('class="vazado"') == 5
+    assert "até +23.566" in svg
+    root = parse(svg)
+    assert [g.get("data-painel") for g in root.iter(SVG_NS + "g") if g.get("data-painel")] == ["9", "23", "36"] * 2
+    rotulos = {t.text for t in root.iter(SVG_NS + "text") if t.get("data-rotulo")}
+    assert {"O3 · probabilidade", "F3 · fusão com MACD", "F4 · fusão"} <= rotulos
+    assert fig.render_incerteza(*contrasts(), variante="online") != fig.render_incerteza(
+        *contrasts(f4={9: (-4, -7, -2), 23: (-30, -70, -14), 36: (-50, -95, -9)}), variante="online")
+
+
+def test_online_data_serie_e_legenda_interna_opcional(online):
+    root = parse(online["curva_esforco"])
+    curvas = [g for g in root.iter(SVG_NS + "g") if g.get("class") == "curvas"][0]
+    assert [p.get("data-serie") for p in curvas.iter(SVG_NS + "path")] == ["O1", "O2", "O3", "O4"]
+    assert [g.get("data-modo") for g in root.iter(SVG_NS + "g") if g.get("data-serie") == "ASR"] == ["vigilancia", "confirmacao"]
+    fus = parse(online["curva_fusoes"])
+    curvas = [g for g in fus.iter(SVG_NS + "g") if g.get("class") == "curvas"][0]
+    assert [p.get("data-serie") for p in curvas.iter(SVG_NS + "path")] == ["O1", "O3", "F3", "F4"]
+    for name in ("curva_esforco", "curva_fusoes"):
+        assert 'class="legenda"' not in online[name]
+    com = fig.render_all(anotacoes=True, variante="online", legenda=True)
+    for name in ("curva_esforco", "curva_fusoes"):
+        itens = [g.get("data-serie") for g in parse(com[name]).iter(SVG_NS + "g") if g.get("class") == "legenda-item"]
+        assert len(itens) == 4 and all(itens)
+        assert float(parse(com[name]).get("viewBox").split()[3]) > float(parse(online[name]).get("viewBox").split()[3])
+
+
+def test_etiquetas_de_fila_espelham_o_gerador():
+    assert set(fig.NOME_FILA) == set(fig.COR_FILA) == set(fig.TRACO_FILA) == {"O1", "O2", "O3", "O4", "F3", "F4"}
+    estilo = {fig.CURVE_SERIE[k]: v for k, v in fig.CURVE_STYLE.items()} | {k: fig.FUSION_STYLE[k] for k in ("F3", "F4")}
+    for sigla, (cor, traco) in estilo.items():
+        assert fig.COR_FILA[sigla] == cor and fig.TRACO_FILA[sigla] == traco
+        assert fig.traco_online(sigla) == fig.TRACO_ONLINE[traco]

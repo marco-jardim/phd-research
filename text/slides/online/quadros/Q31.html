@@ -1,0 +1,36 @@
+<section class="quadro" id="Q31" data-tipo="principal" data-bloco="III.4" data-origem="S17" data-etapas="preserva decisao" data-passos="3" data-termos="ASR|LLM|expected loss|potenciais pares">
+<header>
+<h2 class="titulo">No <span class="termo-asr">ASR</span>, o corte é preservado; <span class="nobr">abaixo dele</span>, a revisão é assistida por LLM</h2>
+</header>
+<div class="corpo politica-fluxo">
+<div class="cartao-numero fluxo-politica">
+<p class="unidade">Abaixo do corte, para cada potencial par, a política escolhe a ação de menor <i>expected loss</i>:</p>
+<div class="etiquetas">
+<span class="cond">aceitar</span>
+<span class="cond">rejeitar</span>
+<span class="cond">enviar ao LLM</span>
+<span class="cond">enviar ao revisor humano</span>
+</div>
+</div>
+<div class="fluxo fluxo-contagens" data-passo="2">
+<p class="cabeca-fluxo">Na vigilância, o ASR enviou:</p>
+<div class="ramos">
+<div class="fluxo">
+<div class="no-fluxo fluxo-llm" data-tom="asr" data-passo="2"><b class="valor">344</b><span class="rotulo-fluxo">potenciais pares enviados ao LLM</span></div>
+<div class="no-fluxo fluxo-aceitacoes" data-tom="asr" data-passo="3"><b class="valor">25</b><span class="rotulo-fluxo">aceitações abaixo do corte, todas feitas pelo LLM (Claude Haiku 5.5)</span></div>
+</div>
+<div class="fluxo">
+<div class="no-fluxo fluxo-humano" data-tom="marca" data-passo="2"><b class="valor">96</b><span class="rotulo-fluxo">ao revisor humano</span></div>
+</div>
+</div>
+</div>
+</div>
+<footer class="pe">
+<!-- GLOSSA -->
+</footer>
+<template class="aprofundamento" data-id="Q31.llm" data-alvo=".fluxo-llm"><h3>344 potenciais pares enviados ao LLM</h3><p>O LLM revisa o dossiê de cada potencial par, um resumo estruturado e pseudonimizado.</p></template>
+<template class="aprofundamento" data-id="Q31.humano" data-alvo=".fluxo-humano"><h3>96 potenciais pares ao revisor humano</h3><p>Na vigilância, o ASR enviou 96 potenciais pares ao revisor humano.</p></template>
+<template class="aprofundamento" data-id="Q31.fluxo" data-alvo=".fluxo-contagens,.fluxo-aceitacoes"><h3>Fluxo abaixo do corte</h3><p>O corte é preservado. Abaixo dele, o ASR enviou 344 potenciais pares ao LLM e 96 ao revisor humano; todas as 25 aceitações abaixo do corte vieram do LLM.</p></template>
+<template class="aprofundamento" data-id="Q31.politica" data-alvo=".fluxo-politica" data-reserva="R09"><h3>Política de quatro ações</h3><p>Para cada potencial par, a política escolhe a ação de menor <i>expected loss</i>: aceitar, rejeitar, enviar ao LLM ou enviar ao revisor humano.</p></template>
+<template class="aprofundamento" data-id="Q31.asr" data-alvo=".termo-asr" data-reserva="R21"><h3>ASR: arranjo sequencial recalibrado</h3><p>Preserva o corte e acrescenta, abaixo dele, a revisão assistida por LLM.</p></template>
+</section>

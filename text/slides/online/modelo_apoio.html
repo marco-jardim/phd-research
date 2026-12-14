@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro" data-vista="vivo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console de apoio: <!--TITULO_TESE--></title>
+<style>
+/*APOIO_CSS*/
+</style>
+</head>
+<body>
+<div id="app">
+
+<header id="topo" aria-label="Quadro atual, relógio e ligação com a apresentação">
+<div class="topo-id">
+<div id="id-grande" class="id-grande" aria-live="polite">Q01</div>
+<div class="topo-quem">
+<div class="passo-linha"><span id="passo-txt" class="passo-txt">passo 1 de 1</span><span id="bolinhas" class="bolinhas" role="group" aria-label="Passos do quadro"></span></div>
+<div id="titulo-txt" class="titulo-txt"></div>
+<div id="bloco-txt" class="bloco-txt"></div>
+</div>
+</div>
+<div class="topo-meio">
+<button id="b-retorno" type="button" class="retorno-destaque" hidden></button>
+<div id="sinc" class="sinc manual" role="status">
+<span id="sinc-ponto" class="sinc-ponto" aria-hidden="true">○</span>
+<span id="sinc-rotulo" class="sinc-rotulo">manual</span>
+<span id="sinc-detalhe" class="sinc-detalhe"></span>
+</div>
+<div id="palco-info" class="palco-info" hidden></div>
+<div class="palco-ctl" role="group" aria-label="Comandos do palco">
+<span class="palco-ctl-rotulo">palco</span>
+<button id="b-glossario" type="button" class="botao botao-peq" aria-pressed="false" title="g">glossário</button>
+<button id="b-indice-palco" type="button" class="botao botao-peq" aria-pressed="false" title="Shift+I">índice</button>
+<button id="b-mapa" type="button" class="botao botao-peq" aria-pressed="false" title="m">mapa</button>
+<button id="b-neutra" type="button" class="botao botao-peq" aria-pressed="false" title="b">tela neutra</button>
+</div>
+</div>
+<div class="topo-tempo">
+<div class="rel rel-hora"><span class="rel-rotulo">hora</span><span id="hora" class="rel-valor">--:--</span></div>
+<div class="rel rel-cron"><span class="rel-rotulo">total</span>
+<span class="rel-valor"><span id="cron-total">0:00</span><span class="rel-de"> de <span id="cron-limite">40:00</span></span></span>
+<span id="cron-estado" class="rel-estado" data-nivel="parado">parado</span>
+<div class="barra" aria-hidden="true"><div id="barra-total" class="barra-cheia"></div><div id="barra-total-marca" class="barra-marca"></div></div></div>
+<div class="rel"><span class="rel-rotulo" id="bloco-rotulo">bloco</span>
+<span class="rel-valor"><span id="bloco-gasto">0:00</span><span class="rel-de"> de <span id="bloco-previsto">0:00</span></span></span>
+<span id="bloco-estado" class="rel-estado" data-nivel="ok">no tempo</span>
+<div class="barra" aria-hidden="true"><div id="barra-bloco" class="barra-cheia"></div></div></div>
+<div class="rel"><span class="rel-rotulo">quadro</span>
+<span class="rel-valor"><span id="quadro-gasto">0:00</span><span class="rel-de"> de <span id="quadro-previsto">0:00</span></span></span>
+<span id="quadro-estado" class="rel-estado" data-nivel="ok">no tempo</span>
+<div class="barra" aria-hidden="true"><div id="barra-quadro" class="barra-cheia"></div><div id="barra-quadro-marcas" class="barra-passos"></div></div></div>
+</div>
+<div id="aviso-tempo" class="aviso-tempo" role="alert" hidden></div>
+</header>
+
+<main id="vivo" class="vista" aria-label="Vista Ao vivo">
+<section id="col-previas" class="col col-previas" aria-label="Prévias">
+<div class="cartao">
+<h2 class="rotulo">QUADRO ATUAL <span id="atual-id" class="rotulo-id"></span></h2>
+<div id="previa-atual" class="previa" data-papel="atual">
+<iframe class="previa-frame" title="Prévia do quadro atual" sandbox="allow-scripts" tabindex="-1" loading="eager"></iframe>
+<div class="previa-vazia"><div class="previa-vazia-id"></div><div class="previa-vazia-txt"></div></div>
+</div>
+</div>
+<div class="cartao">
+<h2 class="rotulo">PRÓXIMO <span id="prox-id" class="rotulo-id"></span></h2>
+<div id="previa-prox" class="previa previa-menor" data-papel="proximo">
+<iframe class="previa-frame" title="Prévia do próximo quadro ou passo" sandbox="allow-scripts" tabindex="-1" loading="eager"></iframe>
+<div class="previa-vazia"><div class="previa-vazia-id"></div><div class="previa-vazia-txt"></div></div>
+</div>
+</div>
+<div class="cartao depois">
+<h2 class="rotulo">DEPOIS</h2>
+<div id="depois-txt" class="depois-txt"></div>
+</div>
+</section>
+
+<section id="col-fala" class="col col-fala" aria-label="Fala">
+<div class="cartao cartao-dizer">
+<h2 class="rotulo rotulo-dizer">DIZER <span id="fala-passo" class="rotulo-id"></span><span id="fala-meta" class="rotulo-meta"></span></h2>
+<div class="dizer-rolagem">
+<ul id="topicos" class="topicos"></ul>
+<div id="topicos-depois" class="topicos-depois"></div>
+</div>
+<div id="ponte" class="ponte" hidden>
+<h3 class="ponte-titulo">ponte de vocabulário</h3>
+<ul id="ponte-lista" class="ponte-lista"></ul>
+</div>
+</div>
+<div class="par-numeros">
+<div class="cartao cartao-numero">
+<h2 class="rotulo rotulo-dizer">NÚMERO A DIZER</h2>
+<div id="numero-falado" class="numeros"></div>
+</div>
+<div class="cartao cartao-nao-ler">
+<h2 class="rotulo rotulo-naoler">NÃO LER (fica na tela)</h2>
+<ul id="nao-ler" class="nao-ler"></ul>
+</div>
+</div>
+<div class="cartao cartao-lembrar">
+<h2 class="rotulo rotulo-lembrar">LEMBRAR (não dizer)</h2>
+<ul id="lembretes" class="lembretes"></ul>
+<div id="apontar" class="apontar"></div>
+</div>
+<div id="cartao-transicao" class="cartao cartao-transicao">
+<h2 class="rotulo">TRANSIÇÃO <span class="seta" aria-hidden="true">→</span></h2>
+<p id="transicao" class="transicao"></p>
+</div>
+</section>
+
+<section id="col-apoio" class="col col-apoio" aria-label="Apoio ao quadro">
+<div class="cartao cartao-compacto">
+<h2 class="rotulo"><span id="rot-aprof">APROFUNDAMENTOS</span> <span id="rot-aprof-meta" class="rotulo-meta"></span></h2>
+<ul id="aprofundamentos" class="chips-lista"></ul>
+</div>
+<div class="cartao cartao-compacto">
+<h2 class="rotulo"><span id="rot-reservas">RESERVAS LIGADAS</span> <span id="rot-reservas-meta" class="rotulo-meta"></span></h2>
+<ul id="reservas-ligadas" class="chips-lista"></ul>
+<div id="pilha-info" class="pilha-info" hidden></div>
+</div>
+<section id="card-perguntas" class="cartao cartao-perguntas" aria-label="Perguntas prováveis">
+<h2 class="rotulo"><button id="b-perguntas" type="button" class="rotulo-btn" aria-expanded="true" aria-controls="perguntas">PERGUNTAS PROVÁVEIS <span id="perguntas-n"></span></button><span id="perguntas-dica" class="rotulo-meta"></span></h2>
+<div id="perguntas" class="perguntas-corpo"></div>
+</section>
+<details id="det-ressalvas" class="sanfona">
+<summary><span class="sanfona-titulo">CONDIÇÕES E RESSALVAS</span><span id="ressalvas-resumo" class="resumo"></span></summary>
+<div id="ressalvas" class="sanfona-corpo"></div>
+</details>
+<details id="det-fontes" class="sanfona">
+<summary><span class="sanfona-titulo">FONTES</span><span id="fontes-resumo" class="resumo"></span></summary>
+<div id="fontes" class="sanfona-corpo"></div>
+</details>
+<details id="det-termos" class="sanfona">
+<summary><span class="sanfona-titulo">TERMOS DO QUADRO</span><span id="termos-n" class="resumo"></span></summary>
+<div id="termos" class="sanfona-corpo"></div>
+</details>
+</section>
+</main>
+
+<main id="arguicao" class="vista" aria-label="Vista Arguição" hidden>
+<aside class="arg-filtros" aria-label="Busca e filtros">
+<h2 class="arg-titulo">ARGUIÇÃO</h2>
+<label class="campo"><span>Buscar (palavra em perguntas, respostas e reservas)</span>
+<input id="busca" type="search" autocomplete="off" spellcheck="false" placeholder="ex.: desempate, viés, F4, LGPD">
+</label>
+<fieldset class="campo">
+<legend>Examinador</legend>
+<div id="filtro-exam" class="chips"></div>
+</fieldset>
+<fieldset class="campo">
+<legend>Tipo</legend>
+<div id="filtro-tipo" class="chips"></div>
+</fieldset>
+<div id="arg-contagem" class="arg-contagem" role="status"></div>
+<div id="arg-reservas-grade" class="arg-grade-reservas" aria-label="Reservas"></div>
+<button id="arg-voltar" type="button" class="botao botao-grande">voltar ao último quadro mostrado</button>
+</aside>
+<section class="arg-resultados" aria-label="Resultados">
+<div id="arg-lista" class="arg-lista"></div>
+</section>
+</main>
+
+<footer id="rodape" aria-label="Controles">
+<button id="b-palco" type="button" class="botao botao-destaque" title="Abre o deck numa janela e passa a comandá-la">Abrir janela da apresentação</button>
+<label class="salto"><span class="sr">Saltar para</span>
+<input id="salto" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="saltar: Q27 ou R08" aria-label="Saltar para um quadro ou reserva">
+</label>
+<button id="b-indice" type="button" class="botao" aria-pressed="false" title="i">ir a…</button>
+<button id="b-vista" type="button" class="botao" aria-pressed="false" title="v">vista: Arguição</button>
+<button id="b-cron" type="button" class="botao" aria-pressed="false" title="t">iniciar cronômetro</button>
+<button id="b-zerar" type="button" class="botao" title="zera o cronômetro (duas vezes)">zerar</button>
+<button id="b-espiar" type="button" class="botao" aria-pressed="false" title=".">espiar</button>
+<button id="b-tema" type="button" class="botao" aria-pressed="false" title="l">tema claro</button>
+<button id="b-ajuda" type="button" class="botao" aria-pressed="false" title="?">teclas</button>
+<button id="b-imprimir" type="button" class="botao" title="imprime as notas por quadro">imprimir notas</button>
+<span id="msg" class="msg" role="status" aria-live="polite"></span>
+</footer>
+
+</div>
+
+<div id="sobre-indice" class="sobre" role="dialog" aria-label="Índice" hidden>
+<div class="sobre-caixa">
+<h2>Índice <span class="rotulo-meta">setas e Enter; Esc fecha</span></h2>
+<div id="indice-lista" class="indice-lista"></div>
+</div>
+</div>
+<div id="sobre-ajuda" class="sobre" role="dialog" aria-label="Teclas" hidden>
+<div class="sobre-caixa sobre-ajuda">
+<h2>Teclas <span class="rotulo-meta">? ou Esc fecha</span></h2>
+<div id="ajuda-corpo" class="ajuda-corpo"></div>
+</div>
+</div>
+
+<section id="impressao" class="impressao" aria-hidden="true"></section>
+
+<script type="application/json" id="dados-apoio"><!--DADOS_JSON--></script>
+<script>
+/*PROTOCOLO_JS*/
+</script>
+<script>
+/*APOIO_JS*/
+</script>
+</body>
+</html>
