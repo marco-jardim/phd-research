@@ -140,6 +140,33 @@ kbd { font-family: var(--ap-fonte-mono); font-size: .8em; border: 1px solid var(
 .cartao-transicao.ativa .transicao { font-size: 1.15rem; font-weight: 650; color: var(--ap-dizer); }
 .seta { color: var(--ap-destaque); }
 
+/* painel Dizer: abertura, fala, transição e prévia do próximo passo */
+.dz-bloco { margin: 0 0 .5rem; }
+.dz-rotulo { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ap-destaque); margin: 0 0 .2rem; }
+.dz-texto { max-width: 62ch; }
+.dz-frase { font-size: 1.4rem; line-height: 1.45; margin: 0 0 .6rem; color: var(--ap-dizer); font-weight: 500; }
+.dz-abertura { padding: .35rem .7rem .2rem; border-left: .3rem solid var(--ap-aviso); }
+.dz-abertura .dz-rotulo { color: var(--ap-aviso); }
+.dz-abertura .dz-frase { font-style: italic; color: var(--ap-tinta); font-size: 1.25rem; margin-bottom: .3rem; }
+.dz-transicao { padding: .4rem .7rem .3rem; border-left: .35rem solid var(--ap-destaque); background: var(--ap-destaque-bg); border-radius: var(--ap-raio); }
+.dz-transicao .dz-frase { font-weight: 650; margin-bottom: .2rem; }
+.dz-proximo { opacity: .62; border-top: 1px dashed var(--ap-borda); padding-top: .35rem; margin-top: .3rem; }
+.dz-proximo .dz-rotulo { color: var(--ap-mudo); }
+.dz-proximo .dz-texto { max-height: 5.4rem; overflow: hidden; }
+.dz-proximo .dz-frase { font-size: 1.02rem; line-height: 1.35; margin: 0 0 .2rem; color: var(--ap-tinta-2); font-weight: 400; }
+.dz-texto .longo, .dz-fala .longo .dz-frase { font-size: 1.12rem; }
+.dz-pergunta { font-style: italic; font-weight: 650; }
+.n-dito { color: var(--ap-destaque); background: var(--ap-destaque-bg); font-weight: 800; border-radius: .2rem; padding: 0 .12em; }
+.palavras-chave { font-size: .76rem; color: var(--ap-mudo); margin: 0 0 .4rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fala-extras { display: flex; flex-direction: column; gap: var(--ap-gap); flex: none; }
+.fala-extras[hidden] { display: none; }
+.rotulo .botao-peq { margin-left: .5rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+/* lembrete de abertura: data, horário e sala, antes de começar e em Q01 */
+.lembrete-abertura { flex: none; font-size: .9rem; line-height: 1.35; margin: 0; padding: .4rem .6rem; border: 1px solid var(--ap-aviso); border-radius: var(--ap-raio); color: var(--ap-tinta); }
+.lembrete-abertura[hidden] { display: none; }
+.lembrete-abertura a { color: var(--ap-destaque); font-weight: 700; overflow-wrap: anywhere; }
+
 /* coluna de apoio */
 .botoes-lista { display: flex; flex-direction: column; gap: .3rem; }
 .chips-lista { display: flex; flex-wrap: wrap; gap: .3rem; }

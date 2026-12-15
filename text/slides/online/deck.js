@@ -433,6 +433,17 @@
   document.addEventListener('keydown', tecla);
 
   /* ---------- cliques ---------- */
+  /* duplo clique: um clique de ponteiro que chega menos de 350 ms depois de um clique que abriu, fechou ou alternou uma
+     sobreposição, ou que acionou o retorno, é ignorado (sem ação e sem propagar). Na captura, antes de qualquer ouvinte;
+     a marca é posta por um ouvinte registrado depois do principal. Teclado e protocolo não passam por aqui. */
+  const DUPLO_CLIQUE_MS = 350;
+  let marcaClique = -Infinity, sobreposicaoAntes = null;
+  const chaveSobreposicao = () => JSON.stringify(estado.sobreposicao);
+  document.addEventListener('click', (ev) => {
+    if (PREVIA) return;
+    if (ev.timeStamp - marcaClique < DUPLO_CLIQUE_MS) { ev.preventDefault(); ev.stopImmediatePropagation(); ev.stopPropagation(); return; }
+    sobreposicaoAntes = chaveSobreposicao();
+  }, true);
   /* com algo aberto, o clique fora do cartão ou do painel só fecha: não avança passo, não abre outro aprofundamento
      nem aciona controle (o clique no próprio alvo ou no botão que abriu também cai aqui: alternância) */
   function painelAberto() {
@@ -469,6 +480,12 @@
     if (a && !cartao.contains(a)) { ultimoAlvo = a; aprofundar(a.dataset.aprofundar); return; }
     const ctl = alvo.closest('[data-controle]');
     if (ctl && EXEC[ctl.dataset.controle]) EXEC[ctl.dataset.controle]({});
+  });
+
+  document.addEventListener('click', (ev) => {
+    if (PREVIA) return;
+    const alvo = ev.target instanceof Element ? ev.target : null;
+    if (chaveSobreposicao() !== sobreposicaoAntes || (alvo && alvo.closest('#retorno-reserva'))) marcaClique = ev.timeStamp;
   });
 
   /* ponteiro: o contorno de hover só aparece depois que o ponteiro se mexe dentro do deck */

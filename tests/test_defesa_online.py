@@ -1131,3 +1131,195 @@ def test_fechar_e_alternar_aprofundamento_e_paineis():
     assert "sobreposicao: copiaSobreposicao(estado.sobreposicao)," in js and "retorno: retorno()," in js
     leia = _ler(ONLINE / "LEIAME.md")
     assert "Campo `aberto`" in leia and "**Fechar e alternar.**" in leia
+
+
+# ----------------------------------------------------------------------------- variante pública (GitHub Pages)
+_RE_NOME_PROPRIO = re.compile(
+    r"(?<![\wÀ-ÿ])[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ÿ]{2,}(?:\s+(?:de\s+|da\s+|do\s+)?[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ÿ.]{1,})+")
+_RE_EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+_RE_CAMINHO_LOCAL = re.compile(r"\b[A-Za-z]:[\\/]|/Users/|/home/|\\\\[\w.-]+\\")
+
+
+@pytest.fixture(scope="module")
+def html_publico() -> str:
+    return m.montar(publico=True)
+
+
+def _secoes(html_doc: str) -> dict[str, str]:
+    """Cada <section id="Qnn|Rnn"> do documento, pelo id."""
+    partes = re.split(r'(?=<section class="quadro" id="[QR]\d\d")', html_doc)
+    return {re.match(r'<section class="quadro" id="([QR]\d\d)"', p).group(1): p
+            for p in partes if p.startswith("<section")}
+
+
+def _nomes_agradecidos(frag_q50: str) -> list[str]:
+    """Nomes de pessoas do Q50 da defesa, lidos do fragmento (nada de nome escrito neste teste)."""
+    texto = _texto(frag_q50.split('<div class="texto">', 1)[1].split('<div class="convite">', 1)[0])
+    return [n.strip().rstrip(",.") for n in _RE_NOME_PROPRIO.findall(texto)]
+
+
+def test_publico_nao_tem_nome_completo_nem_nomes_agradecidos_nem_contato(html_publico, fragmentos):
+    autor = re.search(r'<p class="autor">(.*?)</p>', fragmentos["Q01"]).group(1)
+    partes_autor = autor.split()
+    assert len(partes_autor) >= 3
+    assert autor not in html_publico
+    # nome do meio e sobrenomes juntos (o sobrenome do meio sozinho existe em citação bibliográfica de terceiros)
+    assert not re.search(rf"(?<![\wÀ-ÿ]){re.escape(partes_autor[1])}(?![\wÀ-ÿ])", html_publico)
+    assert " ".join(partes_autor[2:]) not in html_publico
+    assert "Marco Jardim" in html_publico
+    assert re.search(r'<p class="autor">Marco Jardim</p>', _secoes(html_publico)["Q01"])
+    assert '<p class="orientacao">' not in _secoes(html_publico)["Q01"]   # capa pública: só "Marco Jardim" (2026-12-14)
+    nomes = _nomes_agradecidos(fragmentos["Q50"])
+    assert len(nomes) >= 5, nomes                     # a leitura do fragmento da defesa tem de achar as pessoas
+    for nome in nomes:                                # inclusive a orientadora: nenhum nome de pessoa além do autor
+        assert nome not in html_publico, "nome do Q50 da defesa no deck público"
+        assert not re.search(rf"(?<![\wÀ-ÿ]){re.escape(nome.split()[0])}(?![\wÀ-ÿ])", html_publico), \
+            "primeiro nome do Q50 da defesa no deck público"
+    assert not _RE_EMAIL.findall(html_publico)
+    assert not _RE_CAMINHO_LOCAL.findall(html_publico)
+
+
+def test_publico_sem_orientadora_nem_numeros_do_caae(html_publico, fragmentos):
+    """Requisito da autora (2026-12-14): nada identificável além de "Marco Jardim". O nome da orientadora e os números do
+    CAAE são lidos dos fragmentos da defesa (nada de nome nem de número escrito neste teste)."""
+    orientadora = re.search(r'<p class="orientacao">Orientadora: (.*?)</p>', fragmentos["Q01"]).group(1).split()
+    assert len(orientadora) == 3
+    for parte in orientadora[:2]:                     # prenome e sobrenome do meio: nenhuma ocorrência
+        assert not re.search(rf"(?<![\wÀ-ÿ]){re.escape(parte)}(?![\wÀ-ÿ])", html_publico), "nome da orientadora"
+    ultimo = orientadora[-1]                          # o último sobrenome só em citação bibliográfica (autor et al., ano)
+    for oc in re.finditer(rf"(?<![\wÀ-ÿ]){re.escape(ultimo)}(?![\wÀ-ÿ])", html_publico):
+        assert re.match(rf"{re.escape(ultimo)} et al\.,? \(?\d{{4}}", html_publico[oc.start():]), \
+            html_publico[max(0, oc.start() - 60):oc.end() + 30]
+    rx_caae = re.compile(r"\b\d{8}\.\d\.\d{4}\.\d{4}\b")
+    numeros = rx_caae.findall(_ler(ONLINE / "reservas" / "R02.html"))
+    assert len(numeros) == 2                          # a reserva da defesa mantém os dois números
+    assert not rx_caae.findall(html_publico)
+    for n in numeros:
+        assert n.split(".")[0] not in html_publico
+    r02 = _texto(_secoes(html_publico)["R02"])
+    assert "Comitê de Ética em Pesquisa do IESC-UFRJ e da Secretaria Municipal de Saúde do Rio de Janeiro" in r02
+
+
+def test_publico_so_difere_da_defesa_em_q01_q50_e_r02(html_publico, html_montado):
+    pub, defesa = _secoes(html_publico), _secoes(html_montado)
+    assert list(pub) == list(defesa)                  # mesmos ids de quadro (Q01 a Q50) e de reserva (R01 a R26)
+    assert len(pub) == 76
+    assert {q for q in pub if pub[q] != defesa[q]} == {"Q01", "Q50", "R02"}
+    ids_pub = re.findall(r'\bid="([^"]+)"', html_publico)
+    assert ids_pub == re.findall(r'\bid="([^"]+)"', html_montado)
+    for chave in ("aprofundamento", "data-passos", "data-passo="):    # passos e aprofundamentos iguais
+        assert html_publico.count(chave) == html_montado.count(chave), chave
+    assert re.findall(r'data-id="(Q\d\d\.[^"]+)"', html_publico) == re.findall(r'data-id="(Q\d\d\.[^"]+)"', html_montado)
+    assert re.findall(r"<title>.*?</title>", html_publico) == re.findall(r"<title>.*?</title>", html_montado)
+    for qid in ("Q01", "Q50", "R02"):                 # a variante conserva a estrutura do quadro
+        a, b = _attrs(_secoes(html_publico)[qid]), _attrs(_secoes(html_montado)[qid])
+        assert a == b
+
+
+def test_publico_q50_cita_so_instituicoes(html_publico):
+    q50 = _texto(_secoes(html_publico)["Q50"])
+    for instituicao in ("LinkDataPop", "IESC/UFRJ", "IMS/UERJ", "CAPES", "banca", "Convite à discussão"):
+        assert instituicao in q50, instituicao
+    assert "—" not in q50 and "–" not in q50
+
+
+def test_publico_variantes_so_de_q01_q50_e_r02_e_defesa_inalterada(html_montado, fragmentos):
+    pasta = ONLINE / "quadros" / m.PASTA_PUBLICO
+    assert sorted(p.stem for p in pasta.glob("*.html")) == ["Q01", "Q50"]
+    assert sorted(p.stem for p in (ONLINE / "reservas" / m.PASTA_PUBLICO).glob("*.html")) == ["R02"]
+    assert m.listar_fragmentos("quadros", "Q") == fragmentos            # sem --publico, a defesa não vê a variante
+    assert m.listar_fragmentos("reservas", "R") == {f.stem: m.ler(f) for f in sorted((ONLINE / "reservas").glob("R[0-9][0-9].html"))}
+    assert m.montar() == html_montado
+    assert SAIDA.read_bytes().decode("utf-8") == html_montado, "defesa_online.html difere da montagem"
+    assert "Marco Jardim" not in html_montado
+
+
+def test_publico_exige_saida_diferente_da_defesa(capsys):
+    assert m.main(["--publico"]) == 2
+    assert "--publico exige --saida" in capsys.readouterr().err
+
+
+def test_publico_cli_escreve_o_arquivo_pedido(tmp_path, html_publico):
+    destino = tmp_path / "index.html"
+    assert m.main(["--publico", "--saida", str(destino)]) == 0
+    assert destino.read_bytes().decode("utf-8") == html_publico
+    assert m.main(["--publico", "--verificar", "--saida", str(destino)]) == 0
+
+# ----------------------------------------------------------------------------- duplo clique (navegador)
+def _estado_palco(pg) -> dict:
+    return pg.evaluate("""() => { const s = DefesaDeck.snapshot(); return {q: s.quadro, p: s.passo, aberto: DefesaDeck.aberto(),
+        cartao: !document.getElementById('cartao').hidden, botao: !document.getElementById('retorno-reserva').hidden}; }""")
+
+
+@pytest.mark.parametrize("canal", ["chrome", "msedge"])
+def test_duplo_clique_nao_abre_e_fecha_na_hora(canal):
+    """Um clique de ponteiro menos de 350 ms depois de um clique que abriu, fechou ou alternou uma sobreposição, ou que
+    acionou o retorno, é ignorado; dois cliques separados por mais de 350 ms continuam alternando."""
+    sync_api = pytest.importorskip("playwright.sync_api")
+    with sync_api.sync_playwright() as p:
+        try:
+            nav = p.chromium.launch(channel=canal)
+        except Exception as e:  # canal ausente nesta máquina
+            pytest.skip(f"{canal} indisponível: {e}")
+        try:
+            ctx = nav.new_context(viewport={"width": 1280, "height": 720})
+            pg = ctx.new_page()
+            erros: list[str] = []
+            pg.on("pageerror", lambda e: erros.append(str(e)))
+            pg.goto(SAIDA.as_uri() + "#Q27/2")
+            pg.wait_for_timeout(500)
+            pg.mouse.move(640, 400)
+            o3, chip = "#Q27 .barra[data-fila='O3']", "#Q27 [data-cond='post-hoc']"
+            aberto_o3 = {"aprofundamento": "Q27.o3", "painel": None, "termo": None}
+            # 1. duplo clique no alvo: abre e continua aberto
+            pg.dblclick(o3)
+            pg.wait_for_timeout(200)
+            s = _estado_palco(pg)
+            assert s["aberto"] == aberto_o3 and s["cartao"] and (s["q"], s["p"]) == ("Q27", 2), s
+            # 2. depois de 500 ms, um clique no mesmo alvo fecha (a alternância continua)
+            pg.wait_for_timeout(500)
+            pg.click(o3)
+            pg.wait_for_timeout(200)
+            s = _estado_palco(pg)
+            assert s["aberto"] is None and not s["cartao"] and (s["q"], s["p"]) == ("Q27", 2), s
+            # 3. clique fora fecha; duplo clique fora (sobre outro alvo) fecha e não abre o outro
+            pg.wait_for_timeout(500)
+            pg.click(o3)
+            pg.wait_for_timeout(500)
+            pg.click("#Q27 .titulo")
+            pg.wait_for_timeout(200)
+            s = _estado_palco(pg)
+            assert s["aberto"] is None and (s["q"], s["p"]) == ("Q27", 2), s
+            pg.wait_for_timeout(500)
+            pg.click(o3)
+            pg.wait_for_timeout(500)
+            pg.dblclick(chip)
+            pg.wait_for_timeout(200)
+            s = _estado_palco(pg)
+            assert s["aberto"] is None and not s["cartao"] and (s["q"], s["p"]) == ("Q27", 2), s
+            # 4. R08 aberta por "abrir o detalhe": duplo clique no retorno volta a Q27/2 com o cartão reaberto e aberto
+            pg.wait_for_timeout(500)
+            pg.click(o3)
+            pg.wait_for_timeout(500)
+            pg.click("#cartao .abrir-detalhe")
+            pg.wait_for_timeout(500)
+            s = _estado_palco(pg)
+            assert s["q"] == "R08" and s["botao"], s
+            pg.dblclick("#retorno-reserva")
+            pg.wait_for_timeout(250)
+            s = _estado_palco(pg)
+            assert (s["q"], s["p"]) == ("Q27", 2) and s["aberto"] == aberto_o3 and s["cartao"], s
+            # 5. nenhum erro de página
+            assert not erros, erros
+            ctx.close()
+        finally:
+            nav.close()
+
+
+def test_duplo_clique_filtro_no_codigo():
+    js = _ler(ONLINE / "deck.js")
+    assert "const DUPLO_CLIQUE_MS = 350;" in js
+    assert "if (ev.timeStamp - marcaClique < DUPLO_CLIQUE_MS) { ev.preventDefault(); ev.stopImmediatePropagation(); ev.stopPropagation(); return; }" in js
+    assert "}, true);" in js  # o filtro roda na captura, antes de qualquer outro ouvinte de clique
+    assert "alvo.closest('#retorno-reserva'))) marcaClique = ev.timeStamp;" in js
+    assert "Duplo clique:" in _ler(ONLINE / "LEIAME.md")

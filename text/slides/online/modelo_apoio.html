@@ -56,6 +56,7 @@
 
 <main id="vivo" class="vista" aria-label="Vista Ao vivo">
 <section id="col-previas" class="col col-previas" aria-label="Prévias">
+<p id="lembrete-abertura" class="cartao lembrete-abertura" hidden></p>
 <div class="cartao">
 <h2 class="rotulo">QUADRO ATUAL <span id="atual-id" class="rotulo-id"></span></h2>
 <div id="previa-atual" class="previa" data-papel="atual">
@@ -78,16 +79,20 @@
 
 <section id="col-fala" class="col col-fala" aria-label="Fala">
 <div class="cartao cartao-dizer">
-<h2 class="rotulo rotulo-dizer">DIZER <span id="fala-passo" class="rotulo-id"></span><span id="fala-meta" class="rotulo-meta"></span></h2>
-<div class="dizer-rolagem">
-<ul id="topicos" class="topicos"></ul>
-<div id="topicos-depois" class="topicos-depois"></div>
+<h2 class="rotulo rotulo-dizer">DIZER <span id="fala-passo" class="rotulo-id"></span><button id="b-extras" type="button" class="botao botao-peq" aria-pressed="true">números e lembretes <span id="extras-dica"></span></button><span id="fala-meta" class="rotulo-meta"></span></h2>
+<div id="dizer-rolagem" class="dizer-rolagem">
+<p id="palavras-chave" class="palavras-chave" hidden></p>
+<section id="dz-abertura" class="dz-bloco dz-abertura" hidden><h3 class="dz-rotulo">Abertura</h3><div id="dz-abertura-txt" class="dz-texto"></div></section>
+<section class="dz-bloco dz-fala"><div id="dz-fala-txt" class="dz-texto"></div></section>
+<section id="dz-transicao" class="dz-bloco dz-transicao" hidden><h3 class="dz-rotulo">Transição <span class="seta" aria-hidden="true">→</span></h3><div id="dz-transicao-txt" class="dz-texto"></div></section>
+<section id="dz-proximo" class="dz-proximo" hidden><h3 class="dz-rotulo" id="dz-proximo-rotulo">Próximo passo</h3><div id="dz-proximo-txt" class="dz-texto"></div></section>
 </div>
 <div id="ponte" class="ponte" hidden>
 <h3 class="ponte-titulo">ponte de vocabulário</h3>
 <ul id="ponte-lista" class="ponte-lista"></ul>
 </div>
 </div>
+<div id="fala-extras" class="fala-extras">
 <div class="par-numeros">
 <div class="cartao cartao-numero">
 <h2 class="rotulo rotulo-dizer">NÚMERO A DIZER</h2>
@@ -103,9 +108,6 @@
 <ul id="lembretes" class="lembretes"></ul>
 <div id="apontar" class="apontar"></div>
 </div>
-<div id="cartao-transicao" class="cartao cartao-transicao">
-<h2 class="rotulo">TRANSIÇÃO <span class="seta" aria-hidden="true">→</span></h2>
-<p id="transicao" class="transicao"></p>
 </div>
 </section>
 

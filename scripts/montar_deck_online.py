@@ -8,6 +8,7 @@ Uso:
   python scripts/montar_deck_online.py              # escreve defesa_online.html
   python scripts/montar_deck_online.py --verificar  # compara com o arquivo em disco; sai com 1 se diferir
   python scripts/montar_deck_online.py --estrito    # exige os 50 quadros e as 26 reservas
+  python scripts/montar_deck_online.py --publico --saida <pasta>/index.html   # variante pública (GitHub Pages)
 """
 from __future__ import annotations
 
@@ -109,12 +110,23 @@ def carregar_glossario(caminho: Path | None = None) -> dict[str, dict]:
     return gl
 
 
-def listar_fragmentos(pasta: str, prefixo: str) -> dict[str, str]:
+PASTA_PUBLICO = "publico"  # variantes de fragmento da edição pública (quadros/publico/, reservas/publico/)
+
+
+def listar_fragmentos(pasta: str, prefixo: str, publico: bool = False) -> dict[str, str]:
+    """Fragmentos de `pasta`. Com `publico`, cada fragmento de `pasta/publico/` com o mesmo nome substitui o da defesa
+    (o conjunto de ids não muda; variante sem fragmento correspondente é erro)."""
     base = ONLINE / pasta
     saida: dict[str, str] = {}
     if base.is_dir():
         for f in sorted(base.glob(f"{prefixo}[0-9][0-9].html")):
             saida[f.stem] = ler(f)
+        variantes = base / PASTA_PUBLICO
+        if publico and variantes.is_dir():
+            for f in sorted(variantes.glob(f"{prefixo}[0-9][0-9].html")):
+                if f.stem not in saida:
+                    raise ErroMontagem(f"variante pública {pasta}/{PASTA_PUBLICO}/{f.name} sem fragmento correspondente")
+                saida[f.stem] = ler(f)
     return saida
 
 
@@ -639,12 +651,12 @@ def glossario_html(glossario: dict, quadros: dict[str, str], ordem: dict) -> str
 
 
 # ---------------------------------------------------------------- montagem
-def montar(estrito: bool = False) -> str:
+def montar(estrito: bool = False, publico: bool = False) -> str:
     ordem = carregar_ordem()
     glossario = carregar_glossario()
     espinha = ler(ONLINE / "espinha.svg")
-    quadros = listar_fragmentos("quadros", "Q")
-    reservas = listar_fragmentos("reservas", "R")
+    quadros = listar_fragmentos("quadros", "Q", publico)
+    reservas = listar_fragmentos("reservas", "R", publico)
     for qid in quadros:
         if qid not in ordem["quadros"]:
             raise ErroMontagem(f"fragmento {qid} fora de ordem.yaml")
@@ -695,10 +707,17 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--verificar", action="store_true", help="compara a saída com o arquivo em disco")
     ap.add_argument("--estrito", action="store_true", help="exige os 50 quadros e as 26 reservas")
+    ap.add_argument("--publico", action="store_true",
+                    help="variante pública (fragmentos de quadros/publico/, sem o nome completo da autora nem "
+                         "agradecimentos nominais); exige --saida diferente da saída padrão")
     ap.add_argument("--saida", type=Path, default=SAIDA)
     args = ap.parse_args(argv)
+    if args.publico and args.saida.resolve() == SAIDA.resolve():
+        print("erro: --publico exige --saida diferente de text/slides/defesa_online.html (o deck da defesa não muda)",
+              file=sys.stderr)
+        return 2
     try:
-        texto = montar(estrito=args.estrito)
+        texto = montar(estrito=args.estrito, publico=args.publico)
     except ErroMontagem as e:
         print(f"erro de montagem: {e}", file=sys.stderr)
         return 2

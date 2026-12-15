@@ -100,10 +100,12 @@ def test_not_soma_dos_tempos_2400_e_por_bloco(notas, ordem):
         assert "paginas" not in r, f"{rid}: as páginas vêm de ordem.yaml na montagem, não das notas"
 
 
-def test_not_todo_quadro_tem_topicos(notas):
+def test_not_todo_quadro_tem_fala_em_todos_os_passos(notas):
     for qid, q in notas["quadros"].items():
         assert q["passos"], qid
-        assert all(p.get("topicos") for p in q["passos"]), qid
+        assert all(p.get("fala") for p in q["passos"]), qid
+        assert all(p.get("palavras_chave") for p in q["passos"]), qid
+        assert not any("topicos" in p for p in q["passos"]), qid
 
 
 def test_not_referencias_existem(notas):
@@ -322,10 +324,14 @@ def test_nomes_da_banca_so_no_json_embutido(html_montado, notas):
     # os rótulos curtos dos examinadores são derivados de banca.yaml na montagem, nunca escritos à mão no console
     assert "Rejane" not in fora and "Rômulo" not in fora and "Valéria" not in fora
 
-def test_aut_sem_recursos_externos(html_montado):
+def test_aut_sem_recursos_externos(html_montado, notas):
     achados = dh.violacoes_autossuficiencia(html_montado)
-    # permitido: o <iframe> de prévia (sandbox, mesmo diretório) e a atribuição de src no JS; nada com URL
-    resto = [a for a in achados if not (a.startswith("<iframe") or a.startswith("src="))]
+    # permitido: o <iframe> de prévia (sandbox, mesmo diretório) e a atribuição de src no JS; nada com URL.
+    # Exceção única: o link da sala no lembrete de abertura, dado das notas que a autora abre em aba nova (não é recurso carregado)
+    link = notas["gerais"]["lembrete_abertura"]["link"]
+    da_sala = [a for a in achados if '"link":"https://' in a]
+    assert len(da_sala) == 1 and html_montado.count('"link":"' + link + '"') == 1 and html_montado.count(link) == 1
+    resto = [a for a in achados if not (a.startswith("<iframe") or a.startswith("src=")) and a not in da_sala]
     assert resto == [], resto
     assert "sandbox=\"allow-scripts\"" in html_montado
     assert not re.search(r"""(?:src|href)\s*=\s*["']?(?:https?:|//)""", html_montado)
@@ -447,7 +453,7 @@ def test_navegador_layout_perguntas_visiveis_e_condicoes_recolhidas(html_montado
             pg.on("pageerror", lambda e: erros.append(str(e)))
             pg.goto(SAIDA.as_uri() + "?zerar=1#Q27/2")
             pg.wait_for_timeout(600)
-            for i in ("topicos", "numero-falado", "nao-ler", "lembretes", "transicao", "card-perguntas"):
+            for i in ("dz-fala-txt", "numero-falado", "nao-ler", "lembretes", "card-perguntas"):
                 assert pg.evaluate(f"(() => {{ const r = document.getElementById('{i}').getBoundingClientRect(); return r.height > 0 && r.bottom <= innerHeight + 1; }})()"), i
             assert pg.evaluate("document.scrollingElement.scrollHeight <= innerHeight")
             assert pg.locator("#perguntas details.pergunta").count() >= 3
@@ -498,7 +504,7 @@ def test_alinhamento_cada_passo_do_deck_tem_topicos(notas):
 
     for qid, q in notas["quadros"].items():
         assert len(q["passos"]) == cn.fragmento_quadro(qid)["passos"], qid
-        assert all(p["topicos"] for p in q["passos"]), qid
+        assert all(p["fala"] for p in q["passos"]), qid
 
 
 def test_alinhamento_reservas_tem_numero_falado_e_nao_ler(notas, ordem):
@@ -520,7 +526,7 @@ def test_conteudo_correcoes_de_fidelidade_nas_notas(notas):
     texto = lambda qid: " ".join(t for _, t in _textos(q[qid]))  # noqa: E731
     assert q["Q18"]["titulo"].startswith("Antes dos resultados:") and len(q["Q18"]["passos"]) == 3 and "referência operacional" in texto("Q18")
     assert q["Q18"]["numero_falado"] == ["36 pares verdadeiros"] and "três cliques em 30 segundos" in texto("Q18") and "nunca erra" not in texto("Q18") and "não produz falso positivo" in texto("Q18")
-    assert "não um componente" in texto("Q08") and "cinco componentes" in texto("Q08")
+    assert "não é um dos cinco componentes" in texto("Q08") and "cinco componentes" in texto("Q08")
     assert "combina as concordâncias" in texto("Q03") and "nome da mãe e data de nascimento" in texto("Q03")
     assert "faixa intermediária" in texto("Q25") and "não das filas O3 e O2" in texto("Q25")
     assert "acesso restrito" in texto("Q48") and "públicos, sem *labels*" not in texto("Q48")
@@ -580,11 +586,11 @@ def test_ponte_esquema_chaves_da_banca_e_linha_da_tese(notas):
 
 
 def test_ponte_topico_de_fala_em_q05_q06_e_q14(notas):
-    def topicos(qid):
-        return " ".join(t for ps in notas["quadros"][qid]["passos"] for t in ps["topicos"])
-    assert "limiar inferior do modelo de dois limiares" in topicos("Q05")
-    assert "padrão-ouro" in topicos("Q06") and "duvidosos" in topicos("Q06")
-    assert "padrão-ouro" in topicos("Q14")
+    def fala(qid):
+        return " ".join(t for ps in notas["quadros"][qid]["passos"] for t in ps["fala"])
+    assert "limiar inferior do modelo de dois limiares" in fala("Q05")
+    assert "padrão-ouro" in fala("Q06") and "duvidosos" in fala("Q06")
+    assert "padrão-ouro" in fala("Q14")
 
 
 def test_ponte_frases_mantem_o_tom_e_a_terminologia_da_tese(notas):
@@ -661,7 +667,7 @@ def test_toggle_botoes_de_aprofundamento_apontar_e_reserva_marcam_aria_pressed()
     assert js.count("b.dataset.aprof = a.id; b.setAttribute('aria-pressed', 'false')") == 1
     assert "b.dataset.alvo = a; b.setAttribute('aria-pressed'" in js
     assert js.count("dataset.reserva = ") >= 6, "todo botão de reserva leva data-reserva para ser marcado"
-    assert "function abrirReserva(rid) { if (est.quadro === rid) { voltar(true); return; }" in js
+    assert "function abrirReserva(rid) { if (repeticao('reserva:' + rid)) return; if (est.quadro === rid) { voltar(true); return; }" in js
     css = _ler(ONLINE / "apoio.css")
     assert '.btn-acao[aria-pressed="true"]' in css and '[data-pedido="1"][aria-pressed="true"]' in css
 
@@ -727,9 +733,478 @@ def test_navegador_alternancias_com_o_deck_aberto_pelo_console(html_montado):
             pg.click("#b-neutra")
             pop.close(); pg.wait_for_timeout(3200)
             pm = ctx.new_page(); pm.goto(SAIDA.as_uri() + "?zerar=1#Q27/2"); pm.wait_for_timeout(600)
-            pm.keyboard.press("2")   # modo manual: alterna pelo estado local, como pedido, sem fingir confirmação
-            assert pm.get_attribute(o3, "aria-pressed") == "true" and pm.get_attribute(o3, "data-pedido") == "1"
-            pm.keyboard.press("2")
+            pm.keyboard.press("2")   # modo manual: o pedido sai, mas sem deck ligado nenhum botão do palco marca
+            assert pm.get_attribute(o3, "aria-pressed") == "false" and pm.get_attribute(o3, "data-pedido") is None
+            pm.wait_for_timeout(400); pm.keyboard.press("2")
             assert pm.get_attribute(o3, "aria-pressed") == "false"
         finally:
             nav.close()
+
+
+# ----------------------------------------------------------------------------- fala em frases completas: abertura, fala por passo e transição
+DECK_HTML = ROOT / "text/slides/defesa_online.html"
+RE_NUM = re.compile(r"(?<![\w.,])\d[\d.,]*\d|(?<!\w)\d")
+
+
+def _falas(q: dict) -> list[str]:
+    return [q["abertura"]] + [s for p in q["passos"] for s in p["fala"]] + [q["transicao"]]
+
+
+def _palavras(q: dict) -> int:
+    return sum(len(s.split()) for s in _falas(q))
+
+
+def test_fala_todo_quadro_tem_abertura_e_transicao_em_frases_completas(notas):
+    for qid, q in notas["quadros"].items():
+        for campo in ("abertura", "transicao"):
+            assert isinstance(q[campo], str) and q[campo].strip(), (qid, campo)
+        for s in _falas(q):
+            assert re.search(r"[.!?]$", s.strip()), (qid, s)
+            assert s[0].isupper() or s[0] in "“\"*", (qid, s)
+        assert all(isinstance(p["fala"], list) and 1 <= len(p["fala"]) <= 5 for p in q["passos"]), qid
+
+
+# Decisão da autora de 14/12/2026: as cinco aberturas que fecham um objetivo ganham fecho narrativo ("até aqui") na fala,
+# com o tempo do deck inalterado (ordem.yaml e tempo_s sem mudança) e fala mais rápida nelas. Por isso o teto de tempo por
+# quadro não vale para estas cinco (vale o limite próprio de 85 palavras); o teto total de 5.200 palavras vale sem exceção.
+ABERTURAS_COM_FECHO = ("Q21", "Q26", "Q30", "Q37", "Q39")
+FECHO_DE_OBJETIVO = {"Q21": ("Q20",), "Q26": ("Q22", "Q23", "Q24", "Q25"), "Q30": ("Q27", "Q28", "Q29"),
+                     "Q37": ("Q31", "Q32", "Q33", "Q34", "Q35", "Q36"), "Q39": ("Q38",)}
+OBJETIVO_QUE_FECHA = {"Q21": "primeiro objetivo", "Q26": "segundo objetivo", "Q30": "terceiro objetivo", "Q37": "quarto objetivo", "Q39": "quinto objetivo"}
+OBJETIVO_QUE_ABRE = {"Q21": "segundo objetivo", "Q26": "terceiro objetivo", "Q30": "quarto objetivo", "Q37": "quinto objetivo", "Q39": "fechamento"}
+
+
+def test_fala_orcamento_de_tempo_por_quadro_e_total(notas):
+    """130 palavras por minuto, tolerância de 10%; no máximo 5.200 palavras nos 2.400 s. Exceção nomeada: ABERTURAS_COM_FECHO."""
+    total = 0
+    for qid, q in notas["quadros"].items():
+        w = _palavras(q)
+        total += w
+        assert q["meta_palavras"] == w, qid
+        if qid in ABERTURAS_COM_FECHO:
+            assert w <= 85, (qid, w)
+            continue
+        assert w <= q["tempo_s"] * 130 / 60 * 1.10, (qid, w, q["tempo_s"])
+    assert total <= 5200, total
+    assert total >= 3000, total
+
+
+def test_fala_aberturas_de_bloco_e_de_objetivo_tem_uma_frase(notas, ordem):
+    aberturas = [qid for qid, o in ordem["quadros"].items() if o["tipo"] == "abertura"]
+    assert set(ABERTURAS_COM_FECHO) <= set(aberturas) and {"Q12", "Q19"} <= set(aberturas)
+    for qid in aberturas:
+        if qid in ABERTURAS_COM_FECHO:
+            continue   # contrato próprio em test_fala_aberturas_com_fecho_narrativo
+        q = notas["quadros"][qid]
+        assert len(re.findall(r"[.!?](?:\s|$)", q["abertura"])) == 1, qid
+        assert _palavras(q) <= 23, qid
+
+
+def test_fala_aberturas_com_fecho_narrativo(notas, ordem):
+    for qid in ABERTURAS_COM_FECHO:
+        assert ordem["quadros"][qid]["tipo"] == "abertura" and ordem["quadros"][qid]["tempo_s"] == notas["quadros"][qid]["tempo_s"], qid
+        q = notas["quadros"][qid]
+        fala = [s for p in q["passos"] for s in p["fala"]]
+        assert len(q["passos"]) == 1 and 2 <= len(fala) <= 6, (qid, len(fala))
+        assert _palavras(q) <= 85, qid
+        assert OBJETIVO_QUE_FECHA[qid] in q["abertura"], qid                              # retoma o objetivo que terminou
+        assert OBJETIVO_QUE_ABRE[qid] in (fala[-1] + " " + q["transicao"]).lower(), qid    # a última frase anuncia o que abre
+
+
+def _nums_visiveis_do_quadro(html_deck: str, qid: str) -> set[str]:
+    import html as _h
+    m = re.search(rf'<section class="quadro"[^>]*\bid="{qid}".*?</section>', html_deck, flags=re.S)
+    assert m, qid
+    corpo = re.sub(r"<template.*?</template>|<script.*?</script>|<style.*?</style>", " ", m.group(0), flags=re.S)
+    return {bz.normalizar_numero(x) for x in RE_NUM.findall(_h.unescape(re.sub(r"<[^>]+>", " ", corpo)))}
+
+
+def test_fala_numeros_ditos_estao_no_quadro(notas):
+    if not DECK_HTML.exists():
+        pytest.skip("defesa_online.html ausente")
+    html_deck = _ler(DECK_HTML)
+    ausentes = []
+    for qid, q in notas["quadros"].items():
+        no_quadro = _nums_visiveis_do_quadro(html_deck, qid)
+        for outro in FECHO_DE_OBJETIVO.get(qid, ()):   # só as aberturas com fecho: vale também o quadro do objetivo que se fecha
+            no_quadro |= _nums_visiveis_do_quadro(html_deck, outro)
+        for s in _falas(q):
+            for x in RE_NUM.findall(s):
+                if bz.normalizar_numero(x) not in no_quadro:
+                    ausentes.append((qid, x, s[:60]))
+    assert ausentes == [], ausentes
+
+
+def test_fala_terminologia_primeira_pessoa_e_nomes_da_banca(notas):
+    nomes = [b["nome"] for b in notas["banca"]]
+    problemas = []
+    for qid, q in notas["quadros"].items():
+        for s in _falas(q):
+            if re.search(r"[\u2013\u2014]", s) or re.search(r"coorte", s, re.I):
+                problemas.append((qid, "travessão ou coorte", s))
+            if any(n in s for n in nomes):
+                problemas.append((qid, "nome da banca", s))
+            for a in bz.termos_proibidos(s):
+                if RELATO_DE_TERCEIROS.search(s) and a.startswith(("'padrão-ouro'", "'precisão'")):
+                    continue
+                problemas.append((qid, a[:80]))
+    assert problemas == [], problemas
+
+
+def test_fala_condicoes_a_dizer_em_voz_alta_estao_na_fala(notas):
+    def fala(qid):
+        return " ".join(_falas(notas["quadros"][qid]))
+    for qid, termos in {"Q10": ("*post hoc*", "base de pares única", "revisor perfeito simulado", "a validar"),
+                        "Q27": ("estimativa pontual", "sem intervalo de confiança que exclua o zero", "*post hoc*", "revisor perfeito simulado"),
+                        "Q28": ("seis variantes", "sem correção", "*post hoc*"), "Q32": ("revisor perfeito simulado", "não deve aceitar vínculos sozinho"),
+                        "Q38": ("não demonstra paridade", "Raça e cor não constam do extrato"),
+                        "Q44": ("a validar em nova base de pares", "não examinados"), "Q47": ("Nenhuma dessas avaliações foi realizada",)}.items():
+        for termo in termos:
+            assert termo.lower() in fala(qid).lower(), (qid, termo)
+    assert "do delineamento e da documentação disponível, não do trabalho de revisão" in fala("Q06")
+    assert "do delineamento e da documentação disponível, não do trabalho de revisão" in fala("Q42")
+
+
+def test_fala_console_mostra_abertura_fala_e_transicao_com_rotulos(html_montado):
+    for t in ('id="dz-abertura"', ">Abertura<", 'id="dz-fala-txt"', 'id="dz-transicao"', ">Transição", 'id="dz-proximo"', "Próximo passo",
+              "realcarNumeros", "n-dito", "posLeitura", "aplicarExtras"):
+        assert t in html_montado, t
+    for t in ("@media print",):
+        assert t in html_montado
+    js = _ler(ONLINE / "apoio.js")
+    assert "Abertura" in js and "p.fala" in js and "q.transicao" in js and "q.abertura" in js
+
+
+def test_navegador_painel_dizer_mostra_abertura_no_primeiro_passo_e_transicao_no_ultimo(html_montado):
+    sync_api = pytest.importorskip("playwright.sync_api")
+    with sync_api.sync_playwright() as p:
+        try:
+            nav = p.chromium.launch(channel="chrome")
+        except Exception as e:  # noqa: BLE001
+            try:
+                nav = p.chromium.launch(channel="msedge")
+            except Exception:  # noqa: BLE001
+                pytest.skip(f"nenhum Chrome/Edge disponível: {e}")
+        try:
+            for (w, h) in ((1920, 1080), (1366, 768)):
+                pg = nav.new_page(viewport={"width": w, "height": h})
+                pg.goto(SAIDA.as_uri() + "?zerar=1#Q27/1")
+                pg.wait_for_timeout(400)
+                assert pg.is_visible("#dz-abertura") and "abertura" in pg.inner_text("#dz-abertura").lower()
+                assert not pg.is_visible("#dz-transicao")
+                assert pg.is_visible("#dz-proximo")
+                assert pg.evaluate("document.scrollingElement.scrollHeight <= innerHeight"), w
+                pg.keyboard.press("ArrowRight")
+                assert not pg.is_visible("#dz-abertura")
+                pg.goto(SAIDA.as_uri() + "?zerar=1#Q27/4")
+                pg.wait_for_timeout(400)
+                assert pg.is_visible("#dz-transicao") and "transição" in pg.inner_text("#dz-transicao").lower()
+                assert pg.locator("#dz-fala-txt .dz-frase").count() >= 2
+                assert pg.locator("#dz-fala-txt .n-dito, #dz-abertura .n-dito").count() >= 0
+                pg.goto(SAIDA.as_uri() + "?zerar=1#Q27/2")
+                pg.wait_for_timeout(300)
+                assert pg.locator("#dz-fala-txt .n-dito").count() >= 1   # 125 realçado dentro do texto
+                antes = pg.get_attribute("#b-extras", "aria-pressed")
+                pg.keyboard.press("d")   # números e lembretes: recolhem sozinhos quando a fala não cabe; d fixa a escolha
+                assert pg.get_attribute("#b-extras", "aria-pressed") != antes
+                assert pg.is_visible("#fala-extras") == (antes != "true")
+                pg.close()
+        finally:
+            nav.close()
+
+
+# ----------------------------------------------------------------------------- alternância: marcação só do deck, duplo clique, sem reenvio; lembrete de abertura
+ALVO_SALA = "conferencia" + "web"   # o endereço da sala mora só nas notas e no console gerado
+
+
+def _corpo_funcao(js: str, nome: str) -> str:
+    i = js.index(f"function {nome}(")
+    return js[i:js.index("\n  }\n", i)]
+
+
+def _chamadas_adiadas(js: str) -> list[str]:
+    blocos = []
+    for m in re.finditer(r"\b(?:setTimeout|setInterval)\(", js):
+        i, nivel = m.end(), 1
+        while nivel and i < len(js):
+            nivel += {"(": 1, ")": -1}.get(js[i], 0)
+            i += 1
+        blocos.append(js[m.start():i])
+    return blocos
+
+
+ABRIR = re.compile(r"cmd\('(?:aprofundar|glossario|indice|mapa|tela|destacar|animacao)'|cmd\(nome|alternar(?:Aprof|Painel|Tela)\(|apontar\(|abrirReserva\(")
+
+
+def test_alt_marcacao_dos_botoes_do_palco_vem_so_do_estado_publicado_pelo_deck():
+    js = _ler(ONLINE / "apoio.js")
+    corpo = _corpo_funcao(js, "renderMarcas")
+    assert "palcoLigado()" in corpo and "abertoPalco()" in corpo
+    for proibido in ("local.aberto", "local.destaque", "local.tela", "abertoAgora()", "est.quadro"):
+        assert proibido not in corpo, proibido
+    for t in ("pal.destaque === b.dataset.alvo", "pal.quadro === b.dataset.reserva", "pal.tela === 'neutra'"):
+        assert t in corpo, t
+    assert "function palcoLigado() { return viva() && !espiando && sinc.palco ? sinc.palco : null; }" in js
+    assert "function abertoPalco() { const p = palcoLigado(); return p && p.aberto !== undefined ? (p.aberto || null) : null; }" in js
+
+
+def test_alt_duplo_clique_ignora_a_mesma_alternancia_em_menos_de_350_ms():
+    js = _ler(ONLINE / "apoio.js")
+    assert "t - ultimaAlternancia.t < 350" in js
+    for nome, chave in (("apontar", "'destacar:' + alvo"), ("alternarAprof", "'aprofundar:' + id"), ("alternarPainel", "'painel:' + nome"),
+                        ("alternarTela", "'tela'"), ("abrirPergunta", "'pergunta:' + pid")):
+        assert f"if (repeticao({chave})) return;" in _corpo_funcao(js, nome), nome
+    assert "if (d.open && perguntasAbertas) { d.open = false; return; }" in _corpo_funcao(js, "abrirPergunta")
+    assert "if (ehReserva(id)) abrirReserva(id); else mudar(id, 1, { empilhar: id !== est.quadro });" in js   # atalho r + número também alterna
+
+
+def test_alt_nenhum_reenvio_automatico_de_comando_de_abrir_e_um_comando_por_acionamento():
+    js = _ler(ONLINE / "apoio.js")
+    blocos = _chamadas_adiadas(js)
+    assert len(blocos) >= 4
+    assert [b for b in blocos if ABRIR.search(b)] == []
+    for f in ("restaurar", "adotar", "aoReceber", "abrirPalco", "renderSinc", "tick"):
+        assert not ABRIR.search(_corpo_funcao(js, f)), f
+    for t in ("cmd('aprofundar'", "cmd(nome, nome === 'glossario'", "cmd('tela')", "cmd('destacar'"):
+        assert js.count(t) == 1, t
+    assert "pointerdown" not in js and "mousedown" not in js
+    assert "closest('button, summary, a') && (k === ' ' || k === 'Enter')) return;" in js   # a tecla no botão focado não duplica o clique
+
+
+def test_lembrete_de_abertura_com_data_horario_e_sala_vem_das_notas(notas, html_montado):
+    la = notas["gerais"]["lembrete_abertura"]
+    assert la["texto"].startswith("Defesa: terça-feira, 15/12/2026, às 9h30 (horário de Brasília). Sala (") and la["texto"].endswith(":")
+    assert la["link"].startswith("https://") and ALVO_SALA in la["link"].lower()
+    assert _json_embutido(html_montado)["gerais"]["lembrete_abertura"] == la
+    assert 'id="lembrete-abertura"' in html_montado
+    js = _ler(ONLINE / "apoio.js")
+    assert "a.target = '_blank'; a.rel = 'noopener';" in js
+    assert "est.quadro === ordemIds[0] || (!cron.rodando && !cron.acum)" in js
+
+
+def test_lembrete_endereco_da_sala_fora_do_codigo_do_deck_e_dos_arquivos_do_git(html_montado):
+    assert ALVO_SALA in html_montado.lower()
+    arquivos = [ONLINE / n for n in ("apoio.js", "apoio.css", "modelo_apoio.html", "deck.js", "deck.css", "modelo_deck.html", "protocolo.js", "LEIAME.md")]
+    arquivos += [ROOT / "scripts/montar_apoio_online.py", ROOT / "scripts/conferir_notas_online.py", ROOT / "scripts/montar_deck_online.py", Path(__file__)]
+    arquivos += [p for p in (ROOT / "text/slides").glob("*.html") if p.name != SAIDA.name]
+    arquivos += sorted((ONLINE / "quadros").rglob("*")) + sorted((ONLINE / "reservas").rglob("*"))   # inclui a variante pública (quadros/publico/)
+    assert any("publico" in p.parts for p in arquivos) or not (ONLINE / "quadros/publico").exists()
+    assert (ROOT / "text/slides/defesa_online.html") in arquivos
+    com = [str(p.relative_to(ROOT)) for p in arquivos if p.is_file() and ALVO_SALA in p.read_text(encoding="utf-8", errors="ignore").lower()]
+    assert com == [], com
+    import subprocess
+    try:
+        r = subprocess.run(["git", "grep", "-il", ALVO_SALA], cwd=ROOT, capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        pytest.skip(f"git indisponível: {e}")
+    assert r.returncode == 1 and r.stdout.strip() == "", r.stdout
+
+
+@pytest.mark.parametrize("canal", ["chrome", "msedge"])
+def test_navegador_alternancia_com_marcacao_do_deck_reserva_duplo_clique_recarga_e_lembrete(html_montado, notas, canal):
+    sync_api = pytest.importorskip("playwright.sync_api")
+    with sync_api.sync_playwright() as p:
+        try:
+            nav = p.chromium.launch(channel=canal)
+        except Exception as e:  # noqa: BLE001
+            pytest.skip(f"{canal} indisponível: {e}")
+        try:
+            ctx = nav.new_context(viewport={"width": 1920, "height": 1080})
+            erros = []
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: erros.append(("console", str(e))))
+            pr = lambda sel: pg.get_attribute(sel, "aria-pressed")  # noqa: E731
+            pg.goto(SAIDA.as_uri() + "?zerar=1#Q27/2")
+            pg.wait_for_timeout(600)
+            # C. lembrete de abertura antes de começar, com o link das notas abrindo em aba nova
+            la = notas["gerais"]["lembrete_abertura"]
+            assert pg.is_visible("#lembrete-abertura")
+            txt = pg.inner_text("#lembrete-abertura")
+            assert "terça-feira, 15/12/2026, às 9h30 (horário de Brasília)" in txt and la["link"] in txt
+            a = pg.locator("#lembrete-abertura a")
+            assert a.get_attribute("href") == la["link"] and a.get_attribute("target") == "_blank" and a.get_attribute("rel") == "noopener"
+            # sem deck ligado, nenhum botão do palco marca
+            o1, o3 = '[data-aprof="Q27.o1"]', '[data-aprof="Q27.o3"]'
+            pg.click(o3)
+            pg.wait_for_timeout(500)
+            assert pr(o3) == "false"
+            pg.click(o3)
+            pg.wait_for_timeout(500)
+            with pg.expect_popup() as pi:
+                pg.click("#b-palco")
+            pop = pi.value
+            pop.on("pageerror", lambda e: erros.append(("deck", str(e))))
+            pop.wait_for_load_state()
+            pg.wait_for_timeout(2500)
+            aberto = lambda: pop.evaluate("window.DefesaDeck.aberto()")  # noqa: E731
+            snap = lambda: pop.evaluate("window.DefesaDeck.snapshot()")  # noqa: E731
+            cmds = lambda: pg.evaluate("window.ApoioConsole.sinc.comandos")  # noqa: E731
+            assert aberto() is None
+            # 1. abre pelo console (marca); clique fora no deck fecha (desmarca)
+            pg.click(o3)
+            pg.wait_for_timeout(700)
+            assert aberto()["aprofundamento"] == "Q27.o3" and pr(o3) == "true"
+            pop.bring_to_front()
+            pop.mouse.click(8, 8)
+            pg.wait_for_timeout(1500)
+            assert aberto() is None and pr(o3) == "false"
+            pg.bring_to_front()
+            # 2. o segundo clique no mesmo botão fecha no deck e desmarca
+            pg.click(o3)
+            pg.wait_for_timeout(700)
+            assert aberto()["aprofundamento"] == "Q27.o3" and pr(o3) == "true"
+            pg.click(o3)
+            pg.wait_for_timeout(700)
+            assert aberto() is None and pr(o3) == "false"
+            # 3. com A aberto, o botão de B troca o cartão: B marcado, A desmarcado
+            pg.click(o1)
+            pg.wait_for_timeout(700)
+            assert aberto()["aprofundamento"] == "Q27.o1" and pr(o1) == "true"
+            pg.click(o3)
+            pg.wait_for_timeout(700)
+            assert aberto()["aprofundamento"] == "Q27.o3" and pr(o1) == "false" and pr(o3) == "true"
+            pg.click(o3)
+            pg.wait_for_timeout(700)
+            assert aberto() is None
+            # 4. reserva: marcada no palco; o segundo clique volta ao quadro e ao passo de origem
+            r08 = '#reservas-ligadas button[data-reserva="R08"]'
+            pg.click(r08)
+            pg.wait_for_timeout(900)
+            assert snap()["quadro"] == "R08" and pr(r08) == "true"
+            pg.click(r08)
+            pg.wait_for_timeout(900)
+            s = snap()
+            assert [s["quadro"], s["passo"]] == ["Q27", 2] and pr(r08) == "false"
+            # 5. glossário, índice, mapa e tela neutra: abre e marca; fecha e desmarca
+            for bid, nome in (("#b-glossario", "glossario"), ("#b-indice-palco", "indice"), ("#b-mapa", "mapa")):
+                pg.click(bid)
+                pg.wait_for_timeout(700)
+                assert aberto()["painel"] == nome and pr(bid) == "true", nome
+                pg.click(bid)
+                pg.wait_for_timeout(700)
+                assert aberto() is None and pr(bid) == "false", nome
+            pg.click("#b-neutra")
+            pg.wait_for_timeout(700)
+            assert snap()["tela"] == "neutra" and pr("#b-neutra") == "true"
+            pg.click("#b-neutra")
+            pg.wait_for_timeout(700)
+            assert snap()["tela"] == "normal" and pr("#b-neutra") == "false"
+            # apontar (destaque): alterna e marca pelo campo destaque do deck
+            pg.evaluate("window.ApoioConsole.ir('Q27', 4, {})")
+            pg.wait_for_timeout(1000)
+            if not pg.is_visible("#fala-extras"):
+                pg.keyboard.press("d")
+            alvo = pg.locator("#apontar [data-alvo]").first
+            chave = alvo.get_attribute("data-alvo")
+            alvo.click()
+            pg.wait_for_timeout(700)
+            assert snap()["destaque"] == chave and alvo.get_attribute("aria-pressed") == "true"
+            alvo.click()
+            pg.wait_for_timeout(700)
+            assert snap()["destaque"] is None and alvo.get_attribute("aria-pressed") == "false"
+            pg.evaluate("window.ApoioConsole.ir('Q27', 2, {})")
+            pg.wait_for_timeout(1000)
+            # console: sobreposições fecham no segundo clique (ponto do botão) e com clique fora
+            for bid, sid in (("#b-indice", "#sobre-indice"), ("#b-ajuda", "#sobre-ajuda")):
+                caixa = pg.locator(bid).bounding_box()
+                cx, cy = caixa["x"] + caixa["width"] / 2, caixa["y"] + caixa["height"] / 2
+                pg.mouse.click(cx, cy)
+                pg.wait_for_timeout(300)
+                assert pg.is_visible(sid), sid
+                pg.mouse.click(cx, cy)
+                pg.wait_for_timeout(300)
+                assert not pg.is_visible(sid), sid
+                pg.mouse.click(cx, cy)
+                pg.wait_for_timeout(300)
+                pg.mouse.click(5, 5)
+                pg.wait_for_timeout(300)
+                assert not pg.is_visible(sid), sid
+            # 6. duplo clique rápido: um só comando, abre e fica aberto
+            c0 = cmds()
+            pg.dblclick(o3)
+            pg.wait_for_timeout(800)
+            assert cmds() - c0 == 1 and aberto()["aprofundamento"] == "Q27.o3" and pr(o3) == "true"
+            # nenhum reenvio automático: 4 s parados, nenhum comando novo
+            c1 = cmds()
+            pg.wait_for_timeout(4000)
+            assert cmds() == c1 and aberto()["aprofundamento"] == "Q27.o3"
+            # tecla: um acionamento, um comando
+            pg.keyboard.press("2")
+            pg.wait_for_timeout(700)
+            assert cmds() - c1 == 1 and aberto() is None and pr(o3) == "false"
+            pg.keyboard.press("2")
+            pg.wait_for_timeout(700)
+            assert aberto()["aprofundamento"] == "Q27.o3"
+            # 7. recarregar o console com o aprofundamento aberto: continua aberto e o botão marca pelo estado do deck
+            pg.reload()
+            marcado = False
+            for _ in range(40):
+                pg.wait_for_timeout(250)
+                if pg.locator(o3).count() and pr(o3) == "true":
+                    marcado = True
+                    break
+            assert marcado and aberto()["aprofundamento"] == "Q27.o3"
+            assert pg.evaluate("window.ApoioConsole.sinc.comandos") == 0   # a recarga não reenviou comando
+            # C. depois de começar, o lembrete sai fora de Q01 e volta em Q01
+            pg.keyboard.press("t")
+            pg.wait_for_timeout(600)
+            assert not pg.is_visible("#lembrete-abertura")
+            pg.evaluate("window.ApoioConsole.ir('Q01', 1, {})")
+            pg.wait_for_timeout(800)
+            assert pg.is_visible("#lembrete-abertura")
+            # 8. nenhum erro de JS nas duas páginas
+            assert erros == [], erros
+        finally:
+            nav.close()
+
+
+# ----------------------------------------------------------------------------- nao_ler e numero_falado coerentes com a fala (a fala prevalece)
+def _nums_ditos(q: dict) -> set[str]:
+    return {bz.normalizar_numero(x) for s in _falas(q) for x in RE_NUM.findall(s)}
+
+
+def test_fala_nao_ler_nao_manda_calar_numero_que_a_fala_diz(notas):
+    """Nenhum item de nao_ler com números tem todos eles ditos na fala do mesmo quadro (mesma normalização de
+    test_fala_numeros_ditos_estao_no_quadro; identificadores como Q32 ou O3 não contam como número)."""
+    conflitos = []
+    for qid, q in notas["quadros"].items():
+        dito = _nums_ditos(q)
+        for item in q.get("nao_ler") or []:
+            ns = {bz.normalizar_numero(x) for x in RE_NUM.findall(item)}
+            if ns and ns <= dito:
+                conflitos.append((qid, item))
+    assert conflitos == [], conflitos
+
+
+def test_fala_numero_falado_esta_na_fala_do_quadro(notas):
+    fora = []
+    for qid, q in notas["quadros"].items():
+        dito = _nums_ditos(q)
+        for item in q.get("numero_falado") or []:
+            falta = {bz.normalizar_numero(x) for x in RE_NUM.findall(item)} - dito
+            if falta:
+                fora.append((qid, item, sorted(falta)))
+    assert fora == [], fora
+
+
+def test_conteudo_rodada_nao_ler_rotulos_q17_e_lembretes(notas):
+    q = notas["quadros"]
+    assert q["Q29"]["numero_falado"] == ["25 pares com 96 revisões"] and q["Q45"]["numero_falado"] == []
+    assert "passos 6 e 9: apontar" in q["Q13"]["nao_ler"] and "344 (já dito em Q31)" in q["Q33"]["nao_ler"] and "IC de 29,5 a 60,4: apontar" in q["Q35"]["nao_ler"]
+    assert "300 desempates (análise posterior à tese), 29,3% e 26,0%: só se perguntarem" in q["Q46"]["nao_ler"]
+    assert [x["rotulo"] for x in q["Q46"]["aprofundamentos"] if x["id"] == "Q46.desempates"] == ["300 desempates (análise posterior à tese)"]
+    for qid in ("Q27", "Q46"):   # a ressalva completa é cópia literal do deck; o rótulo vem ao lado, no complemento
+        assert "Análise posterior à tese" in q[qid]["ressalva_complemento"], qid
+    assert "análise posterior à tese" in q["Q47"]["ressalva_complemento"]   # Q47: o complemento rotula os 300 desempates do S25
+    assert ("As outras duas são fusões por posição recíproca: em cada fila, o potencial par recebe o inverso da soma de uma constante "
+            "com a sua posição, e a fusão soma esses inversos.") in q["Q17"]["passos"][1]["fala"]
+    assert "completar de viva voz: se o óbito não tiver outro vínculo aceito" in q["Q04"]["passos"][0]["lembretes"]
+    assert "na primeira menção, o nome por extenso: Sistema de Informação de Agravos de Notificação (Sinan)" in q["Q03"]["passos"][0]["lembretes"]
+
+
+def test_conteudo_aberturas_com_fecho_narrativo(notas):
+    def fala(qid):
+        return " ".join(_falas(notas["quadros"][qid]))
+    assert "A redução veio da ordem da fila de revisão, não da automação." in fala("Q37")
+    assert "não deve aceitar vínculos sozinho" in fala("Q37")
+    assert "passo 11" in fala("Q39") and "esforço de revisão" in fala("Q26")

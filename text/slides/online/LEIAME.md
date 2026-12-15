@@ -13,6 +13,11 @@ python scripts/figuras_deck_svg.py --verificar text/slides/defesa.html   # deck 
 python -m pytest tests/test_defesa_online.py tests/test_defesa_html.py tests/test_figuras_deck_svg.py -q
 ```
 
+Variante pública (GitHub Pages): `python scripts/montar_deck_online.py --publico --saida <pasta>/index.html` troca só
+Q01 e Q50 pelos fragmentos de `quadros/publico/` (capa com "Marco Jardim"; agradecimentos só a instituições, sem nomes de
+pessoas). Ids, passos, aprofundamentos e os demais 48 quadros e as 26 reservas saem idênticos. `--publico` sem `--saida`
+é recusado, para não sobrescrever o deck da defesa. Variante sem fragmento correspondente em `quadros/` é erro.
+
 A montagem é determinística (UTF-8 sem BOM, LF). Por enquanto ela aceita fragmentos faltantes (modo
 provisório): só entram os arquivos que existem em `quadros/` e `reservas/`, na ordem de `ordem.yaml`.
 O glossário é lido de `text/slides/defesa.html` (`dl#lista-glossario`, `div.gl > dt[data-chave] + dd.def`);
@@ -459,6 +464,10 @@ painel (em qualquer ponto do palco ou do fundo; no índice e no mapa, que ocupam
 controle. Tudo o que abre algo alterna: o mesmo alvo de aprofundamento, o mesmo termo do glossário, as teclas `g`, `i`
 e `m`, os botões de índice, glossário e mapa e o mesmo comando do protocolo (`aprofundar` com o mesmo `id`, `glossario`
 com a mesma `chave` ou sem chave, `indice`, `mapa`) fecham o que já está aberto. Esc e Backspace continuam fechando.
+Duplo clique: um clique de ponteiro que chega menos de 350 ms depois de um clique que abriu, fechou ou alternou uma
+sobreposição (aprofundamento, glossário, índice, mapa), ou que acionou o retorno da reserva, é ignorado, sem ação e sem
+propagar; assim o duplo clique não abre e fecha na hora. Dois cliques separados por mais de 350 ms continuam alternando;
+teclado e comandos do protocolo não passam por esse filtro.
 
 ## Uso no dia
 

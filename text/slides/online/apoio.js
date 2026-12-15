@@ -46,13 +46,6 @@
   function tituloDe(id) { return ehReserva(id) ? D.reservas[id].titulo_curto : D.quadros[id].titulo; }
   function tempoDe(id) { return infoOrdem[id] ? infoOrdem[id].tempo_s : 0; }
   function blocoDe(id) { return infoOrdem[id] ? infoOrdem[id].bloco : null; }
-  function gruposDoPasso(id, p) {
-    const g = (D.quadros[id].passos || []); const L = g.length; const n = passosDe(id);
-    if (!L) return [];
-    const ini = Math.floor((p - 1) * L / n); const fim = Math.max(ini + 1, Math.floor(p * L / n));
-    const r = []; for (let i = ini; i < Math.min(fim, L); i++) r.push(i);
-    return r;
-  }
   function nomesExam(chaves) {
     if (!chaves || !chaves.length) return 'qualquer membro';
     return chaves.map((c) => (banca[c] ? banca[c].curto : c)).join(', ');
@@ -65,7 +58,7 @@
   let navegou = false;
   let ultimoEnvio = 0;
   const local = { aberto: null, destaque: null, tela: 'normal' };   // o que o console acha que está aberto; o estado publicado pelo deck prevalece
-  const sinc = { congelado: null, janela: null, ultimoPulso: 0, palco: null, visto: { pm: 0, bc: 0, ls: 0 }, ecoPalco: {}, sessao: null, comandos: 0 };
+  const sinc = { congelado: null, janela: null, ultimoPulso: 0, palco: null, visto: { pm: 0, bc: 0, ls: 0 }, ecoPalco: {}, sessao: null, comandos: 0, tPalco: 0 };
   const cron = { rodando: false, acum: 0, ultimo: Date.now(), dwell: {}, reserva: 0, zerarEm: 0 };
   let canal = null;
   try {
@@ -82,7 +75,7 @@
     return true;
   }
   let tAvisoManual = 0;
-  function avisoManual() { const t = Date.now(); if (t - tAvisoManual > 8000) { tAvisoManual = t; msg('sem ligação: pedido enviado, o estado do botão é só do console; confira no deck'); } }
+  function avisoManual() { const t = Date.now(); if (t - tAvisoManual > 8000) { tAvisoManual = t; msg('sem ligação: pedido enviado; os botões só marcam com o deck ligado; confira no deck'); } }
   function semComando() { msg(espiando ? 'espiando: o palco não é comandado' : 'sem ligação com o palco: aja na janela do deck'); }
   function abertoDe(s) {   // campo aberto do deck; sem ele, deriva de sobreposicao
     if (s.aberto !== undefined) return s.aberto;
@@ -90,6 +83,14 @@
     return { aprofundamento: so.tipo === 'aprofundamento' ? so.id : null, painel: so.tipo === 'aprofundamento' ? null : so.tipo, termo: so.tipo === 'glossario' ? (so.id || null) : null };
   }
   function abertoAgora() { return local.aberto; }
+  function palcoLigado() { return viva() && !espiando && sinc.palco ? sinc.palco : null; }   // o estado publicado pelo deck; sem ligação, nenhum botão do palco marca
+  function abertoPalco() { const p = palcoLigado(); return p && p.aberto !== undefined ? (p.aberto || null) : null; }   // sem o campo aberto, nada marca
+  const ultimaAlternancia = { chave: '', t: 0 };
+  function repeticao(chave) {   // duplo clique acidental: a mesma alternância em menos de 350 ms é ignorada
+    const t = Date.now();
+    if (ultimaAlternancia.chave === chave && t - ultimaAlternancia.t < 350) return true;
+    ultimaAlternancia.chave = chave; ultimaAlternancia.t = t; return false;
+  }
   function viva() { return sinc.ultimoPulso > 0 && Date.now() - sinc.ultimoPulso < 2500; }
   function aoReceber(msg, transporte) {
     if (msg.de !== 'palco') return;
@@ -104,6 +105,8 @@
   }
   function adotar(msg) {
     const s = msg.dados || {};
+    if (msg.t < sinc.tPalco) return;   // mensagem atrasada de outro transporte: vale o estado mais novo do deck
+    sinc.tPalco = msg.t;
     sinc.palco = s;
     if (msg.t >= ultimoEnvio) { local.aberto = abertoDe(s); local.destaque = s.destaque || null; local.tela = s.tela || 'normal'; }   // o que o deck publica (depois do último comando) prevalece
     if (s.quadro && s.passos) vistos[s.quadro] = s.passos;
@@ -198,7 +201,7 @@
       }, 900);
     }
   }
-  function abrirReserva(rid) { if (est.quadro === rid) { voltar(true); return; } mudar(rid, 1, { empilhar: true }); }   // alterna: com a reserva aberta, volta à origem
+  function abrirReserva(rid) { if (repeticao('reserva:' + rid)) return; if (est.quadro === rid) { voltar(true); return; } mudar(rid, 1, { empilhar: true }); }   // alterna: com a reserva aberta, volta à origem
   function analisarSalto(txt) {
     const m = /^\s*([qr])?\s*(\d{1,2})(?:\s*[\/\s]\s*(\d{1,2}))?\s*$/i.exec(txt || '');
     if (!m) return null;
@@ -317,74 +320,103 @@
       lista.appendChild(li);
     });
   }
+  /* ---- painel Dizer: abertura (passo 1), fala do passo, transição (último passo) e prévia do próximo passo ---- */
+  const posLeitura = {}; let chaveLeitura = '';
+  function tokensNumericos(lista) {
+    const t = []; (lista || []).forEach((s) => (String(s).match(/\d[\d.,]*\d%?|\d%?/g) || []).forEach((m) => { if (t.indexOf(m) < 0) t.push(m); }));
+    return t;
+  }
+  function realcarNumeros(html, tokens) {   // os números a dizer aparecem realçados dentro do texto
+    if (!tokens.length) return html;
+    return html.split(/(<[^>]*>)/).map((parte) => (parte[0] === '<' ? parte : parte.replace(/\d[\d.,]*\d%?|\d%?/g, (m) => (tokens.indexOf(m) >= 0 ? '<span class="n-dito">' + m + '</span>' : m)))).join('');
+  }
+  function frases(alvo, lista, toks, cls) { (lista || []).forEach((s) => alvo.appendChild(el('p', 'dz-frase' + (cls ? ' ' + cls : ''), realcarNumeros(fmt(s), toks)))); }
+  function atualizarLembrete() {   // lembrete de abertura das notas gerais: antes de começar e no primeiro quadro
+    const box = $('lembrete-abertura'); const la = D.gerais && D.gerais.lembrete_abertura;
+    if (!box || !la || !la.texto) return;
+    if (!box.firstChild) {
+      box.appendChild(document.createTextNode(la.texto + ' '));
+      if (/^https:\/\//.test(la.link || '')) { const a = el('a', 'lembrete-link'); a.href = la.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = la.link; box.appendChild(a); }
+    }
+    const mostrar = est.quadro === ordemIds[0] || (!cron.rodando && !cron.acum);
+    if (box.hidden === mostrar) box.hidden = !mostrar;
+  }
   function renderFala() {
-    renderPonte();
+    renderPonte(); atualizarLembrete();
     const id = est.quadro; const res = ehReserva(id);
-    const cartaoT = $('cartao-transicao');
-    const top = limpar($('topicos')); const depois = limpar($('topicos-depois'));
+    const ab = $('dz-abertura'); const fl = limpar($('dz-fala-txt')); const tr = $('dz-transicao'); const px = $('dz-proximo');
+    limpar($('dz-abertura-txt')); limpar($('dz-transicao-txt')); limpar($('dz-proximo-txt'));
     limpar($('numero-falado')); limpar($('nao-ler')); limpar($('lembretes')); limpar($('apontar'));
+    const pk = $('palavras-chave');
     if (res) {
       const r = D.reservas[id];
       $('fala-passo').textContent = id; $('fala-meta').textContent = 'resposta';
-      top.classList.remove('poucos', 'muitos', 'demais'); top.classList.add('longo'); $('topicos-depois').hidden = false;
-      top.appendChild(el('li', null, '<em>' + fmt(r.pergunta) + '</em>'));
-      top.appendChild(el('li', null, fmt(r.resposta)));
+      ab.hidden = true; tr.hidden = true; px.hidden = true; pk.hidden = true;
+      fl.classList.add('longo');
+      fl.appendChild(el('p', 'dz-frase dz-pergunta', fmt(r.pergunta)));
+      fl.appendChild(el('p', 'dz-frase', fmt(r.resposta)));
       $('numero-falado').appendChild(el('span', 'vazio-txt', 'a resposta da reserva acima'));
       $('nao-ler').appendChild(el('li', null, 'tabelas e números da reserva ficam na tela'));
       $('lembretes').appendChild(el('li', null, 'Esc ou Backspace voltam ao quadro de origem'));
-      cartaoT.classList.remove('ativa');
-      $('transicao').textContent = 'voltar ao quadro de origem e retomar de onde parou';
+      ajustarExtras();
+      chaveLeitura = id + '/' + est.passo; $('dizer-rolagem').scrollTop = posLeitura[chaveLeitura] || 0;
       return;
     }
-    const q = D.quadros[id]; const grupos = gruposDoPasso(id, est.passo);
-    const todos = q.passos || [];
-    $('fala-passo').textContent = 'passo ' + est.passo + '/' + passosDe(id);
-    $('fala-meta').textContent = (q.meta_palavras ? '~' + q.meta_palavras + ' palavras · ' : '') + mmss(q.tempo_s);
-    grupos.forEach((gi) => (todos[gi].topicos || []).forEach((t) => top.appendChild(el('li', null, fmt(t)))));
-    if (!top.children.length) top.appendChild(el('li', null, '<span class="vazio-txt">sem tópicos nas notas</span>'));
-    top.classList.remove('longo'); top.classList.toggle('poucos', top.children.length <= 2);
-    const nTop = top.children.length; const comPonte = !$('ponte').hidden;   // com a ponte na tela, a letra dos tópicos desce um degrau e o "adiante" some
-    top.classList.toggle('muitos', comPonte ? (nTop >= 3 && nTop < 5) : (nTop >= 5 && nTop < 7)); top.classList.toggle('demais', comPonte ? nTop >= 5 : nTop >= 7);
-    $('topicos-depois').hidden = comPonte;
-    const fut = []; for (let i = (grupos.length ? grupos[grupos.length - 1] + 1 : 0); i < todos.length; i++) fut.push(i);
-    if (fut.length) {
-      depois.appendChild(el('b', null, 'adiante neste quadro'));
-      fut.slice(0, 2).forEach((gi) => depois.appendChild(el('span', null, '· ' + fmt((todos[gi].topicos || [])[0] || '') + ((todos[gi].topicos || []).length > 1 ? ' …' : ''))));
-    }
+    fl.classList.remove('longo');
+    const q = D.quadros[id]; const ps = q.passos || []; const n = passosDe(id);
+    const pa = ps[Math.min(est.passo, ps.length) - 1] || { fala: [] };
+    const toks = tokensNumericos(q.numero_falado);
+    $('fala-passo').textContent = 'passo ' + est.passo + '/' + n;
+    $('fala-meta').textContent = (q.meta_palavras ? q.meta_palavras + ' palavras · ' : '') + mmss(q.tempo_s);
+    pk.hidden = !pa.palavras_chave; pk.textContent = pa.palavras_chave ? 'palavras-chave: ' + pa.palavras_chave : '';
+    ab.hidden = !(est.passo === 1 && q.abertura);
+    if (!ab.hidden) frases($('dz-abertura-txt'), [q.abertura], toks);
+    frases(fl, pa.fala, toks);
+    if (!(pa.fala || []).length) fl.appendChild(el('p', 'dz-frase vazio-txt', 'sem fala nas notas'));
+    const ultimo = est.passo >= n;
+    tr.hidden = !(ultimo && q.transicao);
+    if (!tr.hidden) frases($('dz-transicao-txt'), [q.transicao], toks);
+    // prévia de leitura: o próximo passo ou, no último, a abertura do próximo quadro
+    let rotuloPx = ''; let txtPx = [];
+    if (!ultimo) { const nx = ps[Math.min(est.passo + 1, ps.length) - 1]; rotuloPx = 'Próximo passo'; txtPx = ((nx && nx.fala) || []).slice(0, 2); }
+    else { const i = indiceAtual(); const prox = i >= 0 && i < ordemIds.length - 1 ? ordemIds[i + 1] : null; if (prox && D.quadros[prox].abertura) { rotuloPx = 'Próximo quadro ' + prox; txtPx = [D.quadros[prox].abertura]; } }
+    px.hidden = !txtPx.length; $('dz-proximo-rotulo').textContent = rotuloPx; frases($('dz-proximo-txt'), txtPx, []);
     const nf = q.numero_falado || [];
     if (nf.length) nf.forEach((t) => $('numero-falado').appendChild(el('span', t.length > 14 ? 'num longo' : 'num', fmt(t)))); else $('numero-falado').appendChild(el('span', 'vazio-txt', 'nenhum número a dizer'));
     const nl = q.nao_ler || [];
     if (nl.length) nl.forEach((t) => $('nao-ler').appendChild(el('li', null, fmt(t)))); else $('nao-ler').appendChild(el('li', null, '<span class="vazio-txt">nada a evitar</span>'));
-    const lem = []; const apt = [];
-    grupos.forEach((gi) => { (todos[gi].lembretes || []).forEach((t) => lem.push(t)); (todos[gi].apontar || []).forEach((a) => { if (apt.indexOf(a) < 0) apt.push(a); }); });
+    const lem = pa.lembretes || []; const apt = (pa.apontar || []).filter((x, k, arr) => arr.indexOf(x) === k);
     if (lem.length) lem.forEach((t) => $('lembretes').appendChild(el('li', null, fmt(t)))); else $('lembretes').appendChild(el('li', null, '<span class="vazio-txt">sem lembretes neste passo</span>'));
     const rot = {}; (q.aprofundamentos || []).forEach((a) => { rot[a.id] = a.rotulo; });
     apt.forEach((a) => {
       const b = el('button', 'botao botao-peq botao-apontar', 'apontar: ' + fmt(rot[a] || a.replace(/^Q\d+\./, '')));
-      b.type = 'button'; b.dataset.alvo = a; b.setAttribute('aria-pressed', local.destaque === a ? 'true' : 'false');
+      b.type = 'button'; b.dataset.alvo = a; b.setAttribute('aria-pressed', palcoLigado() && palcoLigado().destaque === a ? 'true' : 'false');
       b.addEventListener('click', () => apontar(a));
       $('apontar').appendChild(b);
     });
-    const ultimo = est.passo >= passosDe(id);
-    cartaoT.classList.toggle('ativa', ultimo);
-    $('transicao').innerHTML = q.transicao ? fmt(q.transicao) : '<span class="vazio-txt">sem frase de transição</span>';
+    ajustarExtras();
+    chaveLeitura = id + '/' + est.passo; $('dizer-rolagem').scrollTop = posLeitura[chaveLeitura] || 0;   // posição de leitura preservada ao voltar
   }
   function apontar(alvo) {   // alterna: o segundo clique apaga o anel
+    if (repeticao('destacar:' + alvo)) return;
     const ja = local.destaque === alvo;
     if (!cmd('destacar', { alvo: ja ? null : alvo })) { semComando(); return; }
     local.destaque = ja ? null : alvo; renderMarcas();
   }
   function alternarAprof(id) {   // o mesmo botão ou a mesma tecla fecha; outro id troca (o deck substitui o cartão)
+    if (repeticao('aprofundar:' + id)) return;
     const ab = abertoAgora(); const ja = !!ab && ab.aprofundamento === id;
     if (!cmd('aprofundar', { id: id })) { semComando(); return; }
     local.aberto = ja ? null : { aprofundamento: id, painel: null, termo: null }; renderMarcas();
   }
   function alternarPainel(nome) {   // glossario, indice ou mapa do palco
+    if (repeticao('painel:' + nome)) return;
     const ab = abertoAgora(); const ja = !!ab && ab.painel === nome;
     if (!cmd(nome, nome === 'glossario' ? { chave: null } : {})) { semComando(); return; }
     local.aberto = ja ? null : { aprofundamento: null, painel: nome, termo: null }; renderMarcas();
   }
   function alternarTela() {
+    if (repeticao('tela')) return;
     if (!cmd('tela')) { semComando(); return; }
     local.tela = local.tela === 'neutra' ? 'normal' : 'neutra'; renderMarcas();
   }
@@ -462,6 +494,19 @@
     if (fontesL.length) { const ul = el('ul'); fontesL.forEach((f) => ul.appendChild(el('li', null, fmt(f)))); fontes.appendChild(ul); } else fontes.appendChild(el('p', 'vazio-txt', 'sem fontes registradas'));
   }
 
+  let extrasAbertos = true; let extrasManual = false;   // a fala tem prioridade: números e lembretes recolhem sozinhos quando ela não cabe (tecla d fixa a escolha)
+  function aplicarExtras() {
+    $('fala-extras').hidden = !extrasAbertos;
+    $('b-extras').setAttribute('aria-pressed', extrasAbertos ? 'true' : 'false');
+    $('extras-dica').textContent = extrasAbertos ? '' : '(d)';
+  }
+  function alternarExtras() { extrasManual = true; extrasAbertos = !extrasAbertos; aplicarExtras(); }
+  function ajustarExtras() {   // sem escolha manual, mostra números e lembretes só se a fala couber no painel
+    if (extrasManual) return;
+    extrasAbertos = true; aplicarExtras();
+    const r = $('dizer-rolagem');
+    if (r.scrollHeight > r.clientHeight + 2) { extrasAbertos = false; aplicarExtras(); }
+  }
   let perguntasAbertas = window.innerHeight >= 900;   // em telas baixas (1366x768) o painel fica a uma tecla (p)
   function resumo(s) { const x = String(s || '').replace(/[*`]/g, ''); return x ? (x.length > 120 ? x.slice(0, 117) + '…' : x) : 'sem ressalva própria'; }
   function aplicarPainelPerguntas() {
@@ -494,9 +539,11 @@
     d.appendChild(c);
     return d;
   }
-  function abrirPergunta(pid) {
+  function abrirPergunta(pid) {   // alterna: o segundo clique no mesmo botão recolhe a pergunta
+    if (repeticao('pergunta:' + pid)) return;
     const d = $('p-' + pid);
     if (!d) { msg(pid + ' não está entre as perguntas deste quadro; a Arguição (v) a mostra'); return; }
+    if (d.open && perguntasAbertas) { d.open = false; return; }
     alternarPerguntas(true); d.open = true; d.scrollIntoView({ block: 'nearest' });
   }
 
@@ -567,6 +614,7 @@
   }
   let nTick = 0;
   function tick() {
+    atualizarLembrete();
     const agora = Date.now(); const dt = Math.min(Math.max(0, agora - cron.ultimo), 2000); cron.ultimo = agora;
     if (cron.rodando) {
       cron.acum += dt;
@@ -605,9 +653,9 @@
     } else { pi.hidden = !espiando; pi.textContent = espiando ? 'ESPIANDO: o palco não é comandado' : ''; }
     renderMarcas();
   }
-  /* estado dos botões: sempre o publicado pelo deck quando há ligação; sem ligação, o do console, marcado como pedido (tracejado) */
+  /* estado dos botões do palco: só o publicado pelo deck (aberto, destaque, tela, quadro); sem ligação, nenhum marca. Os do console seguem o próprio console */
   function renderMarcas() {
-    const ab = abertoAgora() || {}; const confirmado = viva() && !espiando;
+    const pal = palcoLigado(); const ab = abertoPalco() || {}; const confirmado = !!pal;
     const marca = (e, on, deck) => {
       if (!e) return;
       e.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -615,10 +663,10 @@
       if (on && deck && !confirmado) e.dataset.pedido = '1'; else delete e.dataset.pedido;
     };
     document.querySelectorAll('[data-aprof]').forEach((b) => marca(b, ab.aprofundamento === b.dataset.aprof, true));
-    document.querySelectorAll('[data-alvo]').forEach((b) => marca(b, local.destaque === b.dataset.alvo, true));
-    document.querySelectorAll('[data-reserva]').forEach((b) => marca(b, ehReserva(est.quadro) && est.quadro === b.dataset.reserva, false));
+    document.querySelectorAll('[data-alvo]').forEach((b) => marca(b, !!pal && pal.destaque === b.dataset.alvo, true));
+    document.querySelectorAll('[data-reserva]').forEach((b) => marca(b, !!pal && pal.quadro === b.dataset.reserva, true));
     marca($('b-glossario'), ab.painel === 'glossario', true); marca($('b-indice-palco'), ab.painel === 'indice', true); marca($('b-mapa'), ab.painel === 'mapa', true);
-    marca($('b-neutra'), local.tela === 'neutra', true);
+    marca($('b-neutra'), !!pal && pal.tela === 'neutra', true);
     marca($('b-indice'), !$('sobre-indice').hidden, false); marca($('b-ajuda'), !$('sobre-ajuda').hidden, false);
     marca($('b-vista'), est.vista === 'arguicao', false); marca($('b-tema'), raiz.dataset.tema === 'claro', false); marca($('b-espiar'), espiando, false);
   }
@@ -773,10 +821,12 @@
     D.ordem.forEach((o) => {
       const q = D.quadros[o.id]; const f = el('article', 'nota-folha'); f.dataset.id = o.id;
       f.appendChild(el('div', 'nota-cab', '<span class="nota-id">' + o.id + '</span><span class="nota-titulo">' + fmt(q.titulo) + '</span><span class="nota-meta">' + esc((D.blocos[o.bloco] ? D.blocos[o.bloco].rotulo : o.bloco)) + ' · ' + mmss(o.tempo_s) + (q.meta_palavras ? ' · ~' + q.meta_palavras + ' palavras' : '') + '</span>'));
-      f.appendChild(el('h2', null, 'Dizer, por passo'));
+      if (q.abertura) { f.appendChild(el('h2', null, 'Abertura')); f.appendChild(el('p', 'dizer', fmt(q.abertura))); }
+      f.appendChild(el('h2', null, 'Fala, por passo'));
       (q.passos || []).forEach((p, k) => {
         const d = el('div', 'imp-passo', '<b>passo ' + (k + 1) + ' de ' + (q.passos.length) + '</b>');
-        const ul = el('ul'); (p.topicos || []).forEach((t) => ul.appendChild(el('li', 'dizer', fmt(t)))); d.appendChild(ul);
+        (p.fala || []).forEach((s) => d.appendChild(el('p', 'dizer', fmt(s))));
+        if (p.palavras_chave) d.appendChild(el('div', 'imp-fonte', 'palavras-chave: ' + fmt(p.palavras_chave)));
         if ((p.lembretes || []).length) { const ul2 = el('ul'); p.lembretes.forEach((t) => ul2.appendChild(el('li', 'lembrar', 'lembrar: ' + fmt(t)))); d.appendChild(ul2); }
         if ((p.apontar || []).length) d.appendChild(el('div', 'imp-fonte', 'apontar: ' + esc(p.apontar.join(', '))));
         f.appendChild(d);
@@ -784,7 +834,7 @@
       f.appendChild(el('h2', null, 'Números'));
       f.appendChild(el('div', null, ((q.numero_falado || []).map((t) => '<span class="num">' + fmt(t) + '</span>').join('') || '<span class="imp-fonte">nenhum número a dizer</span>')));
       if ((q.nao_ler || []).length) { const ul = el('ul', 'naoler'); q.nao_ler.forEach((t) => ul.appendChild(el('li', null, 'não ler: ' + fmt(t)))); f.appendChild(ul); }
-      if (q.transicao) { f.appendChild(el('h2', null, 'Transição')); f.appendChild(el('p', 'lembrar', fmt(q.transicao))); }
+      if (q.transicao) { f.appendChild(el('h2', null, 'Transição, no último passo')); f.appendChild(el('p', 'dizer', fmt(q.transicao))); }
       f.appendChild(el('h2', null, 'Condições e ressalvas'));
       f.appendChild(el('p', null, fmt(q.ressalva_completa || '') + (q.ressalva_complemento ? ' ' + fmt(q.ressalva_complemento) : '')));
       if ((q.ponte_vocabulario || []).length) {
@@ -850,7 +900,7 @@
     if (pendente) {
       if (/^\d$/.test(k) && Date.now() - pendente.t < 2500) {
         pendente.d += k; pendente.t = Date.now(); ev.preventDefault();
-        if (pendente.d.length === 2) { const id = pendente.l.toUpperCase() + pendente.d; pendente = null; setVista('vivo'); mudar(id, 1, { empilhar: id !== est.quadro }); }
+        if (pendente.d.length === 2) { const id = pendente.l.toUpperCase() + pendente.d; pendente = null; setVista('vivo'); if (ehReserva(id)) abrirReserva(id); else mudar(id, 1, { empilhar: id !== est.quadro }); }   // r + número alterna a reserva como o botão
         return;
       }
       pendente = null;
@@ -884,6 +934,7 @@
       case 'b': case 'B': alternarTela(); break;
       case 'A': cmd('animacao'); break;
       case 'p': case 'P': alternarPerguntas(); break;
+      case 'd': case 'D': alternarExtras(); break;
       case 'n': proximaPergunta(1); break;
       case 'N': proximaPergunta(-1); break;
       case 'c': case 'C': $('det-ressalvas').open = !$('det-ressalvas').open; break;
@@ -905,6 +956,8 @@
   $('b-palco').addEventListener('click', abrirPalco);
   $('b-retorno').addEventListener('click', () => voltar(true));
   $('b-perguntas').addEventListener('click', () => alternarPerguntas());
+  $('b-extras').addEventListener('click', alternarExtras);
+  $('dizer-rolagem').addEventListener('scroll', () => { if (chaveLeitura) posLeitura[chaveLeitura] = $('dizer-rolagem').scrollTop; });
   $('b-indice').addEventListener('click', () => { if (!$('sobre-indice').hidden) fecharSobre(); else abrirIndice(); });
   $('b-vista').addEventListener('click', () => setVista(est.vista === 'vivo' ? 'arguicao' : 'vivo'));
   $('b-cron').addEventListener('click', alternarCron);
@@ -937,6 +990,7 @@
   });
   $('cron-limite').textContent = mmss(LIMITE_S);
   setVista(params.get('vista') === 'arguicao' ? 'arguicao' : 'vivo');
+  aplicarExtras();
   renderNav();
   cron.ultimo = Date.now();
   setInterval(tick, 250);
