@@ -224,11 +224,22 @@ def _csvs_citados(*blocos) -> list[Path]:
     return achados
 
 
-def test_num_numeros_das_notas_existem_na_tese_no_artefato_citado_ou_levam_o_rotulo(notas):
+CAMPOS_ANO_DA_DEFESA = (".quadros.Q01.abertura", ".quadros.Q01.passos[0].palavras_chave")
+
+
+def _ano_da_defesa(notas: dict) -> str | None:
+    """Ano da data da defesa (dd/mm/aaaa) no lembrete de abertura das notas gerais; sem data, None (e a exceção não se aplica)."""
+    texto = ((notas.get("gerais") or {}).get("lembrete_abertura") or {}).get("texto", "")
+    m = re.search(r"\b\d{1,2}/\d{1,2}/(\d{4})\b", texto)
+    return m.group(1) if m else None
+
+
+def _numeros_pendentes(notas: dict) -> list:
     """Número fora da tese e do registro só passa se (a) vem de um data/*.csv citado em fontes/base_nota do mesmo item
     ou (b) o texto leva o rótulo 'análise posterior à tese' (decisão D7: agregados só no console)."""
     tese = bz.numeros_da_tese()
     pendentes = []
+    ano = _ano_da_defesa(notas)
 
     def confere(cam, texto, citados):
         t2 = SO_REFERENCIA.sub("", texto)
@@ -236,6 +247,10 @@ def test_num_numeros_das_notas_existem_na_tese_no_artefato_citado_ou_levam_o_rot
         if not ausentes or re.search(r"an[aá]lise posterior|posterior [àa] tese", t2, re.I):
             return
         sem = [n for n in ausentes if not _no_artefato(n, citados)]
+        # Logística da defesa, não número da tese: o ano da data da defesa, lido do lembrete de abertura, é aceito só na
+        # abertura e nas palavras-chave de Q01 (a capa). Decisão de 15/12/2026, após a remarcação da defesa para 15/01/2027.
+        if ano and cam in CAMPOS_ANO_DA_DEFESA:
+            sem = [n for n in sem if n not in (ano, bz.normalizar_numero(ano))]
         if sem:
             pendentes.append((cam, sem))
 
@@ -251,7 +266,40 @@ def test_num_numeros_das_notas_existem_na_tese_no_artefato_citado_ou_levam_o_rot
         citados = _csvs_citados(r.get("fontes", []))
         for cam, t in _prosa({"reservas": {rid: r}}):
             confere(cam, t, citados)
+    return pendentes
+
+
+def test_num_numeros_das_notas_existem_na_tese_no_artefato_citado_ou_levam_o_rotulo(notas):
+    """Número fora da tese e do registro só passa se (a) vem de um data/*.csv citado em fontes/base_nota do mesmo item
+    ou (b) o texto leva o rótulo 'análise posterior à tese' (decisão D7: agregados só no console)."""
+    pendentes = _numeros_pendentes(notas)
     assert pendentes == [], pendentes
+
+
+@pytest.mark.parametrize("caso", ["base", "ano_em_outro_quadro", "ano_em_outro_campo_de_q01", "outro_numero_em_q01", "lembrete_sem_data"])
+def test_num_excecao_do_ano_da_defesa_e_estreita(notas, caso):
+    """A exceção vale só para o ano lido do lembrete e só na abertura e nas palavras-chave de Q01 (cópia das notas em memória)."""
+    import copy
+    n = copy.deepcopy(notas)
+    ano = _ano_da_defesa(n)
+    assert ano and ano in n["quadros"]["Q01"]["abertura"]
+
+    def reprova(caminho, numero):
+        return any(c == caminho and (numero in s or bz.normalizar_numero(numero) in s) for c, s in _numeros_pendentes(n))
+    if caso == "base":
+        assert _numeros_pendentes(n) == []
+    elif caso == "ano_em_outro_quadro":
+        n["quadros"]["Q02"]["abertura"] += f" Defesa em {ano}."
+        assert reprova(".quadros.Q02.abertura", ano)
+    elif caso == "ano_em_outro_campo_de_q01":
+        n["quadros"]["Q01"]["passos"][0]["fala"][0] += f" Defesa em {ano}."
+        assert reprova(".quadros.Q01.passos[0].fala[0]", ano)
+    elif caso == "outro_numero_em_q01":
+        n["quadros"]["Q01"]["abertura"] += " Eram 987.654 pares."
+        assert reprova(".quadros.Q01.abertura", "987.654")
+    else:   # lembrete sem data: a exceção não se aplica, e o ano em Q01 volta a reprovar
+        n["gerais"]["lembrete_abertura"]["texto"] = "Defesa: data a confirmar."
+        assert _ano_da_defesa(n) is None and reprova(".quadros.Q01.abertura", ano)
 
 # ----------------------------------------------------------------------------- T-PROT
 def test_prot_console_usa_o_envelope_e_so_acoes_do_protocolo():
@@ -973,7 +1021,7 @@ def test_alt_nenhum_reenvio_automatico_de_comando_de_abrir_e_um_comando_por_acio
 
 def test_lembrete_de_abertura_com_data_horario_e_sala_vem_das_notas(notas, html_montado):
     la = notas["gerais"]["lembrete_abertura"]
-    assert la["texto"].startswith("Defesa: terça-feira, 15/12/2026, às 9h30 (horário de Brasília). Sala (") and la["texto"].endswith(":")
+    assert la["texto"].startswith("Defesa: sexta-feira, 15/01/2027, às 9h30 (horário de Brasília). Sala (") and la["texto"].endswith(":")
     assert la["link"].startswith("https://") and ALVO_SALA in la["link"].lower()
     assert _json_embutido(html_montado)["gerais"]["lembrete_abertura"] == la
     assert 'id="lembrete-abertura"' in html_montado
@@ -1020,7 +1068,7 @@ def test_navegador_alternancia_com_marcacao_do_deck_reserva_duplo_clique_recarga
             la = notas["gerais"]["lembrete_abertura"]
             assert pg.is_visible("#lembrete-abertura")
             txt = pg.inner_text("#lembrete-abertura")
-            assert "terça-feira, 15/12/2026, às 9h30 (horário de Brasília)" in txt and la["link"] in txt
+            assert "sexta-feira, 15/01/2027, às 9h30 (horário de Brasília)" in txt and la["link"] in txt
             a = pg.locator("#lembrete-abertura a")
             assert a.get_attribute("href") == la["link"] and a.get_attribute("target") == "_blank" and a.get_attribute("rel") == "noopener"
             # sem deck ligado, nenhum botão do palco marca

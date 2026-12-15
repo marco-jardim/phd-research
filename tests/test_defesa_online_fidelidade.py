@@ -634,6 +634,7 @@ def test_num_numero_visivel_existe_na_tese_ou_no_registro(qid, frag_q, frag_r, t
     p = partes(frag)
     # texto visível do quadro e dos aprofundamentos, sem o conteúdo de <code> (nomes de função e de arquivo)
     texto = re.sub(r"\s+", " ", p.texto_visivel)
+    texto = re.sub(r"Defesa de doutorado, \d{4}", " ", texto)   # ano da defesa na capa (15/01/2027): não é número da tese
     problemas = _numeros_fora_da_tese(texto, tese_numeros)
     dica = f"\n  orientação: {DICAS_NUMEROS[qid]}" if qid in DICAS_NUMEROS and problemas else ""
     assert not problemas, f"{qid}: números fora da tese e do registro: {problemas}{dica}"

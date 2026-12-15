@@ -497,10 +497,21 @@ def test_prot_id_do_quadro_visivel_para_conferencia(html_montado):
 
 
 # ----------------------------------------------------------------------------- T-NUM, T-TER, T-GLOSA nos fragmentos
+# o ano da defesa na capa (remarcada para 15/01/2027) não é número da tese: só a linha do evento fica fora da conferência
+_RE_EVENTO_CAPA = re.compile(r'<p class="evento">Defesa de doutorado, \d{4}</p>')
+
+
 def test_num_todo_numero_visivel_existe_na_tese(fragmentos):
     tese = bz.numeros_da_tese()
     for qid, frag in fragmentos.items():
-        assert dh.numeros_ausentes_html(_texto(frag), tese) == [], qid
+        assert dh.numeros_ausentes_html(_texto(_RE_EVENTO_CAPA.sub(" ", frag)), tese) == [], qid
+
+
+def test_capa_traz_o_ano_da_defesa(fragmentos):
+    evento = '<p class="evento">Defesa de doutorado, 2027</p>'
+    assert evento in fragmentos["Q01"]
+    assert evento in _ler(ONLINE / "quadros" / m.PASTA_PUBLICO / "Q01.html")
+    assert len(_RE_EVENTO_CAPA.findall(fragmentos["Q01"])) == 1
 
 
 def test_ter_sem_travessao_coorte_e_primeira_pessoa(fragmentos, ordem):
@@ -799,7 +810,7 @@ def test_num_texto_montado_existe_na_tese(html_montado, fragmentos):
     for qid in fragmentos:
         import copy
         s = copy.copy(_secao(soup, qid))
-        for el in s.select("svg, template, .id-quadro, .progresso, .glossa"):
+        for el in s.select("svg, template, .id-quadro, .progresso, .glossa, p.evento"):   # p.evento: ano da defesa, na capa
             el.decompose()
         assert dh.numeros_ausentes_html(s.get_text(" "), tese) == [], qid
 
